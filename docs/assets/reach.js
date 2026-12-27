@@ -31,6 +31,10 @@ function makeReach(rows,rules,OFF=6){
       }
       return best<25?0:best;
     },
+    // the combinations at least one frame can do
+    keep(W){return W.filter(s=>this.any([s]));},
+    // what every one of these combinations gives each stat, whichever way the picks are met
+    floor(W){return Array.from({length:N},(_,i)=>Math.min(...W.map(s=>s[i])));},
     any(W){const Q=W.map(close);for(let n=0;n<rows.length;n++)if(Q.some(q=>fits(n,q)))return true;return false;},
     frames(W){const Q=W.map(close);return rows.filter((_,n)=>Q.some(q=>fits(n,q)));},
   };

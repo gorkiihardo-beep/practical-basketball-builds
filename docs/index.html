@@ -30,7 +30,11 @@ input::placeholder{color:#c9c3bd;font-size:13px;opacity:1}
 .stars{display:flex}
 .star{width:21px;height:28px;border:0;background:none;padding:3px 2px;opacity:.3}
 .star::before{content:"";display:block;height:100%;background:var(--t);clip-path:polygon(50% 0,100% 18%,92% 70%,50% 100%,8% 70%,0 18%)}
-.star.no{opacity:.07;cursor:not-allowed}.star.on{opacity:1}.star:not(.no):hover{opacity:.8}
+.star.no{opacity:.07;cursor:not-allowed}.star.near{opacity:.75;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}.star.on{opacity:1}.star.pick{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
+.badge small{display:block;font-size:11.5px;line-height:1.3;color:var(--mute)}.badge small b{color:var(--accent);font-weight:700}.badge small i{font-style:normal;color:var(--warn)}
+.badge.got{background:rgba(255,255,255,.07);border-radius:8px;box-shadow:0 0 0 5px rgba(255,255,255,.07)}
+#needs{font-size:13px;line-height:1.4;color:#d9d6d1;margin:4px 0 10px}#needs div{margin:3px 0}
+.track input.auto,.pi input.auto{color:var(--accent)}.track input.auto::placeholder{color:var(--accent);font-size:16px}.pi input.auto::placeholder{color:var(--accent);font-size:29px}.star:not(.no):hover{opacity:.8}
 [data-cap].less{color:var(--warn);font-weight:700}input.toohigh{color:var(--bad)!important}
 .want{display:flex;flex-wrap:wrap;gap:6px;padding:16px 24px 0}
 .want span{font-size:13px;padding:4px 11px;border-radius:7px;background:var(--dark)}
@@ -80,7 +84,7 @@ summary{cursor:pointer}
   <div class="fsel"><span class="k">Anomaly</span><div class="chips" id="anoms"></div></div>
   <div class="fsel"><span class="k">Takeover</span><select id="tk"></select></div>
   <div class="hint" id="tkdesc" style="flex-basis:100%;text-align:center"></div>
-  <div class="hint" style="flex-basis:100%;text-align:center">Set the lowest value you accept on any stat. The number on the right is the highest that stat can still go; orange means your other picks lowered it. ★ matters more, ▲ push as high as possible, ▼ matters less. Click order sets the rank.</div>
+  <div class="hint" style="flex-basis:100%;text-align:center">Set the lowest value you accept on any stat. The number on the right is the highest that stat can still go; orange means your other picks lowered it. Green is what your badges already need. ★ matters more, ▲ push as high as possible, ▼ matters less. Click order sets the rank.</div>
 </div>
 <div class="board" id="attrs"></div>
 <div class="badges" id="badges"></div>
@@ -119,6 +123,9 @@ const CATC={Finishing:'var(--fin)',Shooting:'var(--sho)',Playmaking:'var(--pla)'
 const CATS=['Finishing','Shooting','Playmaking','Defense'];
 let CAPMAX={};      // highest value each stat can still reach with everything else picked
 let CAPFREE={};     // the same with nothing picked
+let FLOOR={};       // value your other picks already force on each stat (25 = none)
+let HAVE={};        // badge tier every build with these picks gets
+let NEAR={};        // next badge tier your picks are part of the way to: {tier, miss:{stat:value}}
 const S={poss:['C'],bodies:new Set(),anoms:new Set(),min:{},prio:[],maxi:[],low:[],badges:{},tk:'',ranges:null};
 let LAST=null;
 let D=null;
@@ -134,11 +141,14 @@ function famHtml(badges,empty){
     return `<div class="fam"><div class="hd">${c}<i>${L.length}</i></div><div class="icons">${L.map(([n,t])=>badgeIcon(n,t)).join('')||(empty?`<span class="hint">${empty}</span>`:'')}</div></div>`;}).join('');
 }
 function paintBars(){
-  document.querySelectorAll('.track[data-tk]').forEach(t=>{const k=t.dataset.tk,v=S.min[k]||0,c=CAPMAX[k]??99;
+  document.querySelectorAll('.track[data-tk]').forEach(t=>{const k=t.dataset.tk,fl=FLOOR[k]||25,v=Math.max(S.min[k]||0,fl>25?fl:0),c=CAPMAX[k]??99;
     t.querySelector('.fill').style.width=v/99*100+'%'; t.querySelector('.over').style.width=(99-c)/99*100+'%';});
   document.querySelectorAll('[data-cap]').forEach(x=>{const k=x.dataset.cap,m=CAPMAX[k],f=CAPFREE[k]; x.textContent=m===0?'–':m??''; x.classList.toggle('less',m<f);
     x.title=m===0?'Your other picks do not fit together on any frame':m<f?`${m} is the highest with your other picks (${f} without them)`:'Highest value on the frames you allow';});
-  document.querySelectorAll('input[data-k]').forEach(x=>x.classList.toggle('toohigh',(S.min[x.dataset.k]||0)>(CAPMAX[x.dataset.k]??99)));
+  document.querySelectorAll('input[data-k]').forEach(x=>{const k=x.dataset.k,m=S.min[k],fl=FLOOR[k]||25,auto=fl>25&&fl>(m||0);
+    x.classList.toggle('toohigh',(m||0)>(CAPMAX[k]??99)); x.classList.toggle('auto',auto);
+    x.placeholder=auto?fl:'Any'; x.title=auto?`Your badges and other picks need at least ${fl}`:'';
+    if(x!==document.activeElement)x.value=m?Math.max(m,fl):'';});
 }
 const nameOf=k=>D.attributes.find(a=>a.key===k).name;
 
@@ -162,13 +172,13 @@ async function init(){
   $('attrs').innerHTML=['Finishing','Shooting','Playmaking','Defense'].map(c=>`<div class="panel p-${c}"><h2>${c}</h2>`+
      of(c).map(a=>`<div class="row"><div class="nm"><label>${a.name}</label>${togs(a)}</div><div class="track" data-tk="${a.key}"><div class="fill"></div><div class="over"></div>
        <div class="ctl">${box(a)}<span class="c" data-cap="${a.key}"></span>${up(a)}</div></div></div>`).join('')+`</div>`).join('')+
-    `<div class="side"><h2>Badges</h2><div class="ptn" id="nWant"></div><div id="sideFams"></div></div>`+
+    `<div class="side"><h2>Badges</h2><div class="ptn" id="nWant"></div><div id="needs"></div><div id="sideFams"></div></div>`+
     `<div class="panel p-Physicals phys">${of('Physicals').map(a=>`<div class="pi"><div class="cap" data-cap="${a.key}"></div><div class="mid">${box(a)}${up(a)}</div><div class="lab">${a.name}</div>${togs(a)}</div>`).join('')}</div>`;
-  const setMin=(k,v)=>{v=Math.round(v); const m=CAPMAX[k]??99; if(v>m&&v>(S.min[k]||0))v=Math.max(m,S.min[k]||0); v=Math.min(99,v); if(v>=25)S.min[k]=v; else delete S.min[k]; document.querySelector(`input[data-k="${k}"]`).value=S.min[k]??''; renderWant();};
+  const setMin=(k,v)=>{v=Math.round(v); const m=CAPMAX[k]??99; if(v>m&&v>(S.min[k]||0))v=Math.max(m,S.min[k]||0); v=Math.min(99,v); if(v>=25&&v>(FLOOR[k]||24))S.min[k]=v; else delete S.min[k]; document.querySelector(`input[data-k="${k}"]`).value=S.min[k]??''; renderWant();};
   $('attrs').oninput=e=>{const k=e.target.dataset.k; if(k){const v=parseInt(e.target.value); if(v>=25&&v<=99)S.min[k]=v; else delete S.min[k]; renderWant();}};
   const tg=(list,k)=>{const i=list.indexOf(k); if(i>=0)list.splice(i,1); else list.push(k);};
   $('attrs').onclick=e=>{const ar=e.target.closest('.arr'),tr=e.target.closest('.track');
-    if(ar){const k=ar.dataset.sk,d=+ar.dataset.d*(e.shiftKey?5:1); setMin(k,S.min[k]?S.min[k]+d:(d>0?25+d:0)); return;}
+    if(ar){const k=ar.dataset.sk,d=+ar.dataset.d*(e.shiftKey?5:1); const cur=Math.max(S.min[k]||25,FLOOR[k]||25); if(d>0||S.min[k])setMin(k,cur+d); return;}
     if(tr&&e.target.tagName!=='INPUT'){const b=tr.getBoundingClientRect(); setMin(tr.dataset.tk,Math.max(25,99*(e.clientX-b.left)/b.width)); return;}
     const p=e.target.dataset.prio, m=e.target.dataset.max;
     const l=e.target.dataset.low;
@@ -185,7 +195,7 @@ async function init(){
     if(!Object.keys(b.tiers).length)continue;
     if(b.category!==last){html+=(last?'</div>':'')+`<div class="panel p-${b.category}"><h2>${b.category} badges</h2>`; last=b.category;}
     const tip=Object.entries(b.tiers).map(([t,alts])=>`${t}: ${req(alts)}`).join('\n')+(b.description?`\n\n${b.description}`:'');
-    html+=`<div class="badge"><span data-ic="${b.name}"></span><span class="nm" data-tipb="${b.name}" style="cursor:help">${b.name}</span><span class="stars">`+
+    html+=`<div class="badge"><span data-ic="${b.name}"></span><span class="nm" data-tipb="${b.name}" style="cursor:help">${b.name}<small data-st="${b.name}"></small></span><span class="stars">`+
       D.tiers.map(t=>b.tiers[t]?`<button class="star" data-b="${b.name}" data-t="${t}" title="${t}: ${req(b.tiers[t]).replace(/"/g,'&quot;')}" aria-label="${b.name} ${t}" style="--t:${TIERC[t]}"></button>`:`<span style="width:21px"></span>`).join('')+`</span></div>`;
   }
   $('badges').innerHTML=html+'</div>';
@@ -215,9 +225,18 @@ function renderPos(){
   renderWant();
 }
 function renderBadges(){
-  document.querySelectorAll('[data-ic]').forEach(x=>x.innerHTML=badgeIcon(x.dataset.ic,S.badges[x.dataset.ic],34));
-  document.querySelectorAll('.star').forEach(s=>{const want=S.badges[s.dataset.b];
-    s.classList.toggle('on',!!want&&D.tiers.indexOf(s.dataset.t)<=D.tiers.indexOf(want));});
+  const ti=t=>D.tiers.indexOf(t), top=n=>ti(HAVE[n])>ti(S.badges[n])?HAVE[n]:S.badges[n];   // best of picked and earned
+  document.querySelectorAll('[data-ic]').forEach(x=>x.innerHTML=badgeIcon(x.dataset.ic,top(x.dataset.ic),34));
+  document.querySelectorAll('.star').forEach(s=>{const n=s.dataset.b,t=s.dataset.t;
+    s.classList.toggle('on',ti(t)<=ti(top(n))); s.classList.toggle('pick',S.badges[n]===t); s.classList.toggle('near',NEAR[n]?.tier===t);});
+  document.querySelectorAll('[data-st]').forEach(x=>{const n=x.dataset.st,w=S.badges[n],h=HAVE[n],r=NEAR[n],out=[];
+    if(w)out.push('You picked this'); if(h&&ti(h)>ti(w))out.push(`<b>Your picks give ${h}</b>`);
+    if(r)out.push(`<i>${r.tier} needs ${Object.entries(r.miss).map(([k,v])=>`${nameOf(k)} ${v}`).join(', ')}</i>`);
+    x.innerHTML=out.join('<br>'); x.closest('.badge').classList.toggle('got',!!(w||h));});
+  const all=Object.fromEntries(D.badges.map(b=>[b.name,top(b.name)]).filter(x=>x[1])), np=Object.keys(S.badges).length, ng=Object.keys(all).length-np;
+  $('nWant').textContent=ng||np?`Picked: ${np}${ng?` · Also included: ${ng}`:''}`:'Pick badges below';
+  $('needs').innerHTML=Object.entries(S.badges).map(([n,t])=>`<div><span style="color:${TIERC[t]}">${t} ${n}</span> needs ${req(D.badges.find(b=>b.name===n).tiers[t]||[])}</div>`).join('');
+  $('sideFams').innerHTML=famHtml(all);
 }
 function renderWant(){
   const w=[`<span>${posNames()}</span>`];
@@ -230,8 +249,7 @@ function renderWant(){
   if(S.tk)w.push(`<span>takeover: ${S.tk}</span>`);
   $('want').innerHTML=w.join('');
   $('who').textContent=S.poss.length===Object.keys(D.positions).length?'Every position':posNames();
-  const nb=Object.keys(S.badges).length; $('nWant').textContent=nb?`Badges you want: ${nb}`:'Pick badges below';
-  $('sideFams').innerHTML=famHtml(S.badges); paintBars();
+  paintBars();
   explain();
 }
 async function run(){
@@ -430,11 +448,22 @@ async function explain(){
   const allPicks=picks(), none=reach.ways({},[]);
   CAPFREE=Object.fromEntries(K.map((k,i)=>[k,reach.max(i,none)]));
   CAPMAX=Object.fromEntries(K.map((k,i)=>[k,reach.max(i,S.min[k]?picks(k):allPicks)])); paintBars();
+  // what the picks already force: stats, then the badges those stats give
+  const good=W=>{const k=reach.keep(W);return k.length?k:W;}, sure=good(allPicks), line=reach.floor(sure);
+  FLOOR=Object.fromEntries(K.map((k,i)=>[k,S.min[k]?reach.floor(good(picks(k)))[i]:line[i]])); paintBars();
+  HAVE={}; NEAR={};
+  const got=(s,a)=>Object.entries(ix(a)).every(([i,v])=>s[i]>=v);
+  for(const b of D.badges)for(const t of D.tiers)if(b.tiers[t]&&sure.every(s=>b.tiers[t].some(a=>got(s,a))))HAVE[b.name]=t;
   for(const b of D.badges){const W=S.badges[b.name]?picks(null,b.name):allPicks; let ok=false;
     for(const t of [...D.tiers].reverse()){if(!b.tiers[t])continue;
       ok=ok||reach.any(W.flatMap(s=>reach.ways(s,[b.tiers[t].map(ix)])));
+      // one of its stats is already there: say what is missing
+      if(ok&&!NEAR[b.name]&&D.tiers.indexOf(t)>Math.max(D.tiers.indexOf(HAVE[b.name]),D.tiers.indexOf(S.badges[b.name]))){
+        for(const a of b.tiers[t]){const e=Object.entries(a),miss=e.filter(([k,v])=>line[K.indexOf(k)]<v);
+          if(miss.length<e.length&&reach.any(allPicks.flatMap(s=>reach.ways(s,[[ix(a)]])))){NEAR[b.name]={tier:t,miss:Object.fromEntries(miss)};break;}}}
       const st=document.querySelector(`.star[data-b="${b.name}"][data-t="${t}"]`); if(!st)continue;
       st.classList.toggle('no',!ok); st.title=(ok?'':'Not possible with your other picks. ')+`${t}: ${req(b.tiers[t])}`;}}
+  renderBadges();
   const total=rows.length, ft=h=>`${Math.floor(h/12)}'${h%12}"`;
   const maxOf=(rs,k)=>rs.reduce((m,r)=>Math.max(m,r[ci(k)]),0);
   const reqTxt=alts=>alts.map(a=>Object.entries(a).map(([k,v])=>`${nm(k)} ${v}`).join(' + ')).join(' <span class="dim">or</span> ');

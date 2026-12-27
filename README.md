@@ -21,6 +21,9 @@ It runs in your browser. There is nothing to install.
 As you pick, the number beside each stat drops to the highest value it can still reach with your
 other picks. Orange means your picks lowered it. Badge tiers that no longer fit fade out.
 
+Picking a badge fills in the stats it needs, in green. It works the other way too: badges your stats
+already give light up, and badges you are part of the way to say what is still missing.
+
 | Button | Meaning |
 |---|---|
 | ▲ | Push this stat as high as it can go |

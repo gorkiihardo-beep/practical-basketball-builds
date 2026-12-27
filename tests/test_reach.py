@@ -69,3 +69,20 @@ def test_limits_match_solver(tmp_path):
         for k in range(sim.N):
             others = {a: v for a, v in mins.items() if sim.IDX[a] != k}
             assert res[k] == exact_max(pos, case["rows"], others, badges, k), (pos, mins, badges, sim.ATTRS[k])
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_badge_pick_sets_stat_floor(tmp_path):
+    rows = webapp.limits("C")["rows"]
+    tier = lambda b, t: [{sim.IDX[a]: v for a, v in r.items()} for r in sim.BADGES[b]["tiers"][t]]
+    f = tmp_path / "in.json"
+    f.write_text(json.dumps({"rules": webapp.game_data()["rules"], "rows": rows,
+                             "one": [tier("Deep Post Bag", "Diamond")], "either": [tier("Traffic Finisher", "Silver")]}))
+    js = ("const {makeReach}=require(process.argv[1]),d=JSON.parse(require('fs').readFileSync(process.argv[2]));d.rows.forEach(r=>r.p='C');"
+          "const R=makeReach(d.rows,d.rules);console.log(JSON.stringify([d.one,d.either].map(g=>R.floor(R.keep(R.ways({},g))))))")
+    one, either = json.loads(subprocess.run(["node", "-e", js, str(JS), str(f)], capture_output=True, text=True, check=True).stdout)
+    assert one == sim.linkage_fill([87 if a == "PC" else 25 for a in sim.ATTRS], [99] * sim.N)
+    ways = sim.BADGES["Traffic Finisher"]["tiers"]["Silver"]      # several ways: only what they share is certain
+    for i, a in enumerate(sim.ATTRS):
+        lines = [sim.linkage_fill([w.get(x, 25) for x in sim.ATTRS], [99] * sim.N)[i] for w in ways]
+        assert either[i] >= min(lines), a
