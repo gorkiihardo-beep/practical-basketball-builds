@@ -1,6 +1,5 @@
 # Practical Basketball Build Optimizer
 
-An AI-assisted research system that finds the strongest builds in the Roblox game
 **[ALPHA] Practical Basketball** (place 80681221431821).
 
 **Website:** https://gorkiihardo-beep.github.io/practical-basketball-builds/
