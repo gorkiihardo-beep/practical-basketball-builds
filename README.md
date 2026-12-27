@@ -18,16 +18,6 @@ It has three layers:
    provably best stat line for a scoring profile. It uses a mixed-integer program (HiGHS). Search
    runs in three stages: an LP bound on every frame, MILP on the most promising frames, then an
    exact re-solve of the leaders.
-3. **Multi-agent research loop** (`pbopt/research/`), which runs in rounds:
-   - **Haiku** explorers propose many experiments: weight tweaks, hard floors, badge or takeover
-     targets, and frame regions.
-   - The engine solves each experiment over every frame, which means thousands of builds per
-     experiment.
-   - **Sonnet** compares the shortlist and names archetypes, trade-offs and red flags.
-   - **Opus** picks the champions and revises the meta model when the evidence supports it. Then it
-     writes the next round's directives.
-
-   State persists in `runs/`, so later rounds build on what earlier rounds learned.
 
 ## Where the numbers come from
 
