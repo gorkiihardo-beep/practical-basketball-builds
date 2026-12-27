@@ -84,6 +84,7 @@ Double-click `Build Finder.bat` (or run `python -m pbopt.webapp`), then use the 
 - Click a star for the minimum tier you want on each badge. Hover a badge name to see each tier's requirements.
 - Enter stat minimums. ★ gives a stat priority; ▲ pushes one stat as high as it can go while everything else still holds.
 - **Find builds** runs the exact optimizer over every frame of those positions. It shows the best builds with full stats, caps, badges and takeovers.
+- As you set stats and badges, the number beside every other stat drops to the highest value still possible with your picks, and badge tiers that no longer fit fade out. These limits are exact (`pbopt/web/assets/reach.js`, checked against the solver in `tests/test_reach.py`).
 - If no build can meet every requirement, the page says which requirement is the blocker.
 - Each result is tagged with where its caps come from: "caps read from game" (measured on the Player Profile screen) or "caps predicted" (from the linear cap model; about 1 value in 125 is off by 1). Before finalizing a build with predicted caps, read its frame in-game with `tools/scan_caps.py --list`.
 

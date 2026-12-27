@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="assets/ui.css">
 <script src="assets/ui.js"></script>
 <script src="engine.js"></script>
+<script src="assets/reach.js"></script>
 <style>
 body{padding-bottom:92px}
 .setup{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 24px 16px}
@@ -29,7 +30,8 @@ input::placeholder{color:#c9c3bd;font-size:13px;opacity:1}
 .stars{display:flex}
 .star{width:21px;height:28px;border:0;background:none;padding:3px 2px;opacity:.3}
 .star::before{content:"";display:block;height:100%;background:var(--t);clip-path:polygon(50% 0,100% 18%,92% 70%,50% 100%,8% 70%,0 18%)}
-.star.on{opacity:1}.star:hover{opacity:.8}
+.star.no{opacity:.07;cursor:not-allowed}.star.on{opacity:1}.star:not(.no):hover{opacity:.8}
+[data-cap].less{color:var(--warn);font-weight:700}input.toohigh{color:var(--bad)!important}
 .want{display:flex;flex-wrap:wrap;gap:6px;padding:16px 24px 0}
 .want span{font-size:13px;padding:4px 11px;border-radius:7px;background:var(--dark)}
 .wide{padding:14px 24px 0}
@@ -78,7 +80,7 @@ summary{cursor:pointer}
   <div class="fsel"><span class="k">Anomaly</span><div class="chips" id="anoms"></div></div>
   <div class="fsel"><span class="k">Takeover</span><select id="tk"></select></div>
   <div class="hint" id="tkdesc" style="flex-basis:100%;text-align:center"></div>
-  <div class="hint" style="flex-basis:100%;text-align:center">Set the lowest value you accept on any stat. ★ matters more, ▲ push as high as possible, ▼ matters less. Click order sets the rank.</div>
+  <div class="hint" style="flex-basis:100%;text-align:center">Set the lowest value you accept on any stat. The number on the right is the highest that stat can still go; orange means your other picks lowered it. ★ matters more, ▲ push as high as possible, ▼ matters less. Click order sets the rank.</div>
 </div>
 <div class="board" id="attrs"></div>
 <div class="badges" id="badges"></div>
@@ -89,7 +91,7 @@ summary{cursor:pointer}
 <div class="wide"><div class="box"><details class="help"><summary>How the Finder works (what ★ ▲ ▼ and the numbers mean)</summary>
     <div class="helpbody">
     <p><b>The game's rule.</b> Every frame (position + height + wingspan + weight + body + anomaly) has a <b>cap</b> for each stat, and one upgrade bar. Raising stats fills the bar. A finished build is one where the bar is full (BUILD MAXED OUT). So every build is a trade: points spent on one stat are points not spent on another. The Finder tries every frame and every way of spending the bar, and returns the best ones.</p>
-    <p><b>Number box = hard minimum.</b> "Speed 80" means: never show me a build with Speed under 80. If no frame can do all your minimums together, you get "No build can do all of that" and the reason.</p>
+    <p><b>Number box = hard minimum.</b> "Speed 80" means: never show me a build with Speed under 80. The number to the right is the highest that stat can still reach together with everything else you picked, so it drops as you raise other stats. Orange = lowered by your picks, red = your number is too high. Badge tiers that no longer fit fade out. If no frame can do all your minimums together, you get "No build can do all of that" and the reason.</p>
     <p><b>Badge star = hard minimum too.</b> Picking Amethyst on Iron Screens means: the build must reach Amethyst Iron Screens. Hover a badge to see the stats each tier needs.</p>
     <p><b>▲ Push as high as possible</b> (numbered by click order). ▲1 is pushed to the highest value any build can reach while keeping all your minimums and badges. That value is then locked, and ▲2 is pushed as high as it can go <i>without lowering ▲1</i>, and so on. ▲ is the strongest tool: ▲1 wins every trade against everything below it. Each ▲ adds about 6 search steps, so 4 ▲ takes several minutes.</p>
     <p><b>★ Priority</b> (numbered by click order). After the hard rules and the ▲ steps, the leftover points are shared out by a score. ★ makes a stat count for more in that score: ★1 about ×4, ★2 ×3, ★3 ×2.2, ★4 ×1.7, ★5 ×1.4, later ones ×1.25. It is a strong preference, not a guarantee. A ★ on a stat that also has ▲ does almost nothing, because ▲ already pushed it to its maximum.</p>
@@ -115,7 +117,8 @@ summary{cursor:pointer}
 const TIERC={Bronze:'var(--bronze)',Silver:'var(--silver)',Gold:'var(--gold)',Diamond:'var(--diamond)',Amethyst:'var(--amethyst)'};
 const CATC={Finishing:'var(--fin)',Shooting:'var(--sho)',Playmaking:'var(--pla)',Defense:'var(--def)',Physicals:'var(--phy)'};
 const CATS=['Finishing','Shooting','Playmaking','Defense'];
-let CAPMAX={};
+let CAPMAX={};      // highest value each stat can still reach with everything else picked
+let CAPFREE={};     // the same with nothing picked
 const S={poss:['C'],bodies:new Set(),anoms:new Set(),min:{},prio:[],maxi:[],low:[],badges:{},tk:'',ranges:null};
 let LAST=null;
 let D=null;
@@ -133,7 +136,9 @@ function famHtml(badges,empty){
 function paintBars(){
   document.querySelectorAll('.track[data-tk]').forEach(t=>{const k=t.dataset.tk,v=S.min[k]||0,c=CAPMAX[k]??99;
     t.querySelector('.fill').style.width=v/99*100+'%'; t.querySelector('.over').style.width=(99-c)/99*100+'%';});
-  document.querySelectorAll('[data-cap]').forEach(x=>x.textContent=CAPMAX[x.dataset.cap]??'');
+  document.querySelectorAll('[data-cap]').forEach(x=>{const k=x.dataset.cap,m=CAPMAX[k],f=CAPFREE[k]; x.textContent=m===0?'–':m??''; x.classList.toggle('less',m<f);
+    x.title=m===0?'Your other picks do not fit together on any frame':m<f?`${m} is the highest with your other picks (${f} without them)`:'Highest value on the frames you allow';});
+  document.querySelectorAll('input[data-k]').forEach(x=>x.classList.toggle('toohigh',(S.min[x.dataset.k]||0)>(CAPMAX[x.dataset.k]??99)));
 }
 const nameOf=k=>D.attributes.find(a=>a.key===k).name;
 
@@ -156,10 +161,10 @@ async function init(){
   const of=c=>D.attributes.filter(a=>a.category===c);
   $('attrs').innerHTML=['Finishing','Shooting','Playmaking','Defense'].map(c=>`<div class="panel p-${c}"><h2>${c}</h2>`+
      of(c).map(a=>`<div class="row"><div class="nm"><label>${a.name}</label>${togs(a)}</div><div class="track" data-tk="${a.key}"><div class="fill"></div><div class="over"></div>
-       <div class="ctl">${box(a)}<span class="c" data-cap="${a.key}" title="Highest cap on the frames you allow"></span>${up(a)}</div></div></div>`).join('')+`</div>`).join('')+
+       <div class="ctl">${box(a)}<span class="c" data-cap="${a.key}"></span>${up(a)}</div></div></div>`).join('')+`</div>`).join('')+
     `<div class="side"><h2>Badges</h2><div class="ptn" id="nWant"></div><div id="sideFams"></div></div>`+
-    `<div class="panel p-Physicals phys">${of('Physicals').map(a=>`<div class="pi"><div class="cap" data-cap="${a.key}" title="Highest cap on the frames you allow"></div><div class="mid">${box(a)}${up(a)}</div><div class="lab">${a.name}</div>${togs(a)}</div>`).join('')}</div>`;
-  const setMin=(k,v)=>{v=Math.min(99,Math.round(v)); if(v>=25)S.min[k]=v; else delete S.min[k]; document.querySelector(`input[data-k="${k}"]`).value=S.min[k]??''; renderWant();};
+    `<div class="panel p-Physicals phys">${of('Physicals').map(a=>`<div class="pi"><div class="cap" data-cap="${a.key}"></div><div class="mid">${box(a)}${up(a)}</div><div class="lab">${a.name}</div>${togs(a)}</div>`).join('')}</div>`;
+  const setMin=(k,v)=>{v=Math.round(v); const m=CAPMAX[k]??99; if(v>m&&v>(S.min[k]||0))v=Math.max(m,S.min[k]||0); v=Math.min(99,v); if(v>=25)S.min[k]=v; else delete S.min[k]; document.querySelector(`input[data-k="${k}"]`).value=S.min[k]??''; renderWant();};
   $('attrs').oninput=e=>{const k=e.target.dataset.k; if(k){const v=parseInt(e.target.value); if(v>=25&&v<=99)S.min[k]=v; else delete S.min[k]; renderWant();}};
   const tg=(list,k)=>{const i=list.indexOf(k); if(i>=0)list.splice(i,1); else list.push(k);};
   $('attrs').onclick=e=>{const ar=e.target.closest('.arr'),tr=e.target.closest('.track');
@@ -184,7 +189,7 @@ async function init(){
       D.tiers.map(t=>b.tiers[t]?`<button class="star" data-b="${b.name}" data-t="${t}" title="${t}: ${req(b.tiers[t]).replace(/"/g,'&quot;')}" aria-label="${b.name} ${t}" style="--t:${TIERC[t]}"></button>`:`<span style="width:21px"></span>`).join('')+`</span></div>`;
   }
   $('badges').innerHTML=html+'</div>';
-  $('badges').onclick=e=>{const s=e.target.closest('.star'); if(!s)return; const b=s.dataset.b,t=s.dataset.t;
+  $('badges').onclick=e=>{const s=e.target.closest('.star'); if(!s)return; const b=s.dataset.b,t=s.dataset.t; if(s.classList.contains('no')&&!s.classList.contains('on'))return;
     S.badges[b]===t?delete S.badges[b]:S.badges[b]=t; renderBadges(); renderWant();};
   $('tk').onchange=e=>{S.tk=e.target.value; const t=D.takeovers.find(x=>x.name===S.tk); $('tkdesc').textContent=t?(t.description+(t.paths.length?'  Needs: '+req(t.paths):'')):''; renderWant();};
   $('go').onclick=run;
@@ -415,7 +420,21 @@ async function explain(){
   const hl=+$('hlo').value,hh=+$('hhi').value,wl=+$('wlo').value,wh=+$('whi').value;
   let rows=L.rows.filter(r=>r[0]>=Math.min(hl,hh)&&r[0]<=Math.max(hl,hh)&&r[2]>=Math.min(wl,wh)&&r[2]<=Math.max(wl,wh)
     &&(!S.bodies.size||S.bodies.has(L.bodies[r[3]]))&&(!S.anoms.size||S.anoms.has(L.anomalies[r[4]])));
-  CAPMAX=Object.fromEntries(K.map(k=>[k,rows.length?rows.reduce((m,r)=>Math.max(m,r[ci(k)]),0):25])); paintBars();
+  // what is still possible: each stat and badge tier is checked against all the other picks
+  const T=(D.takeovers||[]).find(x=>x.name===S.tk), ix=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[K.indexOf(k),v]));
+  const usable=T?rows.filter(r=>(!T.positions||T.positions.includes(r.p))&&!(T.excludes||[]).includes(r.p)):rows;
+  const reach=makeReach(usable,D.rules), tiersOf=b=>D.badges.find(x=>x.name===b).tiers;
+  const picks=(noStat,noBadge)=>{const m={...S.min}; delete m[noStat];
+    const g=Object.entries(S.badges).filter(([b])=>b!==noBadge).map(([b,t])=>(tiersOf(b)[t]||[]).map(ix));
+    if(T&&!T.always&&T.paths.length)g.push(T.paths.map(ix)); return reach.ways(ix(m),g);};
+  const allPicks=picks(), none=reach.ways({},[]);
+  CAPFREE=Object.fromEntries(K.map((k,i)=>[k,reach.max(i,none)]));
+  CAPMAX=Object.fromEntries(K.map((k,i)=>[k,reach.max(i,S.min[k]?picks(k):allPicks)])); paintBars();
+  for(const b of D.badges){const W=S.badges[b.name]?picks(null,b.name):allPicks; let ok=false;
+    for(const t of [...D.tiers].reverse()){if(!b.tiers[t])continue;
+      ok=ok||reach.any(W.flatMap(s=>reach.ways(s,[b.tiers[t].map(ix)])));
+      const st=document.querySelector(`.star[data-b="${b.name}"][data-t="${t}"]`); if(!st)continue;
+      st.classList.toggle('no',!ok); st.title=(ok?'':'Not possible with your other picks. ')+`${t}: ${req(b.tiers[t])}`;}}
   const total=rows.length, ft=h=>`${Math.floor(h/12)}'${h%12}"`;
   const maxOf=(rs,k)=>rs.reduce((m,r)=>Math.max(m,r[ci(k)]),0);
   const reqTxt=alts=>alts.map(a=>Object.entries(a).map(([k,v])=>`${nm(k)} ${v}`).join(' + ')).join(' <span class="dim">or</span> ');
@@ -427,21 +446,23 @@ async function explain(){
   h+=`<h4>1 · Must-haves (every result will have these)</h4>`;
   if(!mins.length&&!bads.length&&!S.tk)h+=`<div class="dim">None. Any ${posN} frame is allowed.</div>`;
   else{h+='<ul>';
-    for(const [k,v] of mins){const m=maxOf(rows,k);
+    for(const [k,v] of mins){const m=maxOf(rows,k),c=CAPMAX[k];
       h+=`<li>${nm(k)} at least <b>${v}</b>. `+(m<v?`<span class="bad">Impossible: the highest ${nm(k)} cap on any allowed ${posN} frame is ${m}.</span>`
-        :`<span class="dim">Highest cap available: ${m}. Anomalies that can reach ${v}: ${where(rows,k,v)}.</span>`)+`</li>`;
-      if(m<v)warn.push(`${nm(k)} ${v} cannot be reached (max ${m}).`);}
+        :c<v?`<span class="bad">${c?`Too high with your other picks: they leave room for ${c} at most.`:'Your other picks already do not fit together.'}</span>`
+        :`<span class="dim">Highest with your other picks: ${c}. Anomalies that can reach ${v}: ${where(rows,k,v)}.</span>`)+`</li>`;
+      if(m<v)warn.push(`${nm(k)} ${v} cannot be reached (max ${m}).`);
+      else if(c&&c<v)warn.push(`${nm(k)} ${v} does not fit with your other picks (max ${c}).`);}
     for(const [b,t] of bads){const B=D.badges.find(x=>x.name===b), alts=B.tiers[t]||[], n=rows.filter(r=>badgeOk(r,alts)).length;
       h+=`<li><span style="color:${TIERC[t]}">${t} ${b}</span>: needs ${reqTxt(alts)}. `+(n?`<span class="dim">${n} frames have caps for it.</span>`:`<span class="bad">No allowed frame has the caps for this.</span>`)+`</li>`;
       if(!n)warn.push(`${t} ${b} is out of reach.`);}
     if(S.tk){const T=(D.takeovers||[]).find(x=>x.name===S.tk);h+=`<li>Takeover <b>${S.tk}</b>`+(T&&T.paths&&T.paths.length&&!T.always?`: needs ${reqTxt(T.paths)}.`:'.')+`</li>`;}
     h+='</ul>';}
   // joint feasibility on caps
-  const fits=rows.filter(r=>mins.every(([k,v])=>r[ci(k)]>=v)&&bads.every(([b,t])=>badgeOk(r,(D.badges.find(x=>x.name===b).tiers[t]||[]))));
+  const fits=reach.frames(allPicks);
   if(mins.length||bads.length){
     if(poss.length>1)h+=`<div>By position: ${poss.map(p=>{const n=fits.filter(r=>r.p===p).length;return `<span class="${n?'ok':'bad'}">${p} ${n} of ${rows.filter(r=>r.p===p).length} frames</span>`}).join(', ')}</div>`;
-    h+=fits.length?`<div class="ok">${fits.length} of ${total} frames have high enough caps for all of these at once.</div><div class="dim">Caps are only the ceiling. Whether the upgrade bar has enough points to reach all of them in one build is what FIND BUILDS checks.</div>`
-      :`<div class="bad">No single frame has caps for all of these together, even though each one alone may be possible. Lower a minimum or a badge tier.</div>`;
+    h+=fits.length?`<div class="ok">${fits.length} of ${total} frames can do all of these in one build.</div>`
+      :`<div class="bad">No frame can do all of these in one build, even though each one alone may be possible. Lower a minimum or a badge tier.</div>`;
     if(!fits.length)warn.push('No frame can do all must-haves together.');
     if(fits.length){const an={};fits.forEach(r=>{const a=L.anomalies[r[4]]+' / '+L.bodies[r[3]];an[a]=(an[a]||0)+1});
       h+=`<div class="dim">Those frames: ${Object.entries(an).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([a,n])=>`${a} (${n})`).join(', ')}. Heights ${ft(Math.min(...fits.map(r=>r[0])))}–${ft(Math.max(...fits.map(r=>r[0])))}.</div>`;}
@@ -462,8 +483,8 @@ async function explain(){
   const base=fits.length?fits:rows;
   h+=`<h4>2 · Pushed as high as possible, in this order (▲)</h4>`;
   if(!S.maxi.length)h+=`<div class="dim">Nothing. Click ▲ on a stat to make the Finder squeeze it to its maximum.</div>`;
-  else{h+='<ol>';S.maxi.forEach((k,i)=>{const m=maxOf(base,k), mn=S.min[k];
-    h+=`<li><b>${nm(k)}</b>: ${i===0?'made as high as any build can get it':`then made as high as possible <i>without lowering ${S.maxi.slice(0,i).map(nm).join(', ')}</i>`}${mn?`, at least ${mn}`:''}. <span class="dim">Ceiling from caps: ${m}${i>0?' (the real result is usually lower, because earlier ▲ stats come first)':''}.</span></li>`;});
+  else{h+='<ol>';S.maxi.forEach((k,i)=>{const m=CAPMAX[k]||maxOf(base,k), mn=S.min[k];
+    h+=`<li><b>${nm(k)}</b>: ${i===0?'made as high as any build can get it':`then made as high as possible <i>without lowering ${S.maxi.slice(0,i).map(nm).join(', ')}</i>`}${mn?`, at least ${mn}`:''}. <span class="dim">Highest possible: ${m}${i>0?' (the real result is usually lower, because earlier ▲ stats come first)':''}.</span></li>`;});
     h+='</ol>';
     if(S.maxi.length>1)h+=`<div class="dim">▲1 beats everything. ▲${S.maxi.length} only gets what is left after the first ${S.maxi.length-1} are locked.</div>`;}
   // 3. priorities

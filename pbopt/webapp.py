@@ -45,6 +45,8 @@ def game_data() -> dict:
                    "excludes": r["excludes"], "description": desc.get(r["name"], "")})
     return {"attributes": g["attributes"], "positions": g["positions"], "tiers": TIERS,
             "tierCost": g["tierCost"], "badges": badges, "takeovers": tk, "bodies": sim.BODY_TYPES,
+            "rules": {"links": sim.LINKS, "ratio": {p: g["bar"]["K"][p]["ratio"] for p in sim.POSITIONS},
+                      "tierBreak": sim.TIER_BREAK, "tier2": sim.TIER2_W},
             "positionNames": getattr(sim, "POSITION_NAMES", {})}
 
 
