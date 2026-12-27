@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player Upgrade · Practical Basketball</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/ui.css">
+<script src="assets/ui.js"></script>
+<script src="engine.js"></script>
+<style>
+.frame{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 24px 16px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 340px;gap:16px 22px;padding:0 24px}
+.side{grid-column:5;grid-row:1/3}
+.phys{grid-column:1/5}
+.below{display:grid;grid-template-columns:auto minmax(0,1fr) 340px;gap:22px;padding:16px 24px;align-items:center}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:0 24px 28px}
+.nx{padding:4px 0}.nx em{color:var(--mute);font-style:normal}
+.err{color:var(--warn);font-size:13px;margin-top:8px}
+.fillbox{text-align:center}
+@media(max-width:1500px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}.side,.phys{grid-column:1/-1;grid-row:auto}}
+@media(max-width:1100px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.below,.more{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.top,.board{grid-template-columns:minmax(0,1fr)}.phys{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><div><span class="src" id="src"></span></div>
+  <div class="title"><h1>PLAYER UPGRADE</h1><div class="maxed" id="maxed"></div></div>
+  <div class="r"><a class="pill" href="explorer.html">Build Explorer</a><a class="pill" href="index.html">Build Finder</a></div>
+</div>
+<div class="frame" id="frame"></div>
+<div class="board">
+  <div class="panel p-Finishing" id="P-Finishing"><h2>Finishing</h2></div>
+  <div class="panel p-Shooting" id="P-Shooting"><h2>Shooting</h2></div>
+  <div class="panel p-Playmaking" id="P-Playmaking"><h2>Playmaking</h2></div>
+  <div class="panel p-Defense" id="P-Defense"><h2>Defense</h2></div>
+  <div class="side"><h2>Badges</h2><div class="ptn" id="ptn"></div><div id="fams"></div></div>
+  <div class="panel p-Physicals phys" id="phys"></div>
+</div>
+<div class="below">
+  <div class="btns"><a class="pill r" href="index.html">Back</a><button class="pill g" id="abbtn">Build in game</button><button class="pill y" id="reset">Reset</button>
+    <button class="pill" id="fill">Auto-fill bar</button><button class="pill" id="copy">Copy build</button><button class="pill" id="savebtn">Save build</button><button class="pill" id="expbtn">Export</button></div>
+  <div class="hint">Arrows move by 1, or 5 with Shift. Click a bar to jump to a value. <span id="copied" style="color:var(--accent)"></span></div>
+  <div class="fillbox"><div class="hint">Fill this bar below by upgrading attributes.</div>
+    <div class="fb"><span>25</span><div class="t"><s id="fbar"></s></div><b>99</b></div><div id="fnum"></div></div>
+</div>
+<div class="more">
+  <div class="box"><h3>Takeovers available</h3><div id="tks"></div><div class="err" id="errs"></div></div>
+  <div class="box"><h3>Cheapest next badge tiers</h3><div id="next"></div></div>
+</div>
+<script>
+const TC={Bronze:'var(--bronze)',Silver:'var(--silver)',Gold:'var(--gold)',Diamond:'var(--diamond)',Amethyst:'var(--amethyst)'};
+const PHYS=['STA','SP','AC','VT','STR'];
+let D,F,S,R;
+const $=id=>document.getElementById(id);
+const ft=h=>`${Math.floor(h/12)}'${h%12}`;
+
+async function boot(){
+  D=await (await fetch('/api/data')).json();
+  const q=new URLSearchParams(location.search);
+  if(q.get('f')){const [pos,h,ws,w,body,an]=q.get('f').split(',');F={pos,height:+h,wingspan:+ws,weight:+w,body,anomaly:an};}
+  else{const P=D.positions.C;F={pos:'C',height:P.default[0],wingspan:P.default[1],weight:P.default[2],body:'Normal',anomaly:'None'};}
+  S=q.get('s')?q.get('s').split(',').map(Number):Array(22).fill(25);
+  buildPanels(); await call({});
+}
+function buildPanels(){
+  for(const c of ['Finishing','Shooting','Playmaking','Defense']){
+    const el=$('P-'+c); el.querySelectorAll('.row').forEach(x=>x.remove());
+    D.attributes.forEach((a,i)=>{ if(a.category!==c)return;
+      el.insertAdjacentHTML('beforeend',`<div class="row"><div class="nm">${a.name}</div><div class="track" data-i="${i}">
+        <div class="fill"></div><div class="over"></div>
+        <div class="ctl"><button class="arr" data-i="${i}" data-d="-1" aria-label="${a.name} down"></button><span class="v"></span><span class="c"></span><button class="arr up" data-i="${i}" data-d="1" aria-label="${a.name} up"></button></div></div></div>`);});
+  }
+  $('phys').innerHTML=PHYS.map(k=>{const i=D.attributes.findIndex(a=>a.key===k);
+    return `<div class="pi"><div class="cap" id="pc${i}"></div><div class="mid"><button class="arr" data-i="${i}" data-d="-1" aria-label="${k} down"></button><b id="pv${i}"></b><button class="arr up" data-i="${i}" data-d="1" aria-label="${k} up"></button></div><div class="lab">${D.attributes[i].name}</div></div>`}).join('');
+  document.body.onclick=e=>{
+    const a=e.target.closest('.arr'); if(a&&a.dataset.i!==undefined){const i=+a.dataset.i; call({set:[i,S[i]+(+a.dataset.d)*(e.shiftKey?5:1)]}); return;}
+    const t=e.target.closest('.track'); if(t){const r=t.getBoundingClientRect(); const v=Math.round(99*(e.clientX-r.left)/r.width); call({set:[+t.dataset.i,Math.max(25,Math.min(99,v))]});}
+  };
+}
+function frameUI(){
+  const P=D.positions[F.pos], pos=Object.keys(D.positions);
+  const item=(k,label,val,key)=>`<div class="fsel"><span class="k">${label}</span><button class="arr" data-f="${key}" data-d="-1" aria-label="${label} down"></button><b>${val}</b><button class="arr up" data-f="${key}" data-d="1" aria-label="${label} up"></button></div>`;
+  $('frame').innerHTML=item('p','Position',(D.positionNames[F.pos]||F.pos).toUpperCase(),'pos')+item('h','Height',ft(F.height),'height')+
+    item('w','Wingspan',ft(F.wingspan),'wingspan')+item('x','Weight',F.weight,'weight')+item('a','Anomaly',F.anomaly.toUpperCase(),'anomaly')+item('b','Body',F.body.toUpperCase(),'body');
+  $('frame').onclick=e=>{const b=e.target.closest('button'); if(!b)return; const d=+b.dataset.d, k=b.dataset.f;
+    if(k==='pos'){const i=(pos.indexOf(F.pos)+d+pos.length)%pos.length; const np=pos[i], Q=D.positions[np];
+      F={pos:np,height:Q.default[0],wingspan:Q.default[1],weight:Q.default[2],body:F.body,anomaly:'None'}; S=Array(22).fill(25);}
+    else if(k==='height'){F.height=Math.max(P.height[0],Math.min(P.height[1],F.height+d)); F.wingspan=Math.max(F.height,Math.min(F.height+5,F.wingspan));}
+    else if(k==='wingspan'){F.wingspan=Math.max(F.height,Math.min(F.height+5,F.wingspan+d));}
+    else if(k==='weight'){F.weight=Math.max(P.weight[0],Math.min(P.weight[1],F.weight+5*d));}
+    else if(k==='anomaly'){const L=P.anomalies; F.anomaly=L[(L.indexOf(F.anomaly)+d+L.length)%L.length];}
+    else if(k==='body'){const L=D.bodies; F.body=L[(L.indexOf(F.body)+d+L.length)%L.length];}
+    call({});};
+}
+async function call(extra){
+  const r=await (await fetch('/api/eval',{method:'POST',body:JSON.stringify({frame:F,stats:S,...extra})})).json();
+  if(r.error){$('errs').textContent=r.error;return;}
+  R=r; S=r.stats; render();
+  history.replaceState(null,'',`upgrade.html?f=${[F.pos,F.height,F.wingspan,F.weight,F.body,F.anomaly].join(',')}&s=${S.join(',')}`);
+}
+function render(){
+  frameUI();
+  $('src').className='src '+(R.caps_source==='measured'?'m':'p');
+  $('src').textContent=R.caps_source==='measured'?'caps read from game':'caps predicted (±1 possible)';
+  $('maxed').textContent=R.bar.maxed?'BUILD MAXED OUT':'';
+  document.querySelectorAll('.track').forEach(t=>{const i=+t.dataset.i,v=S[i],c=R.caps[i];
+    t.querySelector('.fill').style.width=(v/99*100)+'%';
+    t.querySelector('.over').style.width=((99-c)/99*100)+'%';
+    t.querySelector('.v').textContent=v; t.querySelector('.c').textContent=c;});
+  PHYS.forEach(k=>{const i=D.attributes.findIndex(a=>a.key===k); $('pv'+i).textContent=S[i]; $('pc'+i).textContent=R.caps[i];});
+  $('ptn').textContent=`Points Needed to Max: ${R.badge_points}`;
+  $('fams').innerHTML=['Finishing','Shooting','Playmaking','Defense','Other'].map(c=>{
+    const list=R.badges[c]||[]; const n=c==='Other'?'—':(R.by_category[c]??list.length);
+    return `<div class="fam"><div class="hd">${c.toUpperCase()}<i>${n}</i></div>${list.length?`<div class="icons">`+
+      list.map(b=>`${badgeIcon(b.name,b.tier)}`).join('')+`</div>`:''}</div>`}).join('');
+  $('fbar').style.width=((R.bar.display-25)/74*100)+'%';
+  $('fnum').textContent=`${R.bar.display} / 99`;
+  $('tks').innerHTML=R.takeovers.map(t=>`<span class="tk" data-tipt="${t}" style="cursor:help">${t}</span>`).join('');
+  $('errs').textContent=(R.errors||[]).join(' · ');
+  const nm=k=>D.attributes.find(a=>a.key===k).name;
+  $('next').innerHTML=(R.next||[]).slice(0,10).map(n=>`<div class="nx"><b data-tipb="${n.badge}" data-tier="${n.from||''}" style="cursor:help">${n.to} ${n.badge}</b> <em>+${n.points}:</em> ${Object.entries(n.needs).map(([k,v])=>`${nm(k)} +${v}`).join(', ')}</div>`).join('');
+}
+$('reset').onclick=()=>{S=Array(22).fill(25);call({})};
+$('fill').onclick=()=>call({fill:true});
+$('copy').onclick=async()=>{
+  const by=c=>D.attributes.filter(a=>a.category===c).map(a=>{const i=D.attributes.indexOf(a);return `${a.name} ${S[i]}/${R.caps[i]}`}).join(', ');
+  const bl=Object.values(R.badges).flat().sort((a,b)=>D.tiers.indexOf(b.tier)-D.tiers.indexOf(a.tier)).map(b=>`${b.tier} ${b.name}`).join(', ');
+  const txt=`${R.label}\n`+['Finishing','Shooting','Playmaking','Defense','Physicals'].map(c=>`${c}: ${by(c)}`).join('\n')+
+    `\nBadges (${R.badge_points} pts): ${bl}\nTakeovers: ${R.takeovers.join(', ')}\nBar: ${R.bar.display}/99${R.bar.maxed?' (MAXED)':''} · caps ${R.caps_source}\nLink: ${location.href}`;
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied. Paste it to Claude.';}
+  catch(e){prompt('Copy this:',txt);}
+};
+function asBuild(){
+  const o=(arr)=>Object.fromEntries(D.attributes.map((a,i)=>[a.key,arr[i]]));
+  const bd={};Object.values(R.badges).flat().forEach(b=>bd[b.name]=b.tier);
+  return {label:R.label,frame:{...F},stats:o(S),caps:o(R.caps),badges:bd,badge_points:R.badge_points,takeovers:R.takeovers,caps_source:R.caps_source,score:0};
+}
+function buildTxt(){
+  const by=c=>D.attributes.filter(a=>a.category===c).map(a=>{const i=D.attributes.indexOf(a);return `${a.name} ${S[i]}/${R.caps[i]}`}).join(', ');
+  const bl=Object.values(R.badges).flat().sort((a,b)=>D.tiers.indexOf(b.tier)-D.tiers.indexOf(a.tier)).map(b=>`${b.tier} ${b.name}`).join(', ');
+  return `${R.label}\n`+['Finishing','Shooting','Playmaking','Defense','Physicals'].map(c=>`${c}: ${by(c)}`).join('\n')+
+    `\nBadges (${R.badge_points} pts): ${bl}\nTakeovers: ${R.takeovers.join(', ')}\nBar: ${R.bar.display}/99${R.bar.maxed?' (MAXED)':''} · caps ${R.caps_source}\nLink: ${location.href}\n`;
+}
+$('savebtn').onclick=()=>{const n=prompt('Name this build:',R.label);if(!n)return;
+  let L=[];try{L=JSON.parse(localStorage.getItem('bf_saved')||'[]')}catch(e){}
+  L.push({name:n,t:Date.now(),build:asBuild()});localStorage.setItem('bf_saved',JSON.stringify(L));
+  $('copied').textContent='Saved. It shows under "Saved builds" in the Build Finder.';};
+$('expbtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildTxt()],{type:'text/plain'}));
+  a.download=R.label.replace(/[^\w'"\/ .-]/g,'').replace(/["'\/ ]+/g,'_')+'.txt';a.click();};
+
+// ---------- hover cards: what badges / takeovers do
+(function(){
+  const box=document.createElement('div');
+  box.className='tip';
+  document.body.appendChild(box);
+  const TCOL={Bronze:'var(--bronze)',Silver:'var(--silver)',Gold:'var(--gold)',Diamond:'var(--diamond)',Amethyst:'var(--amethyst)'};
+  const nm=k=>(D.attributes.find(a=>a.key===k)||{name:k}).name;
+  const alt=a=>a.map(r=>Object.entries(r).map(([k,v])=>`${nm(k)} ${v}`).join(' + ')).join('<br><i style="color:#aaa39b">or</i> ');
+  function badgeHtml(n,cur){const b=D.badges.find(x=>x.name===n); if(!b)return '';
+    let h=`<b style="font-size:14px">${b.name}</b> <span style="color:#aaa39b">· ${b.category}${b.family&&b.family!==b.category?' / '+b.family:''}</span>`;
+    h+=`<div style="margin:6px 0">${b.description||'<i style="color:#aaa39b">No description in the game data.</i>'}</div>`;
+    h+='<table style="border-collapse:collapse;font-size:12px">'+D.tiers.filter(t=>b.tiers[t]).map(t=>`<tr style="${cur===t?'background:#39342f':''}"><td style="color:${TCOL[t]};padding:2px 8px 2px 0;font-weight:700;vertical-align:top">${t}${cur===t?' ◀':''}</td><td style="padding:2px 0">${alt(b.tiers[t])}</td></tr>`).join('')+'</table>';
+    return h;}
+  function tkHtml(n){const t=(D.takeovers||[]).find(x=>x.name===n); if(!t)return '';
+    let h=`<b style="font-size:14px">${t.name}</b> <span style="color:#aaa39b">· takeover</span><div style="margin:6px 0">${t.description||'<i style="color:#aaa39b">No description in the game data.</i>'}</div>`;
+    if(t.always)h+='<div style="font-size:12px;color:#aaa39b">Always available.</div>';
+    else if(t.paths&&t.paths.length)h+=`<div style="font-size:12px"><span style="color:#aaa39b">Needs:</span> ${alt(t.paths)}</div>`;
+    if(t.positions&&t.positions.length)h+=`<div style="font-size:12px;color:#aaa39b">Positions: ${t.positions.join(', ')}</div>`;
+    return h;}
+  document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tipb],[data-tipt]');
+    if(!el||!D){box.style.display='none';return;}
+    const h=el.dataset.tipb?badgeHtml(el.dataset.tipb,el.dataset.tier):tkHtml(el.dataset.tipt);
+    if(!h){box.style.display='none';return;} box.innerHTML=h; box.style.display='block';});
+  document.addEventListener('mousemove',e=>{if(box.style.display==='none')return;
+    const w=box.offsetWidth,hh=box.offsetHeight;let x=e.clientX+14,y=e.clientY+14;
+    if(x+w>innerWidth-8)x=e.clientX-w-14; if(y+hh>innerHeight-8)y=Math.max(8,e.clientY-hh-14);
+    box.style.left=x+'px';box.style.top=y+'px';});
+})();
+
+// ---------- build it in the game (drives Roblox with the mouse; ESC or moving the mouse stops it)
+async function autoBuild(frame, stats){
+  const ok=confirm("Build this in the game?\n\nThe tool will take over your mouse for about 2-4 minutes and click through the build creator up to the TAKEOVER screen, then stop so you pick the takeover.\n\nBefore you press OK:\n- Roblox open on Practical Basketball, maximised, on the build creator (Player Appearance, Choose Your Build or Player Profile).\n- If the Player Upgrade screen still has an old build in it, press RESET there first.\n\nDon't touch the mouse while it runs. Press ESC or move the mouse to stop it.");
+  if(!ok)return;
+  let ov=document.getElementById('abov');
+  if(!ov){ov=document.createElement('div');ov.id='abov';ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9998;display:flex;align-items:center;justify-content:center';
+    ov.innerHTML='<div style="background:#211d1a;border:1px solid #46403a;border-radius:10px;padding:18px 22px;width:560px;color:#f3f1ec;font:500 14px Montserrat,sans-serif"><b style="font-size:16px">Building in the game</b><div style="height:10px;background:#39342f;border-radius:6px;overflow:hidden;margin:12px 0 8px"><div id="abbar" style="height:100%;width:0;background:#19d265;transition:width .5s"></div></div><div id="abst"></div><div id="ablog" style="margin-top:8px;max-height:220px;overflow:auto;font-size:12px;color:#aaa39b;white-space:pre-wrap"></div><button id="abclose" style="margin-top:12px;display:none" class="ghost">Close</button></div>';
+    document.body.appendChild(ov);}
+  ov.style.display='flex'; document.getElementById('abclose').style.display='none';
+  document.getElementById('abclose').onclick=()=>ov.style.display='none';
+  const r=await (await fetch('/api/autobuild',{method:'POST',body:JSON.stringify({frame,stats})})).json();
+  if(r.error){document.getElementById('abst').textContent=r.error;document.getElementById('abclose').style.display='';return;}
+  while(true){
+    await new Promise(z=>setTimeout(z,1000));
+    const j=await (await fetch('/api/job/'+r.job)).json();
+    document.getElementById('abbar').style.width=(j.status==='done'?100:Math.round((j.progress||0)*90+5))+'%';
+    document.getElementById('abst').textContent=j.status==='running'?(j.stage||''):(j.status==='done'?'Done. The game is on the TAKEOVER screen: pick your takeover there.':'Stopped: '+j.error);
+    document.getElementById('ablog').textContent=(j.log||[]).join('\n');
+    if(j.status!=='running'){document.getElementById('abclose').style.display='';document.getElementById('abbar').style.background=j.status==='done'?'#19d265':'#ff5b5b';break;}
+  }
+}
+$('abbtn').onclick=()=>{if(!R.bar.maxed&&!confirm('This build is not maxed yet (bar not full). Build it anyway?'))return;autoBuild({...F},[...S]);};
+boot();
+</script>
+</body>
+</html>

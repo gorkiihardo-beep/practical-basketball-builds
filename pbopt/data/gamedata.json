@@ -1,0 +1,5886 @@
+{
+ "attributes": [
+  {
+   "key": "CS",
+   "name": "Close Shot",
+   "category": "Finishing"
+  },
+  {
+   "key": "DL",
+   "name": "Driving Layup",
+   "category": "Finishing"
+  },
+  {
+   "key": "DD",
+   "name": "Driving Dunk",
+   "category": "Finishing"
+  },
+  {
+   "key": "SD",
+   "name": "Standing Dunk",
+   "category": "Finishing"
+  },
+  {
+   "key": "MR",
+   "name": "Mid-Range Shot",
+   "category": "Shooting"
+  },
+  {
+   "key": "3P",
+   "name": "Three-Point Shot",
+   "category": "Shooting"
+  },
+  {
+   "key": "MS",
+   "name": "Moving Shot",
+   "category": "Shooting"
+  },
+  {
+   "key": "FT",
+   "name": "Free Throw",
+   "category": "Shooting"
+  },
+  {
+   "key": "PA",
+   "name": "Pass Accuracy",
+   "category": "Playmaking"
+  },
+  {
+   "key": "BH",
+   "name": "Ball Handle",
+   "category": "Playmaking"
+  },
+  {
+   "key": "PC",
+   "name": "Post Control",
+   "category": "Playmaking"
+  },
+  {
+   "key": "ID",
+   "name": "Interior Defense",
+   "category": "Defense"
+  },
+  {
+   "key": "PD",
+   "name": "Perimeter Defense",
+   "category": "Defense"
+  },
+  {
+   "key": "LS",
+   "name": "Lateral Speed",
+   "category": "Defense"
+  },
+  {
+   "key": "ST",
+   "name": "Steal",
+   "category": "Defense"
+  },
+  {
+   "key": "BK",
+   "name": "Block",
+   "category": "Defense"
+  },
+  {
+   "key": "RB",
+   "name": "Rebound",
+   "category": "Defense"
+  },
+  {
+   "key": "SP",
+   "name": "Speed",
+   "category": "Physicals"
+  },
+  {
+   "key": "AC",
+   "name": "Acceleration",
+   "category": "Physicals"
+  },
+  {
+   "key": "STR",
+   "name": "Strength",
+   "category": "Physicals"
+  },
+  {
+   "key": "VT",
+   "name": "Vertical",
+   "category": "Physicals"
+  },
+  {
+   "key": "STA",
+   "name": "Stamina",
+   "category": "Physicals"
+  }
+ ],
+ "positions": {
+  "PG": {
+   "height": [
+    69,
+    78
+   ],
+   "wingspanOverHeight": [
+    0,
+    5
+   ],
+   "weight": [
+    160,
+    205
+   ],
+   "default": [
+    73,
+    75,
+    180
+   ],
+   "anomalies": [
+    "None",
+    "Post-Scoring",
+    "Defense",
+    "Finishing"
+   ],
+   "badgeMultiplier": 0.5
+  },
+  "SG": {
+   "height": [
+    75,
+    80
+   ],
+   "wingspanOverHeight": [
+    0,
+    5
+   ],
+   "weight": [
+    180,
+    225
+   ],
+   "default": [
+    77,
+    79,
+    200
+   ],
+   "anomalies": [
+    "None",
+    "Post-Scoring",
+    "Defense",
+    "Finishing"
+   ],
+   "badgeMultiplier": 0.5
+  },
+  "SF": {
+   "height": [
+    77,
+    82
+   ],
+   "wingspanOverHeight": [
+    0,
+    5
+   ],
+   "weight": [
+    200,
+    260
+   ],
+   "default": [
+    79,
+    81,
+    230
+   ],
+   "anomalies": [
+    "None",
+    "Shooting",
+    "Playmaking"
+   ],
+   "badgeMultiplier": 0.5
+  },
+  "PF": {
+   "height": [
+    79,
+    84
+   ],
+   "wingspanOverHeight": [
+    0,
+    5
+   ],
+   "weight": [
+    230,
+    290
+   ],
+   "default": [
+    81,
+    83,
+    260
+   ],
+   "anomalies": [
+    "None",
+    "Shooting",
+    "Playmaking"
+   ],
+   "badgeMultiplier": 0.6
+  },
+  "C": {
+   "height": [
+    81,
+    87
+   ],
+   "wingspanOverHeight": [
+    0,
+    5
+   ],
+   "weight": [
+    245,
+    310
+   ],
+   "default": [
+    84,
+    86,
+    275
+   ],
+   "anomalies": [
+    "None",
+    "Shooting",
+    "Playmaking",
+    "Agility"
+   ],
+   "badgeMultiplier": 0.7
+  }
+ },
+ "badgeTiers": [
+  "Bronze",
+  "Silver",
+  "Gold",
+  "Diamond",
+  "Amethyst"
+ ],
+ "tierCost": {
+  "Bronze": 1,
+  "Silver": 3,
+  "Gold": 6,
+  "Diamond": 10,
+  "Amethyst": 15
+ },
+ "badges": {
+  "Aerial Assault": {
+   "family": "Layup",
+   "tiers": {
+    "Amethyst": [
+     {
+      "CS": 83,
+      "DL": 94
+     }
+    ],
+    "Diamond": [
+     {
+      "CS": 77,
+      "DL": 86
+     }
+    ],
+    "Gold": [
+     {
+      "CS": 72,
+      "DL": 80
+     }
+    ],
+    "Silver": [
+     {
+      "CS": 64,
+      "DL": 74
+     }
+    ],
+    "Bronze": [
+     {
+      "CS": 59,
+      "DL": 67
+     }
+    ]
+   },
+   "description": "Increases the chance of hitting floaters.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Perfect Lays": {
+   "family": "Layup",
+   "tiers": {
+    "Amethyst": [
+     {
+      "CS": 96,
+      "DL": 85
+     },
+     {
+      "CS": 66,
+      "DL": 96
+     }
+    ],
+    "Diamond": [
+     {
+      "DL": 86
+     },
+     {
+      "DL": 79,
+      "CS": 87
+     }
+    ],
+    "Gold": [
+     {
+      "DL": 81
+     },
+     {
+      "DL": 72,
+      "CS": 81
+     }
+    ],
+    "Silver": [
+     {
+      "DL": 76
+     },
+     {
+      "DL": 66,
+      "CS": 76
+     }
+    ],
+    "Bronze": [
+     {
+      "DL": 70
+     },
+     {
+      "DL": 60,
+      "CS": 70
+     }
+    ]
+   },
+   "description": "Gives an additional boost for having good layup timing. Gives an extra shot boost for having slightly early, slightly late, or excellent shot timing on layups.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Relentless Finisher": {
+   "family": "Layup",
+   "tiers": {
+    "Amethyst": [
+     {
+      "DL": 93,
+      "STA": 95
+     }
+    ],
+    "Diamond": [
+     {
+      "DL": 84,
+      "STA": 91
+     }
+    ],
+    "Gold": [
+     {
+      "DL": 79,
+      "STA": 85
+     }
+    ],
+    "Silver": [
+     {
+      "DL": 72,
+      "STA": 78
+     }
+    ],
+    "Bronze": [
+     {
+      "DL": 65,
+      "STA": 74
+     }
+    ]
+   },
+   "description": "Improves a player's ability to convert contact layups. Strengthens a player's ability to absorb contact and still finish. Also reduces the amount of energy lost from contact layups.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Gymnast": {
+   "family": "Cross",
+   "tiers": {
+    "Amethyst": [
+     {
+      "DL": 95,
+      "VT": 85
+     }
+    ],
+    "Diamond": [
+     {
+      "DL": 91,
+      "VT": 79
+     }
+    ],
+    "Gold": [
+     {
+      "DL": 86,
+      "VT": 74
+     }
+    ],
+    "Silver": [
+     {
+      "DL": 81,
+      "VT": 68
+     }
+    ],
+    "Bronze": [
+     {
+      "DL": 75,
+      "VT": 62
+     }
+    ]
+   },
+   "description": "Boosts the ability to hit high degrees of difficulty layups. Spin, half-spin, hop step, euro-step, cradle, reverse and change shot layup attempts receive a significant boost. Additionally, the ability to beat defenders with these gathers is improved.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "High Flyer": {
+   "family": "Dunk (Driving)",
+   "tiers": {
+    "Amethyst": [
+     {
+      "DD": 95,
+      "VT": 95
+     }
+    ],
+    "Diamond": [
+     {
+      "DD": 89,
+      "VT": 88
+     }
+    ],
+    "Gold": [
+     {
+      "DD": 83,
+      "VT": 82
+     }
+    ],
+    "Silver": [
+     {
+      "DD": 74,
+      "VT": 71
+     }
+    ],
+    "Bronze": [
+     {
+      "DD": 65,
+      "VT": 60
+     }
+    ]
+   },
+   "description": "Improves the dunk range on driving dunk attempts.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Traffic Finisher": {
+   "family": "Dunk (Driving)",
+   "tiers": {
+    "Amethyst": [
+     {
+      "DD": 95,
+      "VT": 94
+     },
+     {
+      "SD": 95,
+      "STR": 94
+     },
+     {
+      "SD": 95,
+      "VT": 94
+     },
+     {
+      "DD": 95,
+      "STR": 94
+     }
+    ],
+    "Diamond": [
+     {
+      "DD": 87,
+      "VT": 89
+     },
+     {
+      "SD": 87,
+      "STR": 83
+     },
+     {
+      "SD": 87,
+      "VT": 89
+     },
+     {
+      "DD": 87,
+      "STR": 83
+     }
+    ],
+    "Gold": [
+     {
+      "DD": 81,
+      "VT": 85
+     },
+     {
+      "SD": 81,
+      "STR": 76
+     },
+     {
+      "SD": 81,
+      "VT": 85
+     },
+     {
+      "DD": 81,
+      "STR": 76
+     }
+    ],
+    "Silver": [
+     {
+      "DD": 76,
+      "VT": 73
+     },
+     {
+      "SD": 76,
+      "STR": 68
+     },
+     {
+      "SD": 76,
+      "VT": 73
+     },
+     {
+      "DD": 76,
+      "STR": 68
+     }
+    ],
+    "Bronze": [
+     {
+      "DD": 70,
+      "VT": 66
+     },
+     {
+      "SD": 70,
+      "STR": 62
+     },
+     {
+      "SD": 70,
+      "VT": 66
+     },
+     {
+      "DD": 70,
+      "STR": 62
+     }
+    ]
+   },
+   "description": "Slashers who play below the rim finish contact layups more successfully while dunkers are able to pull off more contact dunks.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Putback Finisher": {
+   "family": "Dunk (Driving)",
+   "tiers": {
+    "Amethyst": [
+     {
+      "DD": 96,
+      "VT": 92
+     }
+    ],
+    "Diamond": [
+     {
+      "DD": 89,
+      "VT": 88
+     },
+     {
+      "SD": 85,
+      "VT": 85
+     }
+    ],
+    "Gold": [
+     {
+      "DD": 84,
+      "VT": 80
+     },
+     {
+      "SD": 77,
+      "VT": 80
+     }
+    ],
+    "Silver": [
+     {
+      "DD": 78,
+      "VT": 75
+     },
+     {
+      "SD": 73,
+      "VT": 75
+     }
+    ],
+    "Bronze": [
+     {
+      "DD": 70,
+      "VT": 70
+     },
+     {
+      "SD": 68,
+      "VT": 70
+     }
+    ]
+   },
+   "description": "Improves the ability to catch the basketball on putback attempts.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Alley-Oop Finisher": {
+   "family": "Dunk (Driving)",
+   "tiers": {
+    "Amethyst": [
+     {
+      "DD": 97,
+      "VT": 88
+     }
+    ],
+    "Diamond": [
+     {
+      "DD": 84,
+      "VT": 82
+     },
+     {
+      "SD": 84,
+      "VT": 82
+     }
+    ],
+    "Gold": [
+     {
+      "DD": 76,
+      "VT": 75
+     },
+     {
+      "SD": 76,
+      "VT": 75
+     }
+    ],
+    "Silver": [
+     {
+      "DD": 67,
+      "VT": 67
+     },
+     {
+      "SD": 67,
+      "VT": 67
+     }
+    ],
+    "Bronze": [
+     {
+      "DD": 64,
+      "VT": 60
+     },
+     {
+      "SD": 61,
+      "VT": 60
+     }
+    ]
+   },
+   "description": "Increases make % for a successful alley-oop catch.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Whistle Wizard": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "FT": 97
+     }
+    ],
+    "Diamond": [
+     {
+      "FT": 90
+     }
+    ],
+    "Gold": [
+     {
+      "FT": 85
+     }
+    ],
+    "Silver": [
+     {
+      "FT": 80
+     }
+    ],
+    "Bronze": [
+     {
+      "FT": 70
+     }
+    ]
+   },
+   "description": "Improves the likelihood of a foul being called.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Quick Pass": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "PA": 96
+     }
+    ],
+    "Diamond": [
+     {
+      "PA": 88
+     }
+    ],
+    "Gold": [
+     {
+      "PA": 81
+     }
+    ],
+    "Silver": [
+     {
+      "PA": 71
+     }
+    ],
+    "Bronze": [
+     {
+      "PA": 63
+     }
+    ]
+   },
+   "description": "Improves a player's ability to quickly pass the ball. Speeds up how quickly a player gets the ball out of their hands as well as the velocity of the pass.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Dimer": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "PA": 96
+     }
+    ],
+    "Diamond": [
+     {
+      "PA": 88
+     }
+    ],
+    "Gold": [
+     {
+      "PA": 81
+     }
+    ],
+    "Silver": [
+     {
+      "PA": 71
+     }
+    ],
+    "Bronze": [
+     {
+      "PA": 63
+     }
+    ]
+   },
+   "description": "Boosts the shot percentage for open teammates on jump shots after catching a pass. When in the half-court, passes by Dimers to open shooters yield a shot percentage boost.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Dish Out": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "PA": 98
+     }
+    ],
+    "Diamond": [
+     {
+      "PA": 91
+     }
+    ],
+    "Gold": [
+     {
+      "PA": 86
+     }
+    ],
+    "Silver": [
+     {
+      "PA": 77
+     }
+    ],
+    "Bronze": [
+     {
+      "PA": 68
+     }
+    ]
+   },
+   "description": "Increases the chances of successfully completing a pass from mid-air. Passing out of a jump shot or layup yields fewer errant passes than normal.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Deep Post Bag": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "PC": 94
+     }
+    ],
+    "Diamond": [
+     {
+      "PC": 87
+     }
+    ],
+    "Gold": [
+     {
+      "PC": 83
+     }
+    ],
+    "Silver": [
+     {
+      "PC": 77
+     }
+    ],
+    "Bronze": [
+     {
+      "PC": 67
+     }
+    ]
+   },
+   "description": "Increases the speed of shots that are out of the post.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Soul Snatcher": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "BH": 96
+     }
+    ],
+    "Diamond": [
+     {
+      "BH": 89
+     }
+    ],
+    "Gold": [
+     {
+      "BH": 81
+     }
+    ],
+    "Silver": [
+     {
+      "BH": 74
+     }
+    ],
+    "Bronze": [
+     {
+      "BH": 67
+     }
+    ]
+   },
+   "description": "Improves the likelihood of freezing or dropping a defender during dribble moves. When performing stepbacks and other certain moves, the defender Stumbles or falls more frequently when biting the wrong way.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Glove": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "BH": 96
+     }
+    ],
+    "Diamond": [
+     {
+      "BH": 90
+     },
+     {
+      "PC": 90,
+      "STR": 90
+     }
+    ],
+    "Gold": [
+     {
+      "BH": 82
+     },
+     {
+      "PC": 82,
+      "STR": 81
+     }
+    ],
+    "Silver": [
+     {
+      "BH": 73
+     },
+     {
+      "PC": 72,
+      "STR": 71
+     }
+    ],
+    "Bronze": [
+     {
+      "BH": 65
+     },
+     {
+      "PC": 65,
+      "STR": 64
+     }
+    ]
+   },
+   "description": "Reduces the chances of getting stripped by the defender. When performing dribble moves, defenders have a tougher time poking the ball free with their steal attempts.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Tireless Handles": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "BH": 96,
+      "STA": 90
+     }
+    ],
+    "Diamond": [
+     {
+      "BH": 88,
+      "STA": 82
+     }
+    ],
+    "Gold": [
+     {
+      "BH": 79,
+      "STA": 75
+     }
+    ],
+    "Silver": [
+     {
+      "BH": 70,
+      "STA": 67
+     }
+    ],
+    "Bronze": [
+     {
+      "BH": 64,
+      "STA": 59
+     }
+    ]
+   },
+   "description": "Reduces the amount of energy lost when performing dribble moves. A player takes less of an energy hit when performing consecutive dribble moves, allowing them to chain together combos quicker for longer periods of time.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Fast Breaker": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "SP": 95
+     }
+    ],
+    "Diamond": [
+     {
+      "SP": 91
+     }
+    ],
+    "Gold": [
+     {
+      "SP": 84
+     }
+    ],
+    "Silver": [
+     {
+      "SP": 77
+     }
+    ],
+    "Bronze": [
+     {
+      "SP": 65
+     }
+    ]
+   },
+   "description": "Improves player speed when on the fast break.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Quick Handles": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "BH": 96,
+      "SP": 88
+     }
+    ],
+    "Diamond": [
+     {
+      "BH": 88,
+      "SP": 83
+     }
+    ],
+    "Gold": [
+     {
+      "BH": 81,
+      "SP": 70
+     }
+    ],
+    "Silver": [
+     {
+      "BH": 73,
+      "SP": 65
+     }
+    ],
+    "Bronze": [
+     {
+      "BH": 67,
+      "SP": 59
+     }
+    ]
+   },
+   "description": "Improves the ability to quickly chain dribble moves together.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Space Maker": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "SP": 96,
+      "BH": 88
+     }
+    ],
+    "Diamond": [
+     {
+      "SP": 87,
+      "BH": 81
+     }
+    ],
+    "Gold": [
+     {
+      "SP": 80,
+      "BH": 70
+     }
+    ],
+    "Silver": [
+     {
+      "SP": 73,
+      "BH": 64
+     }
+    ],
+    "Bronze": [
+     {
+      "SP": 66,
+      "BH": 58
+     }
+    ]
+   },
+   "description": "Improves a player's ability to create space from a defender. When performing any stepback move or shot, there's a higher chance of successfully creating separation from the opponent.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Quick Draw": {
+   "family": "Shooting",
+   "tiers": {
+    "Amethyst": [
+     {
+      "MR": 96
+     }
+    ],
+    "Diamond": [
+     {
+      "MR": 91
+     }
+    ],
+    "Gold": [
+     {
+      "MR": 84
+     }
+    ],
+    "Silver": [
+     {
+      "MR": 75
+     }
+    ],
+    "Bronze": [
+     {
+      "MR": 68
+     }
+    ]
+   },
+   "description": "Quicker jumpshot off the catch and shoot.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Fade Artist": {
+   "family": "Shooting",
+   "tiers": {
+    "Amethyst": [
+     {
+      "MR": 97,
+      "MS": 86
+     }
+    ],
+    "Diamond": [
+     {
+      "MR": 91,
+      "MS": 81
+     }
+    ],
+    "Gold": [
+     {
+      "MR": 85,
+      "MS": 75
+     }
+    ],
+    "Silver": [
+     {
+      "MR": 80,
+      "MS": 70
+     }
+    ],
+    "Bronze": [
+     {
+      "MR": 75,
+      "MS": 65
+     }
+    ]
+   },
+   "description": "Improves the ability to shoot acrobatic shots.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Corner Spot-Up": {
+   "family": "Shooting",
+   "tiers": {
+    "Amethyst": [
+     {
+      "3P": 93
+     }
+    ],
+    "Diamond": [
+     {
+      "3P": 88
+     }
+    ],
+    "Gold": [
+     {
+      "3P": 83
+     }
+    ],
+    "Silver": [
+     {
+      "3P": 75
+     }
+    ],
+    "Bronze": [
+     {
+      "3P": 68
+     }
+    ]
+   },
+   "description": "Gives a boost to shots taken near the corner. Deep mid-range or 3PT shots taken along the baseline of the court receive a boost, whether it is off the dribble or off a catch.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Limitless Shooter": {
+   "family": "Shooting",
+   "tiers": {
+    "Amethyst": [
+     {
+      "3P": 96
+     }
+    ],
+    "Diamond": [
+     {
+      "3P": 93
+     }
+    ],
+    "Gold": [
+     {
+      "3P": 88
+     }
+    ],
+    "Silver": [
+     {
+      "3P": 82
+     }
+    ],
+    "Bronze": [
+     {
+      "3P": 76
+     }
+    ]
+   },
+   "description": "Boosts the range that one can effectively shoot standing three-point shots.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Midrange Maestro": {
+   "family": "Shooting",
+   "tiers": {
+    "Amethyst": [
+     {
+      "MR": 95
+     }
+    ],
+    "Diamond": [
+     {
+      "MR": 87
+     }
+    ],
+    "Gold": [
+     {
+      "MR": 81
+     }
+    ],
+    "Silver": [
+     {
+      "MR": 74
+     }
+    ],
+    "Bronze": [
+     {
+      "MR": 67
+     }
+    ]
+   },
+   "description": "Increases the chance of hitting midrange shots.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Tunnel Vision": {
+   "family": "Shooting",
+   "tiers": {
+    "Amethyst": [
+     {
+      "3P": 97,
+      "MR": 86
+     }
+    ],
+    "Diamond": [
+     {
+      "3P": 90,
+      "MR": 80
+     }
+    ],
+    "Gold": [
+     {
+      "3P": 83,
+      "MR": 72
+     }
+    ],
+    "Silver": [
+     {
+      "3P": 72,
+      "MR": 65
+     }
+    ],
+    "Bronze": [
+     {
+      "3P": 66,
+      "MR": 59
+     }
+    ]
+   },
+   "description": "Reduces the impact of a defender who is closing out. Jump shots taken with a defender closing out receive less of a penalty from a shot contest. This includes both mid-range and 3PT shots.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Catch & Pop": {
+   "family": "Shooting",
+   "tiers": {
+    "Amethyst": [
+     {
+      "3P": 96,
+      "MR": 90
+     }
+    ],
+    "Diamond": [
+     {
+      "3P": 91,
+      "MR": 86
+     }
+    ],
+    "Gold": [
+     {
+      "3P": 83,
+      "MR": 53
+     },
+     {
+      "MR": 80,
+      "3P": 50
+     }
+    ],
+    "Silver": [
+     {
+      "3P": 71,
+      "MR": 65
+     },
+     {
+      "MR": 76,
+      "3P": 46
+     }
+    ],
+    "Bronze": [
+     {
+      "3P": 63
+     },
+     {
+      "MR": 68,
+      "3P": 38
+     }
+    ]
+   },
+   "description": "Boosts the chance of hitting a jump shot immediately after a catch. For a short time after receiving a pass, the receiver's outside shooting attributes get a significant boost.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Formless Shooter": {
+   "family": "Shooting",
+   "tiers": {
+    "Amethyst": [
+     {
+      "MR": 98,
+      "STA": 94
+     }
+    ],
+    "Diamond": [
+     {
+      "MR": 93,
+      "STA": 87
+     }
+    ],
+    "Gold": [
+     {
+      "MR": 85,
+      "STA": 75
+     }
+    ],
+    "Silver": [
+     {
+      "MR": 74,
+      "STA": 69
+     }
+    ],
+    "Bronze": [
+     {
+      "MR": 66,
+      "STA": 63
+     }
+    ]
+   },
+   "description": "Improves the ability to shoot difficult shots off the dribble. High difficulty jumpers such as hop steps, spins, stepbacks, and pull-ups receive a shot percentage boost.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Relentless Shooter": {
+   "family": "Shooting",
+   "tiers": {
+    "Amethyst": [
+     {
+      "3P": 96,
+      "STA": 92
+     }
+    ],
+    "Diamond": [
+     {
+      "3P": 90,
+      "STA": 86
+     }
+    ],
+    "Gold": [
+     {
+      "3P": 81,
+      "STA": 78
+     }
+    ],
+    "Silver": [
+     {
+      "3P": 73,
+      "STA": 70
+     }
+    ],
+    "Bronze": [
+     {
+      "3P": 64,
+      "STA": 65
+     }
+    ]
+   },
+   "description": "Shot % penalty is not as bad when shooting on low stamina.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Iron Screens": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "STR": 95
+     }
+    ],
+    "Diamond": [
+     {
+      "STR": 88
+     }
+    ],
+    "Gold": [
+     {
+      "STR": 80
+     }
+    ],
+    "Silver": [
+     {
+      "STR": 71
+     }
+    ],
+    "Bronze": [
+     {
+      "STR": 63
+     }
+    ]
+   },
+   "description": "Increases effectiveness of screens and drains energy from opponents on physical contact. This badge makes it tougher for the defense to get through or around screens. Players hit by contact from a Brick Wall lose more energy than normal.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Hustler": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "SP": 94,
+      "STA": 92
+     }
+    ],
+    "Diamond": [
+     {
+      "SP": 88,
+      "STA": 87
+     }
+    ],
+    "Gold": [
+     {
+      "SP": 80,
+      "STA": 82
+     }
+    ],
+    "Silver": [
+     {
+      "SP": 72,
+      "STA": 75
+     }
+    ],
+    "Bronze": [
+     {
+      "SP": 65,
+      "STA": 70
+     }
+    ]
+   },
+   "description": "Improves the overall speed and the ability to catch loose balls. Also increases defensive speed during fast breaks.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Navigator": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "LS": 91,
+      "STR": 70
+     }
+    ],
+    "Diamond": [
+     {
+      "LS": 87,
+      "STR": 66
+     }
+    ],
+    "Gold": [
+     {
+      "LS": 83,
+      "STR": 55
+     }
+    ],
+    "Silver": [
+     {
+      "LS": 72,
+      "STR": 43
+     }
+    ],
+    "Bronze": [
+     {
+      "LS": 63,
+      "STR": 32
+     }
+    ]
+   },
+   "description": "Improves a player's ability to navigate through screens effectively on defense.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Intimidator": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "PD": 97,
+      "SP": 67
+     }
+    ],
+    "Diamond": [
+     {
+      "PD": 90,
+      "SP": 63
+     }
+    ],
+    "Gold": [
+     {
+      "PD": 80,
+      "SP": 57
+     }
+    ],
+    "Silver": [
+     {
+      "PD": 73,
+      "SP": 48
+     }
+    ],
+    "Bronze": [
+     {
+      "PD": 62,
+      "SP": 40
+     }
+    ]
+   },
+   "description": "Intimidates offensive players causing them to miss shots more often. Offensive players have less success shooting when contested by players with this badge. Also boosts the shot defense ratings when tightly guarding an opponent.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Relentless Lockdown": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "PD": 96,
+      "STA": 89
+     }
+    ],
+    "Diamond": [
+     {
+      "PD": 87,
+      "STA": 80
+     }
+    ],
+    "Gold": [
+     {
+      "PD": 76,
+      "STA": 75
+     }
+    ],
+    "Silver": [
+     {
+      "PD": 69,
+      "STA": 66
+     }
+    ],
+    "Bronze": [
+     {
+      "PD": 61,
+      "STA": 54
+     }
+    ]
+   },
+   "description": "",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Tough Ankles": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "PD": 93,
+      "STA": 84
+     }
+    ],
+    "Diamond": [
+     {
+      "PD": 81,
+      "STA": 78
+     }
+    ],
+    "Gold": [
+     {
+      "PD": 76,
+      "STA": 74
+     }
+    ],
+    "Silver": [
+     {
+      "PD": 69,
+      "STA": 67
+     }
+    ],
+    "Bronze": [
+     {
+      "PD": 64,
+      "STA": 62
+     }
+    ]
+   },
+   "description": "Reduces the chances of getting crossed over. Lowers the likelihood of getting ankle-broken by opposing dribble moves.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Lurker": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "BK": 94,
+      "VT": 92,
+      "SP": 82
+     }
+    ],
+    "Diamond": [
+     {
+      "BK": 89,
+      "VT": 85,
+      "SP": 78
+     }
+    ],
+    "Gold": [
+     {
+      "BK": 83,
+      "VT": 79,
+      "SP": 73
+     }
+    ],
+    "Silver": [
+     {
+      "BK": 75,
+      "VT": 73,
+      "SP": 67
+     }
+    ],
+    "Bronze": [
+     {
+      "BK": 65,
+      "VT": 60,
+      "SP": 57
+     }
+    ]
+   },
+   "description": "Improves a player's ability to get chasedown blocks.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Trampoline": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "BK": 95,
+      "VT": 91
+     }
+    ],
+    "Diamond": [
+     {
+      "BK": 85,
+      "VT": 81
+     }
+    ],
+    "Gold": [
+     {
+      "BK": 79,
+      "VT": 76
+     }
+    ],
+    "Silver": [
+     {
+      "BK": 64,
+      "VT": 68
+     }
+    ],
+    "Bronze": [
+     {
+      "BK": 58,
+      "VT": 61
+     }
+    ]
+   },
+   "description": "",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Post Lockdown": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "STR": 95,
+      "ID": 88
+     }
+    ],
+    "Diamond": [
+     {
+      "STR": 88,
+      "ID": 81
+     }
+    ],
+    "Gold": [
+     {
+      "STR": 76,
+      "ID": 75
+     }
+    ],
+    "Silver": [
+     {
+      "STR": 69,
+      "ID": 70
+     }
+    ],
+    "Bronze": [
+     {
+      "STR": 62,
+      "ID": 65
+     }
+    ]
+   },
+   "description": "Improves the defender's ability to defend post moves. Increases the chances bumps/pushbacks on a defender preventing an offensive post move from succeeding.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Rim Saver": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "BK": 96,
+      "ID": 88
+     }
+    ],
+    "Diamond": [
+     {
+      "BK": 89,
+      "ID": 84
+     }
+    ],
+    "Gold": [
+     {
+      "BK": 81,
+      "ID": 78
+     }
+    ],
+    "Silver": [
+     {
+      "BK": 70,
+      "ID": 72
+     }
+    ],
+    "Bronze": [
+     {
+      "BK": 60,
+      "ID": 64
+     }
+    ]
+   },
+   "description": "Improves ability to block shots, gives boost to the Takeover meter for blocker/teammates. Improves player's ability to block shots, unlocks special block animations and gives boost to the Takeover meter for the blocker and blocker's teammates following a block.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Rebound Chaser": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "RB": 97
+     }
+    ],
+    "Diamond": [
+     {
+      "RB": 90
+     }
+    ],
+    "Gold": [
+     {
+      "RB": 82
+     }
+    ],
+    "Silver": [
+     {
+      "RB": 71
+     }
+    ],
+    "Bronze": [
+     {
+      "RB": 59
+     }
+    ]
+   },
+   "description": "Improves a player's ability to chase down rebounds. Improves a player's ability to track down rebounds from farther distances than normal.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Thief": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "ST": 97
+     }
+    ],
+    "Diamond": [
+     {
+      "ST": 90
+     }
+    ],
+    "Gold": [
+     {
+      "ST": 84
+     }
+    ],
+    "Silver": [
+     {
+      "ST": 72
+     }
+    ],
+    "Bronze": [
+     {
+      "ST": 61
+     }
+    ]
+   },
+   "description": "Improves a player's ability to steal the ball from a ball handler. Increases the chances of a steal and reduces the chances of a foul when attempting to strip the ball from a ball handler. Also improves the chances of successful layup strips.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Locks": {
+   "family": "Defense",
+   "tiers": {
+    "Amethyst": [
+     {
+      "PD": 95,
+      "LS": 85
+     }
+    ],
+    "Diamond": [
+     {
+      "PD": 89,
+      "LS": 81
+     }
+    ],
+    "Gold": [
+     {
+      "PD": 81,
+      "LS": 74
+     }
+    ],
+    "Silver": [
+     {
+      "PD": 72,
+      "LS": 68
+     }
+    ],
+    "Bronze": [
+     {
+      "PD": 64,
+      "LS": 62
+     }
+    ]
+   },
+   "description": "Boosts the ability to stay in front of the ball handler on the perimeter. Defenders have access to quicker cut off moves and are more successful when bumping or hip riding the ball handler.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Paint King": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "PC": 95,
+      "STR": 95
+     }
+    ],
+    "Diamond": [
+     {
+      "PC": 90,
+      "STR": 91
+     }
+    ],
+    "Gold": [
+     {
+      "PC": 85,
+      "STR": 86
+     }
+    ],
+    "Silver": [
+     {
+      "PC": 75,
+      "STR": 80
+     }
+    ],
+    "Bronze": [
+     {
+      "PC": 65,
+      "STR": 70
+     }
+    ]
+   },
+   "description": "Increases the chance of bumping your defender.",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Post Footwork": {
+   "family": "Playmaking",
+   "tiers": {
+    "Amethyst": [
+     {
+      "PC": 94,
+      "SP": 65
+     }
+    ],
+    "Diamond": [
+     {
+      "PC": 88,
+      "SP": 56
+     }
+    ],
+    "Gold": [
+     {
+      "PC": 83,
+      "SP": 53
+     }
+    ],
+    "Silver": [
+     {
+      "PC": 78,
+      "SP": 50
+     }
+    ],
+    "Bronze": [
+     {
+      "PC": 68,
+      "SP": 46
+     }
+    ]
+   },
+   "description": "Increases the speed of post moves",
+   "confirmed": {
+    "Amethyst": true,
+    "Diamond": true,
+    "Gold": true,
+    "Silver": true,
+    "Bronze": true
+   }
+  },
+  "Tear Dropper": {
+   "family": "Layup",
+   "tiers": {
+    "Amethyst": [],
+    "Diamond": [],
+    "Gold": [],
+    "Silver": [],
+    "Bronze": []
+   },
+   "description": "Increases the odds of successfully hitting floaters and runners. Amethyst Tier odds increase to a total of 15% success rate.",
+   "pointsOnly": true
+  }
+ },
+ "bar": {
+  "tierBreak": 89,
+  "tier2Weight": 3,
+  "K": {
+   "PG": {
+    "value": 120,
+    "lo": 119.982659,
+    "hi": 120.0114723,
+    "ratio": 0.825
+   },
+   "SG": {
+    "value": 134.6938776,
+    "lo": 134.6572361,
+    "hi": 134.7275902,
+    "ratio": 0.735
+   },
+   "SF": {
+    "value": 134.6938776,
+    "lo": 134.6321037,
+    "hi": 134.7065217,
+    "ratio": 0.735
+   },
+   "PF": {
+    "value": 134.6938776,
+    "lo": 134.6728972,
+    "hi": 134.7065217,
+    "ratio": 0.735
+   },
+   "C": {
+    "value": 134.6938776,
+    "lo": 134.6659389,
+    "hi": 134.6966292,
+    "ratio": 0.735
+   }
+  }
+ },
+ "leveling": {
+  "70": 0.8118,
+  "75": 0.847,
+  "80": 0.879,
+  "85": 0.912,
+  "90": 0.944,
+  "95": 0.9755,
+  "99": 1
+ },
+ "coins": {
+  "logCubic": [
+   8.398194747017606e-07,
+   0.0003456556418702724,
+   -0.011747654164051553,
+   3.624012497264158
+  ],
+  "stamina": [
+   0.82,
+   0.8137
+  ],
+  "price": {
+   "shared": {
+    "26": 34,
+    "27": 35,
+    "28": 35,
+    "29": 35,
+    "30": 36,
+    "31": 36,
+    "32": 37,
+    "33": 38,
+    "34": 38,
+    "35": 39,
+    "36": 39,
+    "37": 40,
+    "38": 41,
+    "39": 42,
+    "40": 43,
+    "41": 44,
+    "42": 45,
+    "43": 46,
+    "44": 47,
+    "45": 48,
+    "46": 49,
+    "47": 50,
+    "48": 52,
+    "49": 53,
+    "50": 55,
+    "51": 57,
+    "52": 58,
+    "53": 60,
+    "54": 62,
+    "55": 64,
+    "56": 67,
+    "57": 69,
+    "58": 72,
+    "59": 74,
+    "60": 77,
+    "61": 80,
+    "62": 84,
+    "63": 87,
+    "64": 91,
+    "65": 95,
+    "66": 99,
+    "67": 104,
+    "68": 109,
+    "69": 114,
+    "70": 120,
+    "71": 126,
+    "72": 132,
+    "73": 139,
+    "74": 146,
+    "75": 155,
+    "76": 163,
+    "77": 173,
+    "78": 183,
+    "79": 194,
+    "80": 205,
+    "81": 218,
+    "82": 232,
+    "83": 247,
+    "84": 263,
+    "85": 281,
+    "86": 300,
+    "87": 321,
+    "88": 343,
+    "89": 368,
+    "90": 395,
+    "91": 424,
+    "92": 456,
+    "93": 491,
+    "94": 530,
+    "95": 572,
+    "96": 618,
+    "97": 669,
+    "98": 725,
+    "99": 786
+   },
+   "stamina": {
+    "26": 33,
+    "27": 33,
+    "28": 33,
+    "29": 33,
+    "30": 34,
+    "31": 34,
+    "32": 34,
+    "33": 35,
+    "34": 35,
+    "35": 35,
+    "36": 36,
+    "37": 36,
+    "38": 37,
+    "39": 37,
+    "40": 38,
+    "41": 38,
+    "42": 39,
+    "43": 39,
+    "44": 40,
+    "45": 40,
+    "46": 41,
+    "47": 42,
+    "48": 42,
+    "49": 43,
+    "50": 44,
+    "51": 45,
+    "52": 45,
+    "53": 46,
+    "54": 47,
+    "55": 48,
+    "56": 49,
+    "57": 50,
+    "58": 52,
+    "59": 53,
+    "60": 54,
+    "61": 55,
+    "62": 57,
+    "63": 58,
+    "64": 60,
+    "65": 61,
+    "66": 63,
+    "67": 65,
+    "68": 67,
+    "69": 69,
+    "70": 71,
+    "71": 73,
+    "72": 75,
+    "73": 78,
+    "74": 80,
+    "75": 83,
+    "76": 86,
+    "77": 89,
+    "78": 92,
+    "79": 95,
+    "80": 99,
+    "81": 102,
+    "82": 106,
+    "83": 110,
+    "84": 115,
+    "85": 119,
+    "86": 124,
+    "87": 130,
+    "88": 135,
+    "89": 141,
+    "90": 147,
+    "91": 154,
+    "92": 161,
+    "93": 169,
+    "94": 177,
+    "95": 185,
+    "96": 194,
+    "97": 204,
+    "98": 214,
+    "99": 225
+   }
+  },
+  "measured": "2026-11-23",
+  "packs": {
+   "seen": "2026-11-23",
+   "list": [
+    {
+     "robux": 149,
+     "coins": 5000.0
+    },
+    {
+     "robux": 349,
+     "coins": 15000.0
+    },
+    {
+     "robux": 699,
+     "coins": 35000.0
+    },
+    {
+     "robux": 999,
+     "coins": 55000.0
+    },
+    {
+     "robux": 1399,
+     "coins": 85000.0
+    }
+   ]
+  }
+ },
+ "linkages": [
+  {
+   "from": "DL",
+   "to": "CS",
+   "gap": 30
+  },
+  {
+   "from": "DD",
+   "to": "VT",
+   "gap": 20
+  },
+  {
+   "from": "MR",
+   "to": "3P",
+   "gap": 30
+  },
+  {
+   "from": "MR",
+   "to": "MS",
+   "gap": 30
+  },
+  {
+   "from": "MR",
+   "to": "FT",
+   "gap": 45
+  },
+  {
+   "from": "3P",
+   "to": "MR",
+   "gap": 30
+  },
+  {
+   "from": "3P",
+   "to": "MS",
+   "gap": 60
+  },
+  {
+   "from": "MS",
+   "to": "MR",
+   "gap": 30
+  },
+  {
+   "from": "MS",
+   "to": "3P",
+   "gap": 60
+  },
+  {
+   "from": "BH",
+   "to": "STA",
+   "gap": 23
+  },
+  {
+   "from": "SP",
+   "to": "AC",
+   "gap": 30
+  },
+  {
+   "from": "SP",
+   "to": "LS",
+   "gap": 30
+  },
+  {
+   "from": "LS",
+   "to": "SP",
+   "gap": 30
+  },
+  {
+   "from": "AC",
+   "to": "SP",
+   "gap": 30
+  }
+ ],
+ "takeovers": {
+  "always": [
+   "Unleash",
+   "Resolve"
+  ],
+  "order": [
+   "Unleash",
+   "Team Riser",
+   "Smooth Operator",
+   "Rim Rocker",
+   "Resolve",
+   "Post General",
+   "Diesel",
+   "Knockdown Shooter",
+   "Highlight Reel / Fadeaway King / Hound / Glue Guy / Paint Controller / Control Tower / Board Hunter",
+   "Downhill",
+   "Crafty Finisher",
+   "Artist"
+  ],
+  "descriptions": {
+   "Unleash": "Increases all physical stats significantly while also providing a boost to all other stats.",
+   "Team Riser": "Boosts teammate's shot percentages on every assist. Increases pass speed and also makes passes harder to intercept while boosting all teammates' stats by +2 (does not stack).",
+   "Smooth Operator": "Increases shot succession off the dribble, boosts the range that a player can off-dribble from slightly, decreases late contest on shots that are off the dribble as well.",
+   "Rim Rocker": "Increase percentages on lob finishing attempts, increase posterizer chance, and increase the player's catch succession on lobs.",
+   "Resolve": "Reduces stamina drain, improves endurance and hustle, while also providing a boost to all other stats.",
+   "Post General": "Increases post shot range, decreases late contest on all post shots, also increases all post shot percentages.",
+   "Diesel": "Increases post backdown strength and posterizer chance, along with standing dunk percentages.",
+   "Knockdown Shooter": "Increases shooting range from deep, decreases late contest from defenders on standing shots, and increases shot percentages off the catch.",
+   "Highlight Reel": "Increases blowby succession, boosts driving dunk percentages, and increases posterizer chance.",
+   "Fadeaway King": "Increases the player's fadeaway speed, increases range on fadeaway shots, and also boosts shot percentages on fades.",
+   "Hound": "Increases lane steal ability, improves perimeter contests, drains more stamina on bumps, lowers ankle break chance, and increases on-ball steal success.",
+   "Glue Guy": "Increases ability to dive for loose balls, improves rebounding, and boosts contest ability on both perimeter and interior along with lateral quickness.",
+   "Paint Controller": "Increases block and chasedown hitboxes, improves jump speed and height for blocks, making rim protection more effective.",
+   "Control Tower": "Increases teammate shot percentage after receiving a pass, as well as increasing passing speed in the post and post move speed.",
+   "Board Hunter": "Increases boxout strength, improves rebounding ability, and allows visibility of where the ball will land on the rim.",
+   "Downhill": "Increases blowby succession while driving and increases speed with the ball.",
+   "Crafty Finisher": "Increases shot percentages on finishing shot attempts off a gather and clutch layup percentages, speeds up gathers, and increase the ability to finish on taller players.",
+   "Artist": "Increase chances of ankle breakers off of dribbling and gathers, gives more space off dribble moves and gathers, and speeds up dribble combos."
+  }
+ },
+ "presets": {
+  "PG Sharpshooting Playmaker": {
+   "pos": "PG",
+   "height": 74,
+   "wingspan": 74,
+   "weight": 175,
+   "body": "Slim",
+   "anomaly": "None",
+   "final": [
+    77,
+    86,
+    25,
+    25,
+    93,
+    93,
+    81,
+    52,
+    96,
+    96,
+    25,
+    49,
+    80,
+    96,
+    90,
+    25,
+    25,
+    98,
+    90,
+    61,
+    25,
+    92
+   ],
+   "takeovers": [
+    "Unleash",
+    "Team Riser",
+    "Smooth Operator",
+    "Resolve",
+    "Knockdown Shooter",
+    "Downhill",
+    "Artist"
+   ],
+   "cardPoints": 153
+  },
+  "PG 2-Way All Around Playmaker": {
+   "pos": "PG",
+   "height": 78,
+   "wingspan": 78,
+   "weight": 160,
+   "body": "Narrow",
+   "anomaly": "None",
+   "final": [
+    40,
+    70,
+    78,
+    25,
+    91,
+    91,
+    81,
+    55,
+    96,
+    90,
+    25,
+    53,
+    81,
+    99,
+    84,
+    25,
+    25,
+    99,
+    85,
+    56,
+    75,
+    89
+   ],
+   "takeovers": [
+    "Unleash",
+    "Team Riser",
+    "Smooth Operator",
+    "Resolve",
+    "Knockdown Shooter",
+    "Downhill",
+    "Artist"
+   ],
+   "cardPoints": 129
+  },
+  "PG Slashing Facilitator": {
+   "pos": "PG",
+   "height": 75,
+   "wingspan": 75,
+   "weight": 160,
+   "body": "Normal",
+   "anomaly": "Finishing",
+   "final": [
+    64,
+    86,
+    89,
+    25,
+    75,
+    76,
+    45,
+    54,
+    81,
+    90,
+    25,
+    52,
+    80,
+    96,
+    90,
+    25,
+    25,
+    99,
+    95,
+    71,
+    89,
+    92
+   ],
+   "takeovers": [
+    "Unleash",
+    "Resolve",
+    "Downhill",
+    "Crafty Finisher",
+    "Artist"
+   ],
+   "cardPoints": 120
+  },
+  "PG 2-Way 3-Level Playmaker": {
+   "pos": "PG",
+   "height": 77,
+   "wingspan": 81,
+   "weight": 160,
+   "body": "Slim",
+   "anomaly": "None",
+   "final": [
+    77,
+    91,
+    25,
+    25,
+    87,
+    86,
+    75,
+    81,
+    96,
+    86,
+    25,
+    56,
+    85,
+    99,
+    97,
+    25,
+    25,
+    97,
+    95,
+    58,
+    25,
+    92
+   ],
+   "takeovers": [
+    "Unleash",
+    "Team Riser",
+    "Resolve",
+    "Knockdown Shooter",
+    "Hound",
+    "Downhill"
+   ],
+   "cardPoints": 120
+  },
+  "SG Sharpshooter": {
+   "pos": "SG",
+   "height": 77,
+   "wingspan": 77,
+   "weight": 185,
+   "body": "Slim",
+   "anomaly": "None",
+   "final": [
+    77,
+    86,
+    25,
+    25,
+    98,
+    97,
+    86,
+    53,
+    88,
+    89,
+    25,
+    55,
+    81,
+    88,
+    25,
+    25,
+    25,
+    95,
+    81,
+    66,
+    25,
+    94
+   ],
+   "takeovers": [
+    "Unleash",
+    "Smooth Operator",
+    "Resolve",
+    "Knockdown Shooter",
+    "Fadeaway King",
+    "Downhill"
+   ],
+   "cardPoints": 153
+  },
+  "SG 2-Way Shooting Shot-Creator": {
+   "pos": "SG",
+   "height": 79,
+   "wingspan": 79,
+   "weight": 180,
+   "body": "Slim",
+   "anomaly": "None",
+   "final": [
+    77,
+    86,
+    25,
+    25,
+    97,
+    97,
+    86,
+    80,
+    81,
+    86,
+    25,
+    59,
+    90,
+    87,
+    25,
+    25,
+    25,
+    94,
+    80,
+    66,
+    25,
+    92
+   ],
+   "takeovers": [
+    "Unleash",
+    "Smooth Operator",
+    "Resolve",
+    "Knockdown Shooter",
+    "Fadeaway King",
+    "Downhill"
+   ],
+   "cardPoints": 144
+  },
+  "SG Small Guard": {
+   "pos": "SG",
+   "height": 75,
+   "wingspan": 77,
+   "weight": 185,
+   "body": "Slim",
+   "anomaly": "None",
+   "final": [
+    35,
+    65,
+    25,
+    25,
+    98,
+    97,
+    86,
+    55,
+    88,
+    88,
+    25,
+    51,
+    81,
+    90,
+    84,
+    25,
+    25,
+    96,
+    80,
+    55,
+    25,
+    94
+   ],
+   "takeovers": [
+    "Unleash",
+    "Smooth Operator",
+    "Resolve",
+    "Knockdown Shooter",
+    "Fadeaway King",
+    "Downhill"
+   ],
+   "cardPoints": 139
+  },
+  "SG 2-Way Athletic Wing": {
+   "pos": "SG",
+   "height": 80,
+   "wingspan": 85,
+   "weight": 180,
+   "body": "Slim",
+   "anomaly": "None",
+   "final": [
+    35,
+    65,
+    87,
+    25,
+    87,
+    88,
+    75,
+    50,
+    81,
+    74,
+    25,
+    65,
+    95,
+    86,
+    72,
+    25,
+    25,
+    93,
+    90,
+    67,
+    89,
+    87
+   ],
+   "takeovers": [
+    "Unleash",
+    "Resolve",
+    "Knockdown Shooter",
+    "Highlight Reel"
+   ],
+   "cardPoints": 104
+  },
+  "SF 2-Way Slashing Lockdown Defender": {
+   "pos": "SF",
+   "height": 80,
+   "wingspan": 80,
+   "weight": 200,
+   "body": "Slim",
+   "anomaly": "None",
+   "final": [
+    40,
+    60,
+    95,
+    25,
+    87,
+    85,
+    57,
+    60,
+    81,
+    83,
+    25,
+    78,
+    95,
+    88,
+    25,
+    85,
+    25,
+    89,
+    80,
+    71,
+    95,
+    84
+   ],
+   "takeovers": [
+    "Unleash",
+    "Rim Rocker",
+    "Resolve",
+    "Knockdown Shooter",
+    "Highlight Reel",
+    "Downhill"
+   ],
+   "cardPoints": 124
+  },
+  "SF 2-Way Sharpshooting Lock": {
+   "pos": "SF",
+   "height": 82,
+   "wingspan": 82,
+   "weight": 200,
+   "body": "Slim",
+   "anomaly": "Shooting",
+   "final": [
+    31,
+    60,
+    89,
+    25,
+    95,
+    91,
+    65,
+    60,
+    71,
+    74,
+    25,
+    78,
+    97,
+    83,
+    25,
+    89,
+    25,
+    86,
+    84,
+    71,
+    89,
+    87
+   ],
+   "takeovers": [
+    "Unleash",
+    "Smooth Operator",
+    "Rim Rocker",
+    "Resolve",
+    "Knockdown Shooter",
+    "Highlight Reel"
+   ],
+   "cardPoints": 123
+  },
+  "SF The Highlight Reel": {
+   "pos": "SF",
+   "height": 79,
+   "wingspan": 79,
+   "weight": 200,
+   "body": "Narrow",
+   "anomaly": "Playmaking",
+   "final": [
+    51,
+    81,
+    84,
+    25,
+    85,
+    82,
+    75,
+    60,
+    81,
+    96,
+    25,
+    68,
+    81,
+    87,
+    25,
+    25,
+    25,
+    95,
+    85,
+    52,
+    85,
+    84
+   ],
+   "takeovers": [
+    "Unleash",
+    "Resolve",
+    "Knockdown Shooter",
+    "Downhill",
+    "Crafty Finisher"
+   ],
+   "cardPoints": 108
+  },
+  "SF The Lockdown Rim Runner": {
+   "pos": "SF",
+   "height": 82,
+   "wingspan": 87,
+   "weight": 200,
+   "body": "Narrow",
+   "anomaly": "None",
+   "final": [
+    25,
+    50,
+    96,
+    25,
+    81,
+    76,
+    51,
+    55,
+    71,
+    70,
+    25,
+    84,
+    97,
+    88,
+    25,
+    94,
+    82,
+    89,
+    80,
+    71,
+    95,
+    82
+   ],
+   "takeovers": [
+    "Unleash",
+    "Rim Rocker",
+    "Resolve",
+    "Highlight Reel"
+   ],
+   "cardPoints": 110
+  },
+  "PF 2-Way Inside-Out Scorer": {
+   "pos": "PF",
+   "height": 80,
+   "wingspan": 84,
+   "weight": 245,
+   "body": "Built",
+   "anomaly": "None",
+   "final": [
+    50,
+    76,
+    89,
+    25,
+    81,
+    81,
+    51,
+    50,
+    88,
+    25,
+    83,
+    78,
+    81,
+    81,
+    25,
+    85,
+    90,
+    84,
+    82,
+    81,
+    89,
+    82
+   ],
+   "takeovers": [
+    "Unleash",
+    "Rim Rocker",
+    "Resolve",
+    "Post General",
+    "Knockdown Shooter",
+    "Highlight Reel"
+   ],
+   "cardPoints": 127
+  },
+  "PF Paint Beast": {
+   "pos": "PF",
+   "height": 82,
+   "wingspan": 87,
+   "weight": 275,
+   "body": "Built",
+   "anomaly": "None",
+   "final": [
+    88,
+    86,
+    65,
+    92,
+    25,
+    25,
+    25,
+    60,
+    88,
+    64,
+    90,
+    84,
+    81,
+    74,
+    25,
+    89,
+    85,
+    80,
+    65,
+    91,
+    85,
+    85
+   ],
+   "takeovers": [
+    "Unleash",
+    "Rim Rocker",
+    "Resolve",
+    "Diesel",
+    "Control Tower"
+   ],
+   "cardPoints": 137
+  },
+  "PF Two-Way Inside Force": {
+   "pos": "PF",
+   "height": 84,
+   "wingspan": 89,
+   "weight": 270,
+   "body": "Slim",
+   "anomaly": "None",
+   "final": [
+    83,
+    96,
+    65,
+    87,
+    25,
+    25,
+    25,
+    60,
+    88,
+    62,
+    25,
+    91,
+    97,
+    74,
+    25,
+    89,
+    90,
+    80,
+    65,
+    84,
+    85,
+    95
+   ],
+   "takeovers": [
+    "Unleash",
+    "Rim Rocker",
+    "Resolve",
+    "Glue Guy"
+   ],
+   "cardPoints": 139
+  },
+  "PF 2-Way Paint Anchor": {
+   "pos": "PF",
+   "height": 84,
+   "wingspan": 86,
+   "weight": 230,
+   "body": "Narrow",
+   "anomaly": "None",
+   "final": [
+    29,
+    55,
+    25,
+    90,
+    80,
+    76,
+    50,
+    50,
+    71,
+    25,
+    78,
+    90,
+    90,
+    88,
+    25,
+    96,
+    97,
+    86,
+    84,
+    71,
+    85,
+    82
+   ],
+   "takeovers": [
+    "Unleash",
+    "Rim Rocker",
+    "Resolve",
+    "Paint Controller"
+   ],
+   "cardPoints": 111
+  },
+  "C Paint Beast": {
+   "pos": "C",
+   "height": 87,
+   "wingspan": 91,
+   "weight": 280,
+   "body": "Bulky",
+   "anomaly": "Agility",
+   "final": [
+    52,
+    76,
+    25,
+    95,
+    71,
+    50,
+    41,
+    26,
+    81,
+    25,
+    94,
+    90,
+    76,
+    74,
+    25,
+    81,
+    90,
+    73,
+    73,
+    95,
+    74,
+    75
+   ],
+   "takeovers": [
+    "Unleash",
+    "Rim Rocker",
+    "Resolve",
+    "Diesel",
+    "Board Hunter"
+   ],
+   "cardPoints": 118
+  },
+  "C Rim Protector": {
+   "pos": "C",
+   "height": 86,
+   "wingspan": 90,
+   "weight": 250,
+   "body": "Built",
+   "anomaly": "None",
+   "final": [
+    40,
+    66,
+    25,
+    89,
+    75,
+    76,
+    45,
+    50,
+    88,
+    25,
+    90,
+    90,
+    78,
+    73,
+    25,
+    96,
+    90,
+    72,
+    71,
+    91,
+    69,
+    75
+   ],
+   "takeovers": [
+    "Unleash",
+    "Rim Rocker",
+    "Resolve",
+    "Diesel",
+    "Control Tower"
+   ],
+   "cardPoints": 123
+  },
+  "C Stretch Big": {
+   "pos": "C",
+   "height": 82,
+   "wingspan": 84,
+   "weight": 245,
+   "body": "Slim",
+   "anomaly": "Shooting",
+   "final": [
+    35,
+    65,
+    25,
+    25,
+    95,
+    93,
+    65,
+    80,
+    81,
+    25,
+    78,
+    75,
+    76,
+    72,
+    25,
+    70,
+    90,
+    72,
+    68,
+    73,
+    68,
+    87
+   ],
+   "takeovers": [
+    "Unleash",
+    "Resolve",
+    "Knockdown Shooter"
+   ],
+   "cardPoints": 117
+  },
+  "C Post Scorer": {
+   "pos": "C",
+   "height": 87,
+   "wingspan": 91,
+   "weight": 280,
+   "body": "Bulky",
+   "anomaly": "Agility",
+   "final": [
+    59,
+    76,
+    25,
+    95,
+    71,
+    50,
+    41,
+    26,
+    71,
+    25,
+    95,
+    90,
+    76,
+    74,
+    25,
+    81,
+    90,
+    73,
+    73,
+    95,
+    74,
+    75
+   ],
+   "takeovers": [
+    "Unleash",
+    "Rim Rocker",
+    "Resolve",
+    "Diesel",
+    "Board Hunter"
+   ],
+   "cardPoints": 117
+  }
+ },
+ "takeover_rules": [
+  {
+   "name": "Artist",
+   "always": false,
+   "paths": [
+    {
+     "BH": 88,
+     "SP": 90,
+     "AC": 85
+    }
+   ],
+   "positions": [
+    "PG",
+    "SG"
+   ],
+   "excludes": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Board Hunter",
+   "always": false,
+   "paths": [
+    {
+     "RB": 90,
+     "VT": 70,
+     "STR": 85
+    }
+   ],
+   "positions": null,
+   "excludes": [
+    "SF"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Control Tower",
+   "always": false,
+   "paths": [
+    {
+     "PC": 88,
+     "PA": 88,
+     "SP": 70
+    }
+   ],
+   "positions": null,
+   "excludes": [
+    "PG",
+    "SF"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Crafty Finisher",
+   "always": false,
+   "paths": [
+    {
+     "DL": 80,
+     "VT": 80
+    }
+   ],
+   "positions": null,
+   "excludes": [
+    "PF",
+    "C"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Diesel",
+   "always": false,
+   "paths": [
+    {
+     "SD": 87,
+     "PC": 83,
+     "STR": 88
+    }
+   ],
+   "positions": null,
+   "excludes": [
+    "SF"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Downhill",
+   "always": false,
+   "paths": [
+    {
+     "BH": 81,
+     "SP": 85,
+     "AC": 80
+    }
+   ],
+   "positions": null,
+   "excludes": [
+    "PF",
+    "C"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Fadeaway King",
+   "always": false,
+   "paths": [
+    {
+     "MS": 84,
+     "MR": 88
+    }
+   ],
+   "positions": [
+    "PG",
+    "SG",
+    "SF"
+   ],
+   "excludes": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Glue Guy",
+   "always": false,
+   "paths": [
+    {
+     "PD": 81,
+     "RB": 59,
+     "STA": 90,
+     "SP": 80
+    }
+   ],
+   "positions": null,
+   "excludes": [
+    "C"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Highlight Reel",
+   "always": false,
+   "paths": [
+    {
+     "DD": 81,
+     "VT": 80,
+     "STR": 65
+    }
+   ],
+   "positions": [
+    "SG",
+    "SF",
+    "PF"
+   ],
+   "excludes": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Hound",
+   "always": false,
+   "paths": [
+    {
+     "ST": 87,
+     "PD": 81,
+     "LS": 90
+    }
+   ],
+   "positions": null,
+   "excludes": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Knockdown Shooter",
+   "always": false,
+   "paths": [
+    {
+     "3P": 80,
+     "MR": 80
+    }
+   ],
+   "positions": null,
+   "excludes": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Paint Controller",
+   "always": false,
+   "paths": [
+    {
+     "ID": 89,
+     "BK": 90,
+     "SP": 70,
+     "VT": 71
+    }
+   ],
+   "positions": null,
+   "excludes": [
+    "SF"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Post General",
+   "always": false,
+   "paths": [
+    {
+     "MR": 80,
+     "PC": 83,
+     "STR": 80
+    }
+   ],
+   "positions": null,
+   "excludes": [
+    "PG",
+    "SG"
+   ],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Resolve",
+   "always": true,
+   "paths": [],
+   "positions": null,
+   "excludes": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Rim Rocker",
+   "always": false,
+   "paths": [
+    {
+     "SD": 87,
+     "VT": 65
+    },
+    {
+     "DD": 87
+    }
+   ],
+   "positions": [
+    "SF",
+    "PF",
+    "C"
+   ],
+   "excludes": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Smooth Operator",
+   "always": false,
+   "paths": [
+    {
+     "3P": 85,
+     "MR": 90
+    }
+   ],
+   "positions": [
+    "PG",
+    "SF",
+    "SG"
+   ],
+   "excludes": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Team Riser",
+   "always": false,
+   "paths": [
+    {
+     "PA": 90
+    }
+   ],
+   "positions": [
+    "PG"
+   ],
+   "excludes": [],
+   "confirmed": true,
+   "note": null
+  },
+  {
+   "name": "Unleash",
+   "always": true,
+   "paths": [],
+   "positions": null,
+   "excludes": [],
+   "confirmed": true,
+   "note": null
+  }
+ ],
+ "animations": [
+  {
+   "name": "Clutch Layup 1",
+   "category": "Scoring",
+   "group": "Clutch Layups",
+   "sub": null,
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Clutch Layup 2",
+   "category": "Scoring",
+   "group": "Clutch Layups",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DL": 76
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Inside Hand Off One",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 70
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Off Two One 360 Windmill",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 3250,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 88
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "One Handed Off One Demarcus Slam",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 4000,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 89
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "One Handed Off One Side Tomahawk",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 3750,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 89
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "One Handed Off One Windmill",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 3500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 83
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "One Handed Off One Zion Slam",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 3250,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 74
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "One Handed Off Two Between The Legs",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 4250,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 92
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "One Handed Off Two Tomahawk",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 67
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "One Handed Off Two Windmill",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 3750,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 83
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Two Handed Off One Reverse Windmill",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 3350,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 81
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Two Handed Off One Rim Grazer",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Two Handed Off Two Back Scratcher",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 2750,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 74
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Two Handed Off Two Dawson 360",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 3500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 83
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Two Handed Off Two Side Clutch",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 4500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 91
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Two Handed Off Two Westbrook Slam",
+   "category": "Scoring",
+   "group": "Driving Dunks",
+   "sub": null,
+   "price": 3750,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DD": 87
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Floater 1",
+   "category": "Scoring",
+   "group": "Floaters",
+   "sub": null,
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Floater 2",
+   "category": "Scoring",
+   "group": "Floaters",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "CS": 65,
+       "DL": 70
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Floater 3",
+   "category": "Scoring",
+   "group": "Floaters",
+   "sub": null,
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "CS": 75,
+       "DL": 75
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Floater 4",
+   "category": "Scoring",
+   "group": "Floaters",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "CS": 70,
+       "DL": 70
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Damion Douglas",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1750,
+   "req": {
+    "height": {
+     "min": 77,
+     "max": 82
+    },
+    "all": [
+     [
+      {
+       "3P": 85
+      },
+      {
+       "MR": 83
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Demarcus Jackson",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": {
+     "min": 79,
+     "max": 83
+    },
+    "all": [
+     [
+      {
+       "3P": 75
+      },
+      {
+       "MR": 75
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Duke Kupp",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1500,
+   "req": {
+    "height": {
+     "over": 80
+    },
+    "all": [
+     [
+      {
+       "3P": 80
+      },
+      {
+       "MR": 80
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Gerald Black",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": {
+     "over": 82
+    },
+    "all": [
+     [
+      {
+       "3P": 70
+      },
+      {
+       "MR": 65
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "James Marion Jr.",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": {
+     "under": 78
+    },
+    "all": [
+     [
+      {
+       "3P": 83
+      },
+      {
+       "MR": 85
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Jordan Dawson",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1750,
+   "req": {
+    "height": {
+     "min": 77,
+     "max": 83
+    },
+    "all": [
+     [
+      {
+       "3P": 82,
+       "MR": 82
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Jumpshot 1",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Jumpshot 11",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": {
+     "under": 76
+    },
+    "all": [
+     [
+      {
+       "MR": 75,
+       "3P": 75
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Jumpshot 2",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "3P": 65
+      },
+      {
+       "MR": 60
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Phoenix Cooper",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 2000,
+   "req": {
+    "height": {
+     "min": 81,
+     "max": 85
+    },
+    "all": [
+     [
+      {
+       "MR": 87,
+       "3P": 84
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Rudy Justice",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": {
+     "min": 77,
+     "max": 81
+    },
+    "all": [
+     [
+      {
+       "3P": 75
+      },
+      {
+       "MR": 80
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Taymari Kame",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1750,
+   "req": {
+    "height": {
+     "under": 76
+    },
+    "all": [
+     [
+      {
+       "MR": 85,
+       "3P": 85
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Trevor Newman",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1500,
+   "req": {
+    "height": {
+     "over": 84
+    },
+    "all": [
+     [
+      {
+       "MR": 75,
+       "3P": 70
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Vasska Doubek",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 2000,
+   "req": {
+    "height": {
+     "over": 82
+    },
+    "all": [
+     [
+      {
+       "3P": 80
+      },
+      {
+       "MR": 85
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Zachary Mayback",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": {
+     "under": 78
+    },
+    "all": [
+     [
+      {
+       "3P": 80
+      },
+      {
+       "MR": 80
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Zarr Chef",
+   "category": "Scoring",
+   "group": "Jumpshots",
+   "sub": null,
+   "price": 2000,
+   "req": {
+    "height": {
+     "under": 76
+    },
+    "all": [
+     [
+      {
+       "MR": 90,
+       "3P": 90
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Layup 1",
+   "category": "Scoring",
+   "group": "Layups",
+   "sub": null,
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Layup 2",
+   "category": "Scoring",
+   "group": "Layups",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DL": 70
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Layup 4",
+   "category": "Scoring",
+   "group": "Layups",
+   "sub": null,
+   "price": 2000,
+   "req": {
+    "height": {
+     "under": 83
+    },
+    "all": [
+     [
+      {
+       "DL": 80
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Taymari Kame",
+   "category": "Scoring",
+   "group": "Layups",
+   "sub": null,
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DL": 75
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "One Handed Off Two Standing Dunk",
+   "category": "Scoring",
+   "group": "Standing Dunks",
+   "sub": null,
+   "price": 3000,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "SD": 81
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Two Handed Off Two Back Scratcher Standing Dunk",
+   "category": "Scoring",
+   "group": "Standing Dunks",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "SD": 76
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Two Handed Off Two Standing Dunk",
+   "category": "Scoring",
+   "group": "Standing Dunks",
+   "sub": null,
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "BehindBack 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Behind Backs",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "BehindBack 2",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Behind Backs",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 76
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "BehindBack 3",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Behind Backs",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 55
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "BehindBack 4",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Behind Backs",
+   "price": 0,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Zarr Chef Slide",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Behind Backs",
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 81
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Breakdown 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Breakdowns",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Breakdown 2",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Breakdowns",
+   "price": 2000,
+   "req": {
+    "height": {
+     "under": 83
+    },
+    "all": [
+     [
+      {
+       "BH": 83
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Breakdown 3",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Breakdowns",
+   "price": 4000,
+   "req": {
+    "height": {
+     "under": 80
+    },
+    "all": [
+     [
+      {
+       "BH": 86
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Crossover 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Crossover 2",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 70
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Crossover 3",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": 2250,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 81
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "D James Hang Cross",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": 1750,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 68
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Hang Cross",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "J Dawson Hang Cross",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 83
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Jab Cross",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 81
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Misdirection Cross",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "P Cooper Hang Cross",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Push Cross",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "DoubleBehindBack 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Double Behind Backs",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "DoubleBehindBack 2",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Double Behind Backs",
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 88
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Taymari Kame",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Double Behind Backs",
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 89
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "DoubleCrossover 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Double Crossovers",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Drive Hesitation 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Hesitations",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Drive Hesitation 2",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Hesitations",
+   "price": 0,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Hesitation 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Hesitations",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Hesitation 2",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Hesitations",
+   "price": 0,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Retreat Hesitation 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Hesitations",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "SnatchBack 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Snatch Backs",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "SnatchBack 2",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Snatch Backs",
+   "price": 1750,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 81
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Spin 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Spins",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Spin 2",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Spins",
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Spin 3",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Spins",
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Retreat StepBack 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Step Backs",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Forward Tween 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Tweens",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Tween 1",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Tweens",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "BehindBack 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Behind Backs",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "BehindBack 2",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Behind Backs",
+   "price": 500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 65
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "BehindBack 3",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Behind Backs",
+   "price": 750,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 72
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Breakdown 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Breakdowns",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Breakdown 2",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Breakdowns",
+   "price": 250,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 76
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Breakdown 7",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Breakdowns",
+   "price": 1750,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Breakdown 8",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Breakdowns",
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Damion Douglas",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Breakdowns",
+   "price": 1450,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 81
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Jordan Dawson",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Breakdowns",
+   "price": 1750,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 89
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Mitchell Rivers",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Breakdowns",
+   "price": 1250,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 88
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Zachary Mayback Jr",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Breakdowns",
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 73
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Combo 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Combos",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Combo 2",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Combos",
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 86
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Combo 3",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Combos",
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 81
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Crossover 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Crossovers",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Crossover 2",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Crossovers",
+   "price": 500,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 45
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "DoubleBehindBack 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Double Behind Backs",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "DoubleCrossover 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Double Crossovers",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "DoubleCrossover 2",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Double Crossovers",
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "DoubleCrossover 3",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Double Crossovers",
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "DoubleCrossover 4",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Double Crossovers",
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "DoubleCrossover 5",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Double Crossovers",
+   "price": 1750,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "HalfSpin 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Half Spins",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Walkup",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Half Spins",
+   "price": 1750,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Hesitation 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Hesitations",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Hesitation 2",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Hesitations",
+   "price": 0,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 50
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Hesitation 3",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Hesitations",
+   "price": 0,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "SnatchBack 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Snatch Backs",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "SnatchBack 2",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Snatch Backs",
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "SnatchBack 3",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Snatch Backs",
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Spin 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Spins",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Spin 2",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Spins",
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Spin 3",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Spins",
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "StepBack 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Step Backs",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Zarr Chef",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Step Backs",
+   "price": 1750,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 83
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Tween 1",
+   "category": "Playmaking",
+   "group": "Standing Dribbles",
+   "sub": "Standing Tweens",
+   "price": null,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Point To Crowd",
+   "category": "Character",
+   "group": "2PT Celebrations",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Point To Sky",
+   "category": "Character",
+   "group": "2PT Celebrations",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Stir",
+   "category": "Character",
+   "group": "2PT Celebrations",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Too Small",
+   "category": "Character",
+   "group": "2PT Celebrations",
+   "sub": null,
+   "price": 1500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Flex",
+   "category": "Character",
+   "group": "2PT Finishers",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Truth",
+   "category": "Character",
+   "group": "2PT Finishers",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Grenade",
+   "category": "Character",
+   "group": "3PT Celebrations",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Night Night",
+   "category": "Character",
+   "group": "3PT Celebrations",
+   "sub": null,
+   "price": 3500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Point To Crowd",
+   "category": "Character",
+   "group": "3PT Celebrations",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Point To Sky",
+   "category": "Character",
+   "group": "3PT Celebrations",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Stir",
+   "category": "Character",
+   "group": "3PT Celebrations",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Flex",
+   "category": "Character",
+   "group": "3PT Finishers",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Truth",
+   "category": "Character",
+   "group": "3PT Finishers",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "And Go",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Aura Sit",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Boxing",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Coffin Walkout",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Drizzy Dance",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Hip Sway",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 250,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Just Feeling It",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 900,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Pop Out",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Rakai",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Street Glide",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 1250,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Top Rock",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 1850,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Trip Out",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 750,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Zesty Sturdy",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 750,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "dance",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "hmm",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "what",
+   "category": "Character",
+   "group": "Emotes",
+   "sub": null,
+   "price": 600,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Chest Beat",
+   "category": "Character",
+   "group": "Park Intros",
+   "sub": null,
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Fit Of Rage",
+   "category": "Character",
+   "group": "Park Intros",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Flexin",
+   "category": "Character",
+   "group": "Park Intros",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Human Spider",
+   "category": "Character",
+   "group": "Park Intros",
+   "sub": null,
+   "price": 4000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Karate",
+   "category": "Character",
+   "group": "Park Intros",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Omega",
+   "category": "Character",
+   "group": "Park Intros",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "The Silencer",
+   "category": "Character",
+   "group": "Park Intros",
+   "sub": null,
+   "price": 3500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Chest Beat",
+   "category": "Character",
+   "group": "Rec Intros",
+   "sub": null,
+   "price": 2000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Fit Of Rage",
+   "category": "Character",
+   "group": "Rec Intros",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Flexin",
+   "category": "Character",
+   "group": "Rec Intros",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Human Spider",
+   "category": "Character",
+   "group": "Rec Intros",
+   "sub": null,
+   "price": 4000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Karate",
+   "category": "Character",
+   "group": "Rec Intros",
+   "sub": null,
+   "price": 2500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Omega",
+   "category": "Character",
+   "group": "Rec Intros",
+   "sub": null,
+   "price": 1000,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "The Silencer",
+   "category": "Character",
+   "group": "Rec Intros",
+   "sub": null,
+   "price": 3500,
+   "req": {
+    "height": null,
+    "all": []
+   }
+  },
+  {
+   "name": "Kessler Hop Spin",
+   "category": "Scoring",
+   "group": "Layups",
+   "sub": null,
+   "price": 1425,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "DL": 73
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Dariel Pull Cross",
+   "category": "Playmaking",
+   "group": "Escape Dribbles",
+   "sub": "Escape Crossovers",
+   "price": 2275,
+   "req": {
+    "height": null,
+    "all": [
+     [
+      {
+       "BH": 79
+      }
+     ]
+    ]
+   }
+  }
+ ],
+ "body_types": [
+  "Normal",
+  "Built",
+  "Bulky",
+  "Narrow",
+  "Slim"
+ ],
+ "_provenance": {
+  "source": "Game tables mirrored by MaxedMeta builder (checked vs game for Dec 6 2026 update), bundle index-XGp9MMbX.js; caps measured directly from the in-game Player Profile screen (pbopt/data/caps).",
+  "extracted": "2026-12-12",
+  "game": "[ALPHA] Practical Basketball, place 80681221431821",
+  "notes": [
+   "Every attribute starts at 25.",
+   "Bar cost: 1 per point up to 89, 3 per point above 89.",
+   "Budget = floor(ratio * sum(cap-25)) per position (C/PF/SF/SG ratio .735, PG .825).",
+   "Badge points = floor(sum(tierCost of unlocked badges) * badgeMultiplier)."
+  ]
+ }
+}

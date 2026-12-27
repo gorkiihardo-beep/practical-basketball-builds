@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build Explorer · Practical Basketball</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--UI-->
+<style>
+.viz-root{
+  --surface-1:rgba(20,17,15,.62);--surface-2:#2b2622;--grid:rgba(255,255,255,.09);
+  --text-primary:#f3f1ec;--text-secondary:#aaa39b;--text-muted:#8b847d;
+  --series-1:#3b8cf0;--series-2:#e0940c;--series-3:#1fd477;
+  --tier-1:var(--bronze);--tier-2:var(--silver);--tier-3:var(--gold);--tier-4:var(--diamond);--tier-5:var(--amethyst)}
+*{box-sizing:border-box}
+.maxed.sub{font-size:14px!important;letter-spacing:.06em!important}
+.wrap{padding:0 24px 40px}
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;padding:12px 14px;background:#211d1a;border:2px solid var(--line);border-radius:10px;margin:8px 0 14px;position:sticky;top:0;z-index:5}
+.f label{display:block;font-size:13px;color:var(--text-secondary);margin-bottom:4px}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+input[type=number]{width:64px}
+button.b,a.b{display:inline-block;background:linear-gradient(#5a544e,#36312d);color:#fff;border:0;border-radius:999px;padding:7px 16px;font-size:12px;font-weight:900;text-transform:uppercase;text-decoration:none}
+button.b:hover{filter:brightness(1.15)}
+.note{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:14px;color:var(--text-secondary)}
+.note b{color:var(--text-primary)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.tile{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.tile:hover{border-color:var(--text-secondary)}
+.tile .k{font-size:14px;color:var(--text-secondary)}
+.tile .v{font-size:30px;font-weight:600;margin:2px 0}
+.tile .d{font-size:12.5px;color:var(--text-secondary)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:12px 14px;position:relative}
+.card h3{margin:0 0 2px;font-size:14px}
+.card .cap{color:var(--text-secondary);font-size:12.5px;margin-bottom:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text-secondary);margin:4px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+svg text{fill:var(--text-secondary);font-size:11px}
+svg .axis{stroke:var(--line)}
+svg .grid{stroke:var(--grid)}
+#tip{position:fixed;pointer-events:none;z-index:50;background:#1b1815;border:2px solid #46403a;border-radius:10px;padding:8px 12px;font-size:12.5px;display:none;max-width:340px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#tip b{color:var(--text-primary)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+.tablewrap{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:72vh}
+th{position:sticky;top:0;background:var(--surface-2);text-align:right;padding:7px 8px;font-weight:600;color:var(--text-secondary);cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--line);user-select:none}
+th.l,td.l{text-align:left}
+th.on{color:var(--text-primary)}
+td{padding:5px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr:hover td{background:rgba(255,255,255,.07);cursor:pointer}
+tr.sel td{background:rgba(25,210,101,.18)}
+.pager{display:flex;gap:8px;align-items:center;margin:8px 0;color:var(--text-secondary)}
+.kind{display:inline-block;padding:1px 7px;border-radius:4px;border:1px solid var(--line);font-size:12px}
+.detail{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.detail h2{margin:0 0 4px;font-size:17px}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+.sg{border-radius:8px;padding:12px 14px;background:var(--f);border:2px solid var(--b)}
+.sg h4{margin:0 0 6px;font-size:15px;font-weight:900;text-transform:uppercase;color:var(--c)}
+.st{display:flex;justify-content:space-between;font-size:12.5px}
+.st i{font-style:normal;color:var(--text-muted)}
+.meter{height:7px;background:rgba(10,9,8,.5);border-radius:3px;margin:2px 0 7px;position:relative;overflow:hidden}
+.meter s{position:absolute;left:0;top:0;bottom:0;background:#c9c5c0}
+.meter u{position:absolute;top:0;bottom:0;right:0;background:rgba(0,0,0,.55)}
+.bchips{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px}
+.muted{color:var(--text-secondary)}
+@media (max-width:900px){.sgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body class="viz-root">
+<div class="top"><div></div><div class="title"><h1>BUILD EXPLORER</h1><div class="maxed sub" id="sub"></div></div><div class="r" id="nav"><a class="pill" href="index.html">Build Finder</a><a class="pill" href="upgrade.html">Player Upgrade</a></div></div>
+<div class="wrap">
+<div class="note" id="howto"></div>
+<div class="filters" id="filters"></div>
+<div class="tiles" id="tiles"></div>
+<div class="charts">
+  <div class="card"><h3>Stats vs badges: the trade-off</h3><div class="cap">Each dot is one maxed build. Right = more total stat points; up = more badge points. Hover a dot for the build; click to open it.</div>
+    <div class="legend" id="lg-scatter"></div><svg id="ch-scatter" width="100%" height="300"></svg></div>
+  <div class="card"><h3>Badge tiers by build type</h3><div class="cap">Average number of badges at each tier. Badge-heavy builds trade many Bronze badges for Diamond and Amethyst.</div>
+    <div class="legend" id="lg-tiers"></div><svg id="ch-tiers" width="100%" height="300"></svg></div>
+  <div class="card"><h3>Total stats by build type</h3><div class="cap">Average total of all 22 stats (each starts at 25).</div><svg id="ch-total" width="100%" height="240"></svg></div>
+  <div class="card"><h3>Badge points by build type</h3><div class="cap">Average "Points Needed to Max" (Bronze 1, Silver 3, Gold 6, Diamond 10, Amethyst 15 per badge, times the position multiplier).</div><svg id="ch-bp" width="100%" height="240"></svg></div>
+  <div class="card"><h3>Best "every stat at least X" by position</h3><div class="cap">The highest X where every stat can be at least X at once (stats whose cap is below X sit at their cap).</div><svg id="ch-floor" width="100%" height="240"></svg></div>
+  <div class="card"><h3>How total stats are spread</h3><div class="cap">Number of builds at each total-stats level (current filters).</div><svg id="ch-hist" width="100%" height="240"></svg></div>
+</div>
+<div class="detail" id="detail" style="display:none"></div>
+<div class="pager" id="pager"></div>
+<div class="tablewrap"><table id="tbl"></table></div>
+</div>
+<div id="tip"></div>
+<script>
+const META=/*__META__*/null;
+const RAW=/*__ROWS__*/[];
+const KN={points:'Most badge points',count:'Most badges',meta:'Position meta',total:'Highest total stats',low:'Lowest total stats',floor:'Every stat ≥ X'};
+const KGROUP={points:1,count:1,meta:1,total:0,floor:0,low:2};       // scatter colour groups
+const GNAME=['Stat-heavy (highest total, every stat ≥ X)','Badge-heavy (most badges, most points, meta)','Lowest total stats'];
+const GCOL=['var(--series-1)','var(--series-2)','var(--series-3)'];
+const TCOL=['var(--tier-1)','var(--tier-2)','var(--tier-3)','var(--tier-4)','var(--tier-5)'];
+const $=id=>document.getElementById(id);
+const ft=h=>`${Math.floor(h/12)}'${h%12}"`;
+// ---- rows -> objects
+const R=RAW.map((r,i)=>({i,pos:META.positions[r[0]],h:r[1],ws:r[2],w:r[3],body:META.bodies[r[4]],anom:r[5],kind:META.kinds[r[6]],meas:r[7],
+  s:r[8],c:r[9],total:r[10],min:r[11],nb:r[12],bp:r[13],tiers:r[14],bcode:r[15],tk:r[16],floor:r[17],maxed:r[18]}));
+const stat=(r,j)=>+r.s.substr(j*2,2), cap=(r,j)=>+r.c.substr(j*2,2);
+const label=r=>`${r.pos} ${ft(r.h)} / WS ${ft(r.ws)} / ${r.w} lbs / ${r.body} / ${r.anom}`;
+// ---- state
+const F={pos:new Set(),kind:new Set(),body:new Set(),anom:new Set(),meas:false,minStat:'',minBadges:'',badge:'',btier:1,tk:''};
+let VIEW=[],SORT={k:'nb',d:-1},PAGE=0,SEL=null,ALLSTATS=false;
+const PER=100;
+function filters(){
+  const anoms=[...new Set(R.map(r=>r.anom))].sort();
+  const chipset=(key,vals,fmt=v=>v)=>`<div class="chips">${vals.map(v=>`<span class="chip${F[key].has(v)?' on':''}" data-f="${key}" data-v="${v}">${fmt(v)}</span>`).join('')}</div>`;
+  $('filters').innerHTML=`
+   <div class="f"><label>Position</label>${chipset('pos',META.positions)}</div>
+   <div class="f"><label>Build type</label>${chipset('kind',META.kinds,k=>KN[k])}</div>
+   <div class="f"><label>Body</label>${chipset('body',META.bodies)}</div>
+   <div class="f"><label>Anomaly</label>${chipset('anom',anoms)}</div>
+   <div class="f"><label>Every stat ≥</label><input type="number" id="fmin" min="25" max="99" placeholder="any" value="${F.minStat}"></div>
+   <div class="f"><label>Badges ≥</label><input type="number" id="fnb" min="0" max="44" placeholder="any" value="${F.minBadges}"></div>
+   <div class="f"><label>Must have badge</label><select id="fbadge"><option value="">any</option>${META.badges.map(b=>`<option${F.badge===b.name?' selected':''}>${b.name}</option>`).join('')}</select>
+     <select id="ftier">${META.tiers.map((t,i)=>`<option value="${i+1}"${F.btier===i+1?' selected':''}>${t}+</option>`).join('')}</select></div>
+   <div class="f"><label>Takeover</label><select id="ftk"><option value="">any</option>${META.takeovers.map(t=>`<option${F.tk===t?' selected':''}>${t}</option>`).join('')}</select></div>
+   <div class="f"><label>Caps</label><span class="chip${F.meas?' on':''}" id="fmeas">read from game only</span></div>
+   <div class="f"><button class="b" id="freset">Reset filters</button> <button class="b" id="fcsv">Export CSV</button></div>`;
+  $('filters').onclick=e=>{const c=e.target.closest('.chip[data-f]'); if(c){const s=F[c.dataset.f],v=c.dataset.v; s.has(v)?s.delete(v):s.add(v); c.classList.toggle('on'); apply();}};
+  $('fmin').oninput=e=>{F.minStat=e.target.value;apply()}; $('fnb').oninput=e=>{F.minBadges=e.target.value;apply()};
+  $('fbadge').onchange=e=>{F.badge=e.target.value;apply()}; $('ftier').onchange=e=>{F.btier=+e.target.value;apply()};
+  $('ftk').onchange=e=>{F.tk=e.target.value;apply()};
+  $('fmeas').onclick=e=>{F.meas=!F.meas;e.target.classList.toggle('on');apply()};
+  $('freset').onclick=()=>{['pos','kind','body','anom'].forEach(k=>F[k].clear());Object.assign(F,{meas:false,minStat:'',minBadges:'',badge:'',btier:1,tk:''});filters();apply()};
+  $('fcsv').onclick=csv;
+}
+function apply(){
+  const bi=F.badge?META.badges.findIndex(b=>b.name===F.badge):-1, tki=F.tk?META.takeovers.indexOf(F.tk):-1, ms=+F.minStat||0, mb=+F.minBadges||0;
+  VIEW=R.filter(r=>(!F.pos.size||F.pos.has(r.pos))&&(!F.kind.size||F.kind.has(r.kind))&&(!F.body.size||F.body.has(r.body))&&(!F.anom.size||F.anom.has(r.anom))
+    &&(!F.meas||r.meas)&&(!ms||r.min>=ms)&&(!mb||r.nb>=mb)&&(bi<0||+r.bcode[bi]>=F.btier)&&(tki<0||r.tk.includes(tki)));
+  PAGE=0; sortView(); tiles(); charts(); table();
+}
+// ---- sorting
+const COLS=[
+ {k:'pos',n:'Pos',l:1,v:r=>r.pos},{k:'h',n:'Height',v:r=>r.h,f:r=>ft(r.h)},{k:'ws',n:'Wingspan',v:r=>r.ws,f:r=>ft(r.ws)},{k:'w',n:'Weight',v:r=>r.w},
+ {k:'body',n:'Body',l:1,v:r=>r.body},{k:'anom',n:'Anomaly',l:1,v:r=>r.anom},{k:'kind',n:'Build type',l:1,v:r=>r.kind,f:r=>`<span class="kind">${KN[r.kind]}</span>`},
+ {k:'nb',n:'Badges',v:r=>r.nb},{k:'bp',n:'Badge pts',v:r=>r.bp},
+ ...['Bronze','Silver','Gold','Diamond','Amethyst'].map((t,j)=>({k:'t'+j,n:t[0]+t.slice(1,3),title:t,v:r=>r.tiers[j]})),
+ {k:'total',n:'Total stats',v:r=>r.total},{k:'min',n:'Lowest stat',v:r=>r.min},{k:'tkn',n:'Takeovers',v:r=>r.tk.length},
+ {k:'meas',n:'Caps',l:1,v:r=>r.meas,f:r=>r.meas?'from game':'<span class="muted">predicted</span>'}];
+const SCOLS=META.attrs.map((a,j)=>({k:'s'+j,n:a.key,title:a.name,v:r=>stat(r,j)}));
+function sortView(){const all=[...COLS,...SCOLS],c=all.find(x=>x.k===SORT.k);VIEW.sort((a,b)=>{const x=c.v(a),y=c.v(b);return (x<y?-1:x>y?1:0)*SORT.d||b.nb-a.nb||b.total-a.total;});}
+function table(){
+  const cols=ALLSTATS?[...COLS,...SCOLS]:COLS;
+  const pages=Math.max(1,Math.ceil(VIEW.length/PER));
+  $('pager').innerHTML=`<b style="color:var(--text-primary)">${VIEW.length.toLocaleString()}</b> builds · page ${PAGE+1} of ${pages}
+    <button class="b" id="pp">◀</button><button class="b" id="pn">▶</button>
+    <button class="b" id="pall">${ALLSTATS?'Hide':'Show'} all 22 stats</button><span>Click a column to sort (click again to flip highest/lowest). Click a row for the full build.</span>`;
+  $('pp').onclick=()=>{if(PAGE>0){PAGE--;table();}}; $('pn').onclick=()=>{if(PAGE<pages-1){PAGE++;table();}};
+  $('pall').onclick=()=>{ALLSTATS=!ALLSTATS;table();};
+  const arrow=k=>SORT.k===k?(SORT.d<0?' ▼':' ▲'):'';
+  let h=`<tr>${cols.map(c=>`<th class="${c.l?'l':''}${SORT.k===c.k?' on':''}" data-k="${c.k}" title="${c.title||c.n}">${c.n}${arrow(c.k)}</th>`).join('')}</tr>`;
+  for(const r of VIEW.slice(PAGE*PER,PAGE*PER+PER))h+=`<tr data-i="${r.i}" class="${SEL===r.i?'sel':''}">${cols.map(c=>`<td class="${c.l?'l':''}">${c.f?c.f(r):c.v(r)}</td>`).join('')}</tr>`;
+  $('tbl').innerHTML=h;
+  $('tbl').onclick=e=>{const th=e.target.closest('th');if(th){const k=th.dataset.k;SORT=SORT.k===k?{k,d:-SORT.d}:{k,d:['pos','body','anom','kind'].includes(k)?1:-1};sortView();PAGE=0;table();return;}
+    const tr=e.target.closest('tr[data-i]');if(tr)detail(R[+tr.dataset.i]);};
+}
+// ---- hero tiles
+function tiles(){
+  if(!VIEW.length){$('tiles').innerHTML='<div class="tile">No builds match these filters.</div>';return;}
+  const best=(f,d=1)=>VIEW.reduce((a,b)=>(f(b)-f(a))*d>0?b:a);
+  const hi=best(r=>r.total*10+(r.kind==='total')), lo=best(r=>r.total*10-(r.kind==='low'),-1), nb=best(r=>r.nb*1000+r.bp), bp=best(r=>r.bp*10000+r.total), fl=best(r=>r.min*100000+r.total*10+(r.kind==='floor'));
+  const T=[['Highest total stats',hi,hi.total,'stat points'],['Lowest total stats (worst)',lo,lo.total,'stat points, still maxed'],
+    ['Most badges',nb,nb.nb,'badges unlocked'],['Most badge points',bp,bp.bp,'Points Needed to Max'],['Best "every stat ≥ X"',fl,fl.min,'lowest stat in the build']];
+  $('tiles').innerHTML=T.map(([k,r,v,u])=>`<div class="tile" data-i="${r.i}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${u}<br>${label(r)}<br>${KN[r.kind]} · ${r.nb} badges · ${r.bp} pts · total ${r.total}</div></div>`).join('');
+  $('tiles').onclick=e=>{const t=e.target.closest('.tile[data-i]');if(t)detail(R[+t.dataset.i]);};
+}
+// ---- charts (plain SVG)
+const NS='http://www.w3.org/2000/svg';
+function svgBox(id){const el=$(id);el.innerHTML='';const W=el.clientWidth||460,H=+el.getAttribute('height');return {el,W,H};}
+function add(el,tag,attrs,text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;el.appendChild(n);return n;}
+function ticks(lo,hi,n=5){const st=Math.pow(10,Math.floor(Math.log10((hi-lo)/n||1)));const m=[1,2,5,10].find(x=>(hi-lo)/(x*st)<=n)*st;const out=[];for(let v=Math.ceil(lo/m)*m;v<=hi+1e-9;v+=m)out.push(+v.toFixed(6));return out;}
+function tip(e,html){const t=$('tip');if(!html){t.style.display='none';return;}t.innerHTML=html;t.style.display='block';
+  let x=e.clientX+14,y=e.clientY+14;if(x+t.offsetWidth>innerWidth-8)x=e.clientX-t.offsetWidth-14;if(y+t.offsetHeight>innerHeight-8)y=e.clientY-t.offsetHeight-14;t.style.left=x+'px';t.style.top=y+'px';}
+function bars(id,items,fmt=v=>v.toFixed(0)){   // items: [{label,value,tip}]
+  const {el,W,H}=svgBox(id), m={l:150,r:46,t:6,b:22};
+  if(!items.length)return;
+  const mx=Math.max(...items.map(d=>d.value)), mn=Math.min(0,...items.map(d=>d.value));
+  const lo=items.some(d=>d.floorFrom)?Math.max(0,Math.floor(Math.min(...items.map(d=>d.value))*0.9/10)*10):0;
+  const x=v=>m.l+(v-lo)/(mx-lo||1)*(W-m.l-m.r), bh=Math.min(24,(H-m.t-m.b)/items.length-6);
+  for(const t of ticks(lo,mx)){add(el,'line',{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b,class:'grid'});add(el,'text',{x:x(t),y:H-6,'text-anchor':'middle'},t);}
+  items.forEach((d,i)=>{const y=m.t+i*((H-m.t-m.b)/items.length)+3;
+    add(el,'text',{x:m.l-8,y:y+bh/2+4,'text-anchor':'end'},d.label);
+    const w=Math.max(2,x(d.value)-m.l);
+    add(el,'path',{d:`M${m.l},${y}h${w-4}a4,4 0 0 1 4,4v${bh-8}a4,4 0 0 1 -4,4h${-(w-4)}z`,fill:'var(--series-1)'});
+    add(el,'text',{x:m.l+w+6,y:y+bh/2+4,style:'fill:var(--text-primary)'},fmt(d.value));
+    const hit=add(el,'rect',{x:m.l,y:y-3,width:W-m.l-m.r,height:bh+6,fill:'transparent'});
+    hit.onmousemove=e=>tip(e,d.tip||`<b>${d.label}</b>: ${fmt(d.value)}`);hit.onmouseleave=e=>tip(e,null);});
+  if(lo>0)add(el,'text',{x:m.l,y:H-6+0,'text-anchor':'start',style:'fill:var(--text-muted)'},'');
+}
+function byKind(f){const out=[];for(const k of META.kinds){const rs=VIEW.filter(r=>r.kind===k);if(rs.length)out.push({k,label:KN[k],value:rs.reduce((a,r)=>a+f(r),0)/rs.length,n:rs.length});}return out;}
+function charts(){
+  // scatter
+  {const {el,W,H}=svgBox('ch-scatter'),m={l:44,r:12,t:8,b:34};
+   $('lg-scatter').innerHTML=GNAME.map((g,i)=>`<span><i style="background:${GCOL[i]}"></i>${g}</span>`).join('');
+   if(VIEW.length){
+    let pts=VIEW; if(pts.length>5000){const st=pts.length/5000;pts=Array.from({length:5000},(_,i)=>VIEW[Math.floor(i*st)]);}
+    const xs=pts.map(r=>r.total),ys=pts.map(r=>r.bp);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0||1)*(H-m.t-m.b);
+    for(const t of ticks(x0,x1,6)){add(el,'line',{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b,class:'grid'});add(el,'text',{x:X(t),y:H-m.b+14,'text-anchor':'middle'},t);}
+    for(const t of ticks(y0,y1,5)){add(el,'line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:'grid'});add(el,'text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},t);}
+    add(el,'text',{x:(W+m.l)/2,y:H-4,'text-anchor':'middle'},'Total stats');
+    add(el,'text',{x:12,y:(H-m.b)/2,'text-anchor':'middle',transform:`rotate(-90 12 ${(H-m.b)/2})`},'Badge points');
+    const g=add(el,'g',{});
+    for(const r of pts)add(g,'circle',{cx:X(r.total)+(Math.random()-.5)*2,cy:Y(r.bp)+(Math.random()-.5)*2,r:2.6,fill:GCOL[KGROUP[r.kind]],'fill-opacity':.55});
+    const hit=add(el,'rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent',style:'cursor:crosshair'});
+    let near=null;
+    hit.onmousemove=e=>{const bb=el.getBoundingClientRect(),px=e.clientX-bb.left,py=e.clientY-bb.top;let bd=1e9;near=null;
+      for(const r of pts){const d=(X(r.total)-px)**2+(Y(r.bp)-py)**2;if(d<bd){bd=d;near=r;}}
+      if(near&&bd<400)tip(e,`<b>${label(near)}</b><br>${KN[near.kind]}<br>Total stats ${near.total} · ${near.nb} badges · ${near.bp} badge pts<br><span class="muted">click to open</span>`);else{near=null;tip(e,null);}};
+    hit.onmouseleave=e=>tip(e,null); hit.onclick=()=>{if(near)detail(near);};
+   }}
+  // tiers stacked
+  {const {el,W,H}=svgBox('ch-tiers'),m={l:150,r:16,t:6,b:22};
+   $('lg-tiers').innerHTML=META.tiers.map((t,i)=>`<span><i style="background:${TCOL[i]}"></i>${t}</span>`).join('');
+   const it=META.kinds.map(k=>{const rs=VIEW.filter(r=>r.kind===k);return rs.length?{k,t:[0,1,2,3,4].map(j=>rs.reduce((a,r)=>a+r.tiers[j],0)/rs.length)}:null}).filter(Boolean);
+   if(it.length){const mx=Math.max(...it.map(d=>d.t.reduce((a,b)=>a+b,0)));const X=v=>(v/mx)*(W-m.l-m.r),bh=Math.min(26,(H-m.t-m.b)/it.length-8);
+    for(const t of ticks(0,mx)){add(el,'line',{x1:m.l+X(t),x2:m.l+X(t),y1:m.t,y2:H-m.b,class:'grid'});add(el,'text',{x:m.l+X(t),y:H-6,'text-anchor':'middle'},t);}
+    it.forEach((d,i)=>{const y=m.t+i*((H-m.t-m.b)/it.length)+4;add(el,'text',{x:m.l-8,y:y+bh/2+4,'text-anchor':'end'},KN[d.k]);
+      let acc=0;d.t.forEach((v,j)=>{if(v<=0)return;const w=X(v);const seg=add(el,'rect',{x:m.l+X(acc)+(acc?1:0),y,width:Math.max(0,w-(acc?2:1)),height:bh,rx:j===4||d.t.slice(j+1).every(z=>!z)?4:0,fill:TCOL[j]});
+        if(w>22)add(el,'text',{x:m.l+X(acc)+w/2,y:y+bh/2+4,'text-anchor':'middle',style:`fill:${j===4?'#fff':'#14110f'};font-size:10.5px`},v.toFixed(1));
+        seg.onmousemove=e=>tip(e,`<b>${KN[d.k]}</b><br>${META.tiers[j]}: ${v.toFixed(1)} badges on average`);seg.onmouseleave=e=>tip(e,null);acc+=v;});});}}
+  bars('ch-total',byKind(r=>r.total).map(d=>({label:d.label,value:d.value,floorFrom:1,tip:`<b>${d.label}</b><br>average total stats ${d.value.toFixed(0)}<br>${d.n} builds`})));
+  bars('ch-bp',byKind(r=>r.bp).map(d=>({label:d.label,value:d.value,tip:`<b>${d.label}</b><br>average badge points ${d.value.toFixed(0)}<br>${d.n} builds`})));
+  bars('ch-floor',META.positions.map(p=>{const rs=VIEW.filter(r=>r.pos===p);if(!rs.length)return null;const b=rs.reduce((a,r)=>r.min>a.min?r:a);
+    return {label:META.posNames[p]||p,value:b.min,tip:`<b>${META.posNames[p]||p}</b><br>every stat ≥ ${b.min}<br>${label(b)}`};}).filter(Boolean));
+  // histogram
+  {const {el,W,H}=svgBox('ch-hist'),m={l:44,r:10,t:8,b:30};
+   if(VIEW.length){const xs=VIEW.map(r=>r.total),x0=Math.floor(Math.min(...xs)/10)*10,x1=Math.ceil((Math.max(...xs)+1)/10)*10,bw=10;
+    const nb=Math.max(1,(x1-x0)/bw),cnt=Array(nb).fill(0);xs.forEach(v=>cnt[Math.min(nb-1,Math.floor((v-x0)/bw))]++);
+    const my=Math.max(...cnt),X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v/my*(H-m.t-m.b);
+    for(const t of ticks(0,my,4)){add(el,'line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:'grid'});add(el,'text',{x:m.l-6,y:Y(t)+4,'text-anchor':'end'},t);}
+    for(const t of ticks(x0,x1,8))add(el,'text',{x:X(t),y:H-m.b+14,'text-anchor':'middle'},t);
+    add(el,'text',{x:(W+m.l)/2,y:H-2,'text-anchor':'middle'},'Total stats');
+    cnt.forEach((c,i)=>{const xa=X(x0+i*bw)+1,w=Math.max(1,X(x0+(i+1)*bw)-X(x0+i*bw)-2);
+      if(c)add(el,'path',{d:`M${xa},${H-m.b}V${Y(c)+3}a3,3 0 0 1 3,-3h${Math.max(0,w-6)}a3,3 0 0 1 3,3V${H-m.b}z`,fill:'var(--series-1)'});
+      const hit=add(el,'rect',{x:xa,y:m.t,width:w,height:H-m.t-m.b,fill:'transparent'});
+      hit.onmousemove=e=>tip(e,`<b>${x0+i*bw}–${x0+i*bw+bw-1}</b> total stats<br>${c} builds`);hit.onmouseleave=e=>tip(e,null);});}}
+}
+// ---- detail
+function detail(r){
+  SEL=r.i;const cats=[...new Set(META.attrs.map(a=>a.cat))];
+  const stats=META.attrs.map((a,j)=>stat(r,j));
+  const url=`${location.protocol==="file:"?"http://127.0.0.1:8765/":new URL(".",location.href).href}upgrade.html?f=${[r.pos,r.h,r.ws,r.w,r.body,r.anom].join(',')}&s=${stats.join(',')}`;
+  let h=`<h2>${label(r)}</h2><div class="muted">${KN[r.kind]} · ${r.nb} badges · ${r.bp} badge points · total stats ${r.total} · lowest stat ${r.min}${r.kind==='floor'?` (target X = ${r.floor})`:''} · caps ${r.meas?'read from game':'predicted'}</div>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><a class="b" href="${url}" target="_blank">Open in Player Upgrade${location.protocol==="file:"?" (Build Finder must be running)":""}</a>
+    <button class="b" id="dcopy">Copy build</button><button class="b" id="dclose">Close</button></div><div class="sgrid">`;
+  for(const c of cats){h+=`<div class="sg p-${c}"><h4>${c}</h4>`;META.attrs.forEach((a,j)=>{if(a.cat!==c)return;const v=stat(r,j),cp=cap(r,j);
+    h+=`<div class="st"><span>${a.name}</span><span>${v}<i>/${cp}</i></span></div><div class="meter"><s style="width:${v/99*100}%"></s><u style="width:${(99-cp)/99*100}%"></u></div>`;});h+='</div>';}
+  h+='</div><div class="bchips">';
+  const bl=META.badges.map((b,j)=>({n:b.name,t:+r.bcode[j]})).filter(x=>x.t).sort((a,b)=>b.t-a.t||a.n.localeCompare(b.n));
+  h+=bl.map(x=>`<span title="${META.tiers[x.t-1]} ${x.n}">${badgeIcon(x.n,META.tiers[x.t-1],0,false)}</span>`).join('');
+  h+=`</div><div style="margin-top:8px" class="muted">Takeovers: ${r.tk.map(t=>META.takeovers[t]).join(' · ')||'none'}</div>`;
+  $('detail').innerHTML=h;$('detail').style.display='block';$('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('dclose').onclick=()=>{$('detail').style.display='none';SEL=null;table();};
+  $('dcopy').onclick=()=>{const txt=`${label(r)} (${KN[r.kind]})\n`+cats.map(c=>c+': '+META.attrs.map((a,j)=>a.cat===c?`${a.name} ${stat(r,j)}/${cap(r,j)}`:null).filter(Boolean).join(', ')).join('\n')+
+    `\nBadges (${r.nb}, ${r.bp} pts): ${bl.map(x=>META.tiers[x.t-1]+' '+x.n).join(', ')}\nTakeovers: ${r.tk.map(t=>META.takeovers[t]).join(', ')}\nLink: ${url}`;navigator.clipboard.writeText(txt).then(()=>$('dcopy').textContent='Copied');};
+  table();
+}
+function csv(){
+  const head=['position','height_in','wingspan_in','weight','body','anomaly','build_type','badges','badge_points','bronze','silver','gold','diamond','amethyst','total_stats','lowest_stat','takeovers','caps',...META.attrs.map(a=>a.key)];
+  const lines=[head.join(',')].concat(VIEW.map(r=>[r.pos,r.h,r.ws,r.w,r.body,r.anom,KN[r.kind],r.nb,r.bp,...r.tiers,r.total,r.min,'"'+r.tk.map(t=>META.takeovers[t]).join('; ')+'"',r.meas?'game':'predicted',...META.attrs.map((a,j)=>stat(r,j))].join(',')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='builds.csv';a.click();
+}
+// ---- intro text
+const nPos=new Set(R.map(r=>r.pos)).size;
+if(location.protocol==='file:')document.querySelectorAll('#nav a').forEach(a=>a.href='http://127.0.0.1:8765/'+a.getAttribute('href'));
+$('sub').textContent=`${R.length.toLocaleString()} maxed builds · ${(R.length/ (META.kinds.length)).toFixed(0)} frames × ${META.kinds.length} build types · ${nPos} positions`;
+$('howto').innerHTML=`<b>What this is.</b> For thousands of frames (position, height, wingspan every 2", weight every 10 lbs, every body type and anomaly) six different maxed builds were made, each one legal under the game's upgrade bar:
+ <b>Most badge points</b>, <b>Most badges</b> (count), <b>Position meta</b> (same scoring as the Build Finder), <b>Highest total stats</b>, <b>Lowest total stats</b> (the worst way to spend the bar) and <b>Every stat ≥ X</b> (the most balanced).<br>
+ <b>Why badges cost stats:</b> every stat point up to ${META.tierBreak} costs 1 unit of the bar, every point above ${META.tierBreak} costs ${META.tier2w}. Diamond and Amethyst badges need stats in the 90s, so a badge-heavy build spends its bar on expensive points and ends up with a lower total. That is the trade-off in the first chart.`;
+filters();apply();
+addEventListener('resize',()=>charts());
+</script>
+</body>
+</html>

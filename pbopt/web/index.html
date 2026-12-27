@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build Finder · Practical Basketball</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/ui.css">
+<script src="assets/ui.js"></script>
+<style>
+body{padding-bottom:92px}
+.setup{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 24px 16px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 340px;gap:16px 22px;padding:0 24px}
+.side{grid-column:5;grid-row:1/3}
+.phys{grid-column:1/5}
+.row .nm label{white-space:nowrap}
+.togs{display:flex;gap:3px}
+.tog{border:0;border-radius:6px;min-width:26px;height:24px;padding:0 5px;background:rgba(255,255,255,.06);color:#aaa39b;font-size:11px;font-weight:700}
+.tog:hover{background:rgba(255,255,255,.18)}
+.tog.on{background:var(--accent);color:#06210f}.tog.max.on{background:var(--warn);color:#241600}.tog.low.on{background:#e9e6e1;color:#1c1815}
+.track input,.pi input{background:none!important;border:0!important;padding:0!important}
+.track input{width:46px;text-align:center;font-size:16px}
+input::placeholder{color:#c9c3bd;font-size:13px;opacity:1}
+.pi .togs{justify-content:center;margin-top:6px}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 22px;padding:16px 24px 0}
+.badges .panel{padding:18px 18px 14px}
+.badge{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:4px 0}
+.badge .nm{cursor:help;font-size:14px;line-height:1.2}
+.stars{display:flex}
+.star{width:21px;height:28px;border:0;background:none;padding:3px 2px;opacity:.3}
+.star::before{content:"";display:block;height:100%;background:var(--t);clip-path:polygon(50% 0,100% 18%,92% 70%,50% 100%,8% 70%,0 18%)}
+.star.on{opacity:1}.star:hover{opacity:.8}
+.want{display:flex;flex-wrap:wrap;gap:6px;padding:16px 24px 0}
+.want span{font-size:13px;padding:4px 11px;border-radius:7px;background:var(--dark)}
+.wide{padding:14px 24px 0}
+.wide>.box{line-height:1.55}
+.explain h4{margin:12px 0 4px;font-size:14px;font-weight:700;color:#e2e0dc}
+.explain ol,.explain ul{margin:2px 0 4px 20px;padding:0}
+.explain .bad{color:var(--bad)}.explain .ok{color:var(--accent)}.explain .note{color:var(--warn)}.explain .dim{color:var(--mute)}
+summary{cursor:pointer}
+.helpbody{margin-top:8px;max-width:90ch}
+#out{padding:14px 24px 0;scroll-margin-top:10px}
+.card{background:var(--dark);border:2px solid rgba(255,255,255,.05);border-radius:10px;padding:18px 22px;margin:14px 0}
+.card h3{margin:0;font-size:20px;font-weight:900}
+.meta{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;color:var(--mute);margin:6px 0 14px}
+.meta b{color:var(--ink)}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sc{border-radius:8px;padding:12px 14px;background:var(--f);border:2px solid var(--b)}
+.sc>b{display:block;font-size:15px;font-weight:900;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+.st{display:grid;grid-template-columns:1fr auto;gap:2px 6px;font-size:13px;margin-bottom:7px}
+.st .v{font-weight:700;font-variant-numeric:tabular-nums}.st .v i{color:var(--mute);font-style:normal;font-weight:500}
+.meter{grid-column:1/-1;height:7px;background:rgba(10,9,8,.5);border-radius:3px;position:relative;overflow:hidden}
+.meter s{position:absolute;left:0;top:0;bottom:0;background:#c9c5c0}
+.meter u{position:absolute;top:0;bottom:0;right:0;background:rgba(0,0,0,.55)}
+.hit{color:var(--accent)}
+.fams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.tks{margin-top:6px}
+.why{background:rgba(92,28,28,.55);border:2px solid rgba(226,75,75,.35);border-radius:10px;padding:12px 18px}
+.empty{color:var(--mute);padding:26px 0;text-align:center}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 24px;background:#181512}
+.dock #prog{flex:1;min-width:260px;margin-left:16px}
+.dock #status{margin-left:auto;color:var(--mute)}
+@media(max-width:1500px){.board{grid-template-columns:repeat(4,minmax(0,1fr))}.side,.phys{grid-column:1/-1;grid-row:auto}}
+@media(max-width:1100px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.badges,.fams{grid-template-columns:repeat(2,minmax(0,1fr))}.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.top{grid-template-columns:1fr}.board,.badges,.fams,.grid5{grid-template-columns:minmax(0,1fr)}.phys{grid-template-columns:repeat(2,1fr)}.dock{position:static}}
+</style>
+</head>
+<body>
+<div class="top"><div></div>
+  <div class="title"><h1>BUILD FINDER</h1><div class="maxed" id="who"></div></div>
+  <div class="r"><a class="pill" href="explorer.html" target="_blank">Build Explorer</a><a class="pill" href="upgrade.html" target="_blank">Player Upgrade</a></div>
+</div>
+<div class="setup">
+  <div class="fsel"><span class="k">Positions</span><div class="pos" id="pos"></div></div>
+  <div class="fsel"><span class="k">Height</span><select id="hlo" aria-label="Lowest height"></select>to<select id="hhi" aria-label="Highest height"></select></div>
+  <div class="fsel"><span class="k">Weight</span><select id="wlo" aria-label="Lowest weight"></select>to<select id="whi" aria-label="Highest weight"></select></div>
+  <div class="fsel"><span class="k">Body</span><div class="chips" id="bodies"></div></div>
+  <div class="fsel"><span class="k">Anomaly</span><div class="chips" id="anoms"></div></div>
+  <div class="fsel"><span class="k">Takeover</span><select id="tk"></select></div>
+  <div class="hint" id="tkdesc" style="flex-basis:100%;text-align:center"></div>
+  <div class="hint" style="flex-basis:100%;text-align:center">Set the lowest value you accept on any stat. ★ matters more, ▲ push as high as possible, ▼ matters less. Click order sets the rank.</div>
+</div>
+<div class="board" id="attrs"></div>
+<div class="badges" id="badges"></div>
+<div class="want" id="want"></div>
+<div id="out"><div class="empty">Pick one or more positions, badges and stats, then press Find builds.</div></div>
+<div id="saved" class="wide" style="display:none"></div>
+<div class="wide"><div id="explain" class="box explain"></div></div>
+<div class="wide"><div class="box"><details class="help"><summary>How the Finder works (what ★ ▲ ▼ and the numbers mean)</summary>
+    <div class="helpbody">
+    <p><b>The game's rule.</b> Every frame (position + height + wingspan + weight + body + anomaly) has a <b>cap</b> for each stat, and one upgrade bar. Raising stats fills the bar. A finished build is one where the bar is full (BUILD MAXED OUT). So every build is a trade: points spent on one stat are points not spent on another. The Finder tries every frame and every way of spending the bar, and returns the best ones.</p>
+    <p><b>Number box = hard minimum.</b> "Speed 80" means: never show me a build with Speed under 80. If no frame can do all your minimums together, you get "No build can do all of that" and the reason.</p>
+    <p><b>Badge star = hard minimum too.</b> Picking Amethyst on Iron Screens means: the build must reach Amethyst Iron Screens. Hover a badge to see the stats each tier needs.</p>
+    <p><b>▲ Push as high as possible</b> (numbered by click order). ▲1 is pushed to the highest value any build can reach while keeping all your minimums and badges. That value is then locked, and ▲2 is pushed as high as it can go <i>without lowering ▲1</i>, and so on. ▲ is the strongest tool: ▲1 wins every trade against everything below it. Each ▲ adds about 6 search steps, so 4 ▲ takes several minutes.</p>
+    <p><b>★ Priority</b> (numbered by click order). After the hard rules and the ▲ steps, the leftover points are shared out by a score. ★ makes a stat count for more in that score: ★1 about ×4, ★2 ×3, ★3 ×2.2, ★4 ×1.7, ★5 ×1.4, later ones ×1.25. It is a strong preference, not a guarantee. A ★ on a stat that also has ▲ does almost nothing, because ▲ already pushed it to its maximum.</p>
+    <p><b>▼ Low priority.</b> That stat is worth very little in the score, so it only gets points when a badge or takeover you asked for needs them, or nothing else can use them.</p>
+    <p><b>Unmarked stats</b> use the normal meta weights for the position (for a Center: rebounding, strength, interior defense, post play count for more). They still get points, just without your boost.</p>
+    <p><b>Frame limits</b> (body, anomaly, height, weight) cut down which frames are tried. Leave them empty to let the Finder pick.</p>
+    <p><b>"caps predicted"</b> on a result means that frame's caps were not read from the game; about 1 value in 125 is off by 1. "caps read from game" is exact.</p>
+    </div></details></div></div>
+<div class="dock">
+  <button class="pill g" id="go">Find builds</button>
+  <button class="pill y" id="clear">Clear all</button>
+  <button class="ghost" id="svSetup" title="Save the current selections under a name">Save setup</button>
+  <select id="ldSetup" aria-label="Load setup"><option value="">Load setup…</option></select>
+  <button class="ghost" id="delSetup" title="Delete the selected saved setup">Delete setup</button>
+  <button class="ghost" id="showSaved">Saved builds (<span id="nSaved">0</span>)</button>
+  <button class="ghost" id="expAll" title="Download setups, saved builds and last results as one file">Export all</button>
+  <button class="ghost" id="impAll">Import</button><input type="file" id="impFile" accept=".json" style="display:none">
+  <div id="prog" style="display:none"><div class="fb"><div class="t"><s id="progbar"></s></div></div><div id="progtxt" class="hint"></div></div>
+  <span id="status"></span>
+</div>
+
+<script>
+const TIERC={Bronze:'var(--bronze)',Silver:'var(--silver)',Gold:'var(--gold)',Diamond:'var(--diamond)',Amethyst:'var(--amethyst)'};
+const CATC={Finishing:'var(--fin)',Shooting:'var(--sho)',Playmaking:'var(--pla)',Defense:'var(--def)',Physicals:'var(--phy)'};
+const CATS=['Finishing','Shooting','Playmaking','Defense'];
+let CAPMAX={};
+const S={poss:['C'],bodies:new Set(),anoms:new Set(),min:{},prio:[],maxi:[],low:[],badges:{},tk:'',ranges:null};
+let LAST=null;
+let D=null;
+// the selected positions seen as one: every anomaly, and the widest height / weight range
+const span=()=>{const Q=S.poss.map(p=>D.positions[p]),r=k=>[Math.min(...Q.map(q=>q[k][0])),Math.max(...Q.map(q=>q[k][1]))];
+  return {anomalies:[...new Set(Q.flatMap(q=>q.anomalies))],height:r('height'),weight:r('weight')};};
+const posNames=()=>S.poss.map(p=>D.positionNames[p]||p).join(' / ');
+const $=id=>document.getElementById(id);
+const ft=h=>`${Math.floor(h/12)}'${h%12}"`;
+// badge icons grouped the way the game lists them: best tier first
+function famHtml(badges,empty){
+  return CATS.map(c=>{const L=Object.entries(badges).filter(([n])=>D.badges.find(b=>b.name===n)?.category===c).sort((x,y)=>D.tiers.indexOf(y[1])-D.tiers.indexOf(x[1])||x[0].localeCompare(y[0]));
+    return `<div class="fam"><div class="hd">${c}<i>${L.length}</i></div><div class="icons">${L.map(([n,t])=>badgeIcon(n,t)).join('')||(empty?`<span class="hint">${empty}</span>`:'')}</div></div>`;}).join('');
+}
+function paintBars(){
+  document.querySelectorAll('.track[data-tk]').forEach(t=>{const k=t.dataset.tk,v=S.min[k]||0,c=CAPMAX[k]??99;
+    t.querySelector('.fill').style.width=v/99*100+'%'; t.querySelector('.over').style.width=(99-c)/99*100+'%';});
+  document.querySelectorAll('[data-cap]').forEach(x=>x.textContent=CAPMAX[x.dataset.cap]??'');
+}
+const nameOf=k=>D.attributes.find(a=>a.key===k).name;
+
+function req(alts){return alts.map(a=>Object.entries(a).map(([k,v])=>`${nameOf(k)} ${v}`).join(' + ')).join('  or  ')}
+
+async function init(){
+  D=await (await fetch('/api/data')).json();
+  $('pos').innerHTML=Object.keys(D.positions).map(p=>`<button data-p="${p}" title="${D.positionNames[p]||p}">${p}</button>`).join('')+'<button data-p="all" title="Search every position">All</button>';
+  $('pos').onclick=e=>{const p=e.target.dataset.p; if(!p)return; const all=Object.keys(D.positions);
+    if(p==='all')S.poss=S.poss.length===all.length?[S.poss[0]]:all;
+    else if(!S.poss.includes(p))S.poss=all.filter(x=>x===p||S.poss.includes(x));
+    else if(S.poss.length>1)S.poss=S.poss.filter(x=>x!==p);
+    renderPos();};
+  $('bodies').innerHTML=D.bodies.map(b=>`<span class="chip" data-v="${b}">${b}</span>`).join('');
+  $('bodies').onclick=e=>{const v=e.target.dataset.v; if(!v)return; S.bodies.has(v)?S.bodies.delete(v):S.bodies.add(v); e.target.classList.toggle('on'); renderWant();};
+  // stats
+  const togs=a=>`<span class="togs"><button class="tog" data-prio="${a.key}" title="Matters more (click order = rank)">★</button><button class="tog max" data-max="${a.key}" title="Push as high as possible (click order = rank)">▲</button><button class="tog low" data-low="${a.key}" title="Matters less">▼</button></span>`;
+  const box=a=>`<button class="arr" data-sk="${a.key}" data-d="-1" aria-label="${a.name} down"></button><input type="number" min="25" max="99" placeholder="Any" data-k="${a.key}" aria-label="Lowest ${a.name}">`;
+  const up=a=>`<button class="arr up" data-sk="${a.key}" data-d="1" aria-label="${a.name} up"></button>`;
+  const of=c=>D.attributes.filter(a=>a.category===c);
+  $('attrs').innerHTML=['Finishing','Shooting','Playmaking','Defense'].map(c=>`<div class="panel p-${c}"><h2>${c}</h2>`+
+     of(c).map(a=>`<div class="row"><div class="nm"><label>${a.name}</label>${togs(a)}</div><div class="track" data-tk="${a.key}"><div class="fill"></div><div class="over"></div>
+       <div class="ctl">${box(a)}<span class="c" data-cap="${a.key}" title="Highest cap on the frames you allow"></span>${up(a)}</div></div></div>`).join('')+`</div>`).join('')+
+    `<div class="side"><h2>Badges</h2><div class="ptn" id="nWant"></div><div id="sideFams"></div></div>`+
+    `<div class="panel p-Physicals phys">${of('Physicals').map(a=>`<div class="pi"><div class="cap" data-cap="${a.key}" title="Highest cap on the frames you allow"></div><div class="mid">${box(a)}${up(a)}</div><div class="lab">${a.name}</div>${togs(a)}</div>`).join('')}</div>`;
+  const setMin=(k,v)=>{v=Math.min(99,Math.round(v)); if(v>=25)S.min[k]=v; else delete S.min[k]; document.querySelector(`input[data-k="${k}"]`).value=S.min[k]??''; renderWant();};
+  $('attrs').oninput=e=>{const k=e.target.dataset.k; if(k){const v=parseInt(e.target.value); if(v>=25&&v<=99)S.min[k]=v; else delete S.min[k]; renderWant();}};
+  const tg=(list,k)=>{const i=list.indexOf(k); if(i>=0)list.splice(i,1); else list.push(k);};
+  $('attrs').onclick=e=>{const ar=e.target.closest('.arr'),tr=e.target.closest('.track');
+    if(ar){const k=ar.dataset.sk,d=+ar.dataset.d*(e.shiftKey?5:1); setMin(k,S.min[k]?S.min[k]+d:(d>0?25+d:0)); return;}
+    if(tr&&e.target.tagName!=='INPUT'){const b=tr.getBoundingClientRect(); setMin(tr.dataset.tk,Math.max(25,99*(e.clientX-b.left)/b.width)); return;}
+    const p=e.target.dataset.prio, m=e.target.dataset.max;
+    const l=e.target.dataset.low;
+    if(p){tg(S.prio,p); S.low=S.low.filter(x=>x!==p)}
+    if(m){tg(S.maxi,m); S.low=S.low.filter(x=>x!==m)}
+    if(l){tg(S.low,l); S.prio=S.prio.filter(x=>x!==l); S.maxi=S.maxi.filter(x=>x!==l)}
+    renderToggles();
+    renderWant();};
+  // badges
+  const order=['Finishing','Shooting','Playmaking','Defense','Other'];
+  const bs=[...D.badges].sort((a,b)=>order.indexOf(a.category)-order.indexOf(b.category)||a.name.localeCompare(b.name));
+  let html='',last='';
+  for(const b of bs){
+    if(!Object.keys(b.tiers).length)continue;
+    if(b.category!==last){html+=(last?'</div>':'')+`<div class="panel p-${b.category}"><h2>${b.category} badges</h2>`; last=b.category;}
+    const tip=Object.entries(b.tiers).map(([t,alts])=>`${t}: ${req(alts)}`).join('\n')+(b.description?`\n\n${b.description}`:'');
+    html+=`<div class="badge"><span data-ic="${b.name}"></span><span class="nm" data-tipb="${b.name}" style="cursor:help">${b.name}</span><span class="stars">`+
+      D.tiers.map(t=>b.tiers[t]?`<button class="star" data-b="${b.name}" data-t="${t}" title="${t}: ${req(b.tiers[t]).replace(/"/g,'&quot;')}" aria-label="${b.name} ${t}" style="--t:${TIERC[t]}"></button>`:`<span style="width:21px"></span>`).join('')+`</span></div>`;
+  }
+  $('badges').innerHTML=html+'</div>';
+  $('badges').onclick=e=>{const s=e.target.closest('.star'); if(!s)return; const b=s.dataset.b,t=s.dataset.t;
+    S.badges[b]===t?delete S.badges[b]:S.badges[b]=t; renderBadges(); renderWant();};
+  $('tk').onchange=e=>{S.tk=e.target.value; const t=D.takeovers.find(x=>x.name===S.tk); $('tkdesc').textContent=t?(t.description+(t.paths.length?'  Needs: '+req(t.paths):'')):''; renderWant();};
+  $('go').onclick=run;
+  $('clear').onclick=()=>{S.min={};S.prio=[];S.maxi=[];S.low=[];LAST=null;$('out').innerHTML='';S.badges={};S.tk='';S.bodies.clear();S.anoms.clear();
+    document.querySelectorAll('input[type=number]').forEach(i=>i.value='');document.querySelectorAll('.tog,.chip').forEach(x=>x.classList.remove('on'));renderPos();renderBadges();renderToggles();};
+  renderPos(); renderBadges();
+}
+function renderPos(){
+  document.querySelectorAll('#pos button').forEach(b=>b.classList.toggle('on',b.dataset.p==='all'?S.poss.length===Object.keys(D.positions).length:S.poss.includes(b.dataset.p)));
+  const P=span(), keep=['hlo','hhi','wlo','whi'].map(id=>{const e=$(id),i=e.selectedIndex;return i<0||i===(id.endsWith('lo')?0:e.options.length-1)?null:e.value;});
+  S.anoms=new Set([...S.anoms].filter(a=>P.anomalies.includes(a)));
+  $('anoms').innerHTML=P.anomalies.map(a=>`<span class="chip${S.anoms.has(a)?' on':''}" data-v="${a}">${a}</span>`).join('');
+  $('anoms').onclick=e=>{const v=e.target.dataset.v; if(!v)return; S.anoms.has(v)?S.anoms.delete(v):S.anoms.add(v); e.target.classList.toggle('on'); renderWant();};
+  const hs=[];for(let h=P.height[0];h<=P.height[1];h++)hs.push(h);
+  const ws=[];for(let w=P.weight[0];w<=P.weight[1];w+=5)ws.push(w);
+  $('hlo').innerHTML=hs.map(h=>`<option value="${h}">${ft(h)}</option>`).join(''); $('hhi').innerHTML=$('hlo').innerHTML; $('hhi').value=hs[hs.length-1];
+  $('wlo').innerHTML=ws.map(w=>`<option value="${w}">${w}</option>`).join(''); $('whi').innerHTML=$('wlo').innerHTML; $('whi').value=ws[ws.length-1];
+  ['hlo','hhi','wlo','whi'].forEach((id,i)=>{if(keep[i]!=null&&[...$(id).options].some(o=>o.value===keep[i]))$(id).value=keep[i];});
+  const ok=D.takeovers.filter(t=>!t.always&&S.poss.some(p=>(!t.positions||t.positions.includes(p))&&!(t.excludes||[]).includes(p)));
+  $('tk').innerHTML=`<option value="">Any (Unleash and Resolve are always available)</option>`+ok.map(t=>`<option>${t.name}</option>`).join('');
+  if(!ok.some(t=>t.name===S.tk))S.tk='';
+  $('tk').value=S.tk; if(!S.tk)$('tkdesc').textContent='';
+  renderWant();
+}
+function renderBadges(){
+  document.querySelectorAll('[data-ic]').forEach(x=>x.innerHTML=badgeIcon(x.dataset.ic,S.badges[x.dataset.ic],34));
+  document.querySelectorAll('.star').forEach(s=>{const want=S.badges[s.dataset.b];
+    s.classList.toggle('on',!!want&&D.tiers.indexOf(s.dataset.t)<=D.tiers.indexOf(want));});
+}
+function renderWant(){
+  const w=[`<span>${posNames()}</span>`];
+  for(const [k,v] of Object.entries(S.min))w.push(`<span>${nameOf(k)} ≥ ${v}</span>`);
+  for(const [b,t] of Object.entries(S.badges))w.push(`<span style="color:${TIERC[t]}">${t} ${b}</span>`);
+  if(S.maxi.length)w.push(`<span style="color:var(--warn)">push max: ${S.maxi.map((k,i)=>(i+1)+'. '+nameOf(k)).join(', ')}</span>`);
+  if(S.prio.length)w.push(`<span style="color:var(--accent)">priority: ${S.prio.map((k,i)=>(i+1)+'. '+nameOf(k)).join(', ')}</span>`);
+  if(S.low.length)w.push(`<span style="color:var(--mute)">low: ${S.low.map(nameOf).join(', ')}</span>`);
+  save();
+  if(S.tk)w.push(`<span>takeover: ${S.tk}</span>`);
+  $('want').innerHTML=w.join('');
+  $('who').textContent=S.poss.length===Object.keys(D.positions).length?'Every position':posNames();
+  const nb=Object.keys(S.badges).length; $('nWant').textContent=nb?`Badges you want: ${nb}`:'Pick badges below';
+  $('sideFams').innerHTML=famHtml(S.badges); paintBars();
+  explain();
+}
+async function run(){
+  const P=span();
+  const filters={};
+  if(S.bodies.size)filters.body=[...S.bodies];
+  if(S.anoms.size)filters.anomaly=[...S.anoms];
+  const hl=+$('hlo').value,hh=+$('hhi').value,wl=+$('wlo').value,wh=+$('whi').value;
+  if(hl>P.height[0]||hh<P.height[1])filters.height=[Math.min(hl,hh),Math.max(hl,hh)];
+  if(wl>P.weight[0]||wh<P.weight[1])filters.weight=[Math.min(wl,wh),Math.max(wl,wh)];
+  const body={pos:S.poss,min_stats:S.min,min_badges:S.badges,priority:S.prio,maximize:S.maxi,low:S.low,takeover:S.tk||null,filters,top:8};
+  $('go').disabled=true; $('out').innerHTML='';
+  const {job}=await (await fetch('/api/solve',{method:'POST',body:JSON.stringify(body)})).json();
+  const est=S.poss.length*(S.maxi.length?S.maxi.length*6:1);
+  localStorage.setItem('bf_job',JSON.stringify({job,t0:Date.now(),est}));
+  await follow(); $('out').scrollIntoView({block:'start'});
+}
+// progress: each "testing"/"optimizing" stage = one step; time left = avg step time x steps left
+async function follow(){
+  let J; try{J=JSON.parse(localStorage.getItem('bf_job')||'null')}catch(e){}
+  if(!J)return;
+  const {job,t0,est}=J; $('go').disabled=true; $('prog').style.display='block'; $('progtxt').textContent='starting';
+  const stepAvg=+(localStorage.getItem('bf_step')||30);
+  let stages=[], last='';
+  while(true){
+    let j; try{j=await (await fetch('/api/job/'+job)).json();}catch(e){j={status:'error',error:'server not reachable'}}
+    if(!j||(j.error==='no such job'||!j.status)){j={status:'error',error:'search was lost (server restarted)'}}
+    const st=j.stage||'';
+    if(st&&st!==last){stages.push(Date.now()); last=st;}
+    const el=(Date.now()-t0)/1000, done=Math.max(0,stages.length-1);
+    const per=done?Math.max(5,(stages[stages.length-1]-t0)/1000/done):stepAvg;
+    const total=Math.max(est,stages.length);
+    let pct=Math.min(95,100*(done+0.5)/total), left=Math.max(0,(total-done)*per-((Date.now()-(stages.at(-1)||t0))/1000));
+    if(j.status==='done'||j.status==='error')pct=100;
+    $('progbar').style.width=pct+'%';
+    const fmt=x=>x>=60?Math.floor(x/60)+'m '+String(Math.round(x%60)).padStart(2,'0')+'s':Math.round(x)+'s';
+    $('progtxt').textContent=(j.status==='done'||j.status==='error')?`finished in ${fmt(el)}`:
+      `${st||'starting'} · step ${Math.min(done+1,total)} of ~${total} · elapsed ${fmt(el)} · about ${fmt(left)} left`;
+    $('status').textContent=j.frames!=null?j.frames+' candidate frames':'';
+    if(j.status==='done'){show(j.result); if(stages.length>1)localStorage.setItem('bf_step',Math.round(el/stages.length)); break;}
+    if(j.status==='error'){$('out').innerHTML=`<div class="why">Error: ${j.error}</div>`; break;}
+    await new Promise(r=>setTimeout(r,1000));
+  }
+  localStorage.removeItem('bf_job');
+  $('go').disabled=false;
+}
+function show(r){
+  if(!r.builds.length){$('out').innerHTML=`<div class="why"><b>No build can do all of that.</b><ul>${(r.why||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>`;return;}
+  let h='';
+  LAST=r; save();
+  const bp=r.by_pos||[];
+  if(bp.length>1){
+    h+=`<div class="chips" style="margin:10px 0"><span class="chip on" data-view="">All ${r.builds.length}</span>`+bp.map(x=>`<span class="chip" data-view="${x.pos}">${D.positionNames[x.pos]||x.pos} ${x.count}</span>`).join('')+`</div>`;
+    for(const x of bp){
+      if(x.maximized)h+=`<div class="hint">${x.pos}, pushed as high as possible: ${x.maximized.map(m=>`${nameOf(m.attr)} <b style="color:var(--warn)">${m.value}</b>`).join(', ')}</div>`;
+      if(!x.count)h+=`<div class="why" style="margin:8px 0"><b>No ${D.positionNames[x.pos]||x.pos} build can do all of that.</b><ul>${(x.why||[]).map(w=>`<li>${w}</li>`).join('')}</ul></div>`;}
+    h+=`<div class="hint">Ranked together: ▲ stats first, then the average score across the positions you picked.</div>`;}
+  if(r.maximized)h+=`<div class="hint">Pushed as high as possible, in order, with everything else you asked for: ${r.maximized.map(m=>`${nameOf(m.attr)} <b style="color:var(--warn)">${m.value}</b>`).join(' → ')}</div>`;
+  const cats=[...new Set(D.attributes.map(a=>a.category))];
+  r.builds.forEach((b,i)=>{
+    const src=b.caps_source==='measured'?`<span class="tag meas">caps read from game</span>`:`<span class="tag model" title="Caps predicted by the cap model; about 1 value in 125 is off by 1. Read this frame in-game to confirm.">caps predicted</span>`;
+    const fr=b.frame, url=`upgrade.html?f=${[fr.pos,fr.height,fr.wingspan,fr.weight,fr.body,fr.anomaly].join(',')}&s=${D.attributes.map(a=>b.stats[a.key]).join(',')}`;
+    h+=`<div class="card" data-pos="${fr.pos}"><h3>#${i+1} ${b.label}</h3><div class="meta"><span>Badge points <b>${b.badge_points}</b></span><span>Score <b>${(bp.length>1?b.shared_score:b.score).toFixed(1)}</b></span>${src}<button class="ghost" style="margin-left:auto" data-save="${i}">☆ Save build</button><button class="ghost" data-exp="${i}">Export</button><button class="ghost" data-ab="${i}">Build in game</button><a class="pill g" href="${url}" target="_blank">Open in Player Upgrade</a></div><div class="grid5">`;
+    for(const c of cats){
+      h+=`<div class="sc p-${c}"><b>${c}</b>`;
+      for(const a of D.attributes.filter(x=>x.category===c)){const v=b.stats[a.key],cap=b.caps[a.key];
+        const hit=S.min[a.key]?'class="hit"':'';
+        h+=`<div class="st"><span ${hit}>${a.name}</span><span class="v">${v}<i>/${cap}</i></span><div class="meter"><s style="width:${v/99*100}%"></s><u style="width:${(99-cap)/99*100}%"></u></div></div>`;}
+      h+=`</div>`;}
+    h+=`</div><div class="fams">${famHtml(b.badges,'None')}</div>`;
+    h+=`<div class="tks">${b.takeovers.map(t=>`<span class="tk" data-tipt="${t}">${t}</span>`).join('')}</div></div>`;
+  });
+  $('out').innerHTML=h;
+}
+function renderToggles(){
+  document.querySelectorAll('[data-prio]').forEach(b=>{const i=S.prio.indexOf(b.dataset.prio); b.classList.toggle('on',i>=0); b.textContent=i>=0?'★'+(i+1):'★';});
+  document.querySelectorAll('[data-max]').forEach(b=>{const i=S.maxi.indexOf(b.dataset.max); b.classList.toggle('on',i>=0); b.textContent=i>=0?'▲'+(i+1):'▲';});
+  document.querySelectorAll('[data-low]').forEach(b=>b.classList.toggle('on',S.low.includes(b.dataset.low)));
+  renderWant();
+}
+let READY=false;               // no saving until the last session has been read back, or it would be wiped
+function save(){
+  if(!READY)return;
+  try{localStorage.setItem('bf_state',JSON.stringify({...S,bodies:[...S.bodies],anoms:[...S.anoms],
+    ranges:[$('hlo').value,$('hhi').value,$('wlo').value,$('whi').value]}));
+    localStorage.setItem('bf_last',JSON.stringify(LAST));}catch(e){}
+}
+function restore(){ READY=false; try{restoreState();}finally{READY=true;} save(); }
+function restoreState(){
+  let st; try{st=JSON.parse(localStorage.getItem('bf_state')||'null')}catch(e){}
+  if(!st)return;
+  Object.assign(S,{poss:st.poss||[st.pos||'C'],min:st.min||{},prio:st.prio||[],maxi:Array.isArray(st.maxi)?st.maxi:(st.maxi?[st.maxi]:[]),low:st.low||[],badges:st.badges||{},tk:st.tk||''});
+  S.bodies=new Set(st.bodies||[]); S.anoms=new Set(st.anoms||[]);
+  renderPos();
+  if(st.ranges){['hlo','hhi','wlo','whi'].forEach((id,i)=>{if(st.ranges[i]&&[...$(id).options].some(o=>o.value==st.ranges[i]))$(id).value=st.ranges[i]});}
+  document.querySelectorAll('#bodies .chip').forEach(c=>c.classList.toggle('on',S.bodies.has(c.dataset.v)));
+  document.querySelectorAll('input[data-k]').forEach(i=>i.value=S.min[i.dataset.k]??'');
+  $('tk').value=S.tk; renderBadges(); renderToggles();
+  try{LAST=JSON.parse(localStorage.getItem('bf_last')||'null')}catch(e){}
+  if(LAST&&LAST.builds)show(LAST);
+}
+// ---------- save / export (all stored in this browser; nothing resets)
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
+const upUrl=b=>{const fr=b.frame;return `upgrade.html?f=${[fr.pos,fr.height,fr.wingspan,fr.weight,fr.body,fr.anomaly].join(',')}&s=${D.attributes.map(a=>b.stats[a.key]).join(',')}`};
+function buildText(b){
+  const cats=[...new Set(D.attributes.map(a=>a.category))];
+  const bl=Object.entries(b.badges).sort((x,y)=>D.tiers.indexOf(y[1])-D.tiers.indexOf(x[1])||x[0].localeCompare(y[0]));
+  return `${b.label}\n`+cats.map(c=>`${c}: `+D.attributes.filter(a=>a.category===c).map(a=>`${a.name} ${b.stats[a.key]}/${b.caps[a.key]}`).join(', ')).join('\n')+
+    `\nBadges (${b.badge_points} pts): ${bl.map(([n,t])=>t+' '+n).join(', ')}\nTakeovers: ${b.takeovers.join(', ')}\nCaps: ${b.caps_source}\nLink: ${new URL(upUrl(b),location.href).href}\n`;
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+const fname=t=>t.replace(/[^\w'"\/ .-]/g,'').replace(/["'\/ ]+/g,'_');
+function renderSaved(){
+  const L=LS('bf_saved',[]); $('nSaved').textContent=L.length;
+  $('saved').innerHTML=L.length?L.map((x,i)=>`<div class="card" style="padding:8px 12px;margin-bottom:6px"><b>${x.name}</b> <span style="color:#aaa39b;font-size:12px">${x.build.label} · ${x.build.badge_points} badge pts · saved ${new Date(x.t).toLocaleString()}</span>
+    <div style="margin-top:6px;display:flex;gap:6px"><a class="ghost" href="${upUrl(x.build)}" target="_blank" style="text-decoration:none">Open in Player Upgrade</a><button class="ghost" data-sv="show" data-n="${i}">Show</button><button class="ghost" data-sv="exp" data-n="${i}">Export</button><button class="ghost" data-sv="ren" data-n="${i}">Rename</button><button class="ghost" data-sv="del" data-n="${i}">Delete</button></div></div>`).join('')
+    :'<div class="hint">No saved builds yet. Use ☆ Save build on a result.</div>';
+}
+function renderSetups(){const L=LS('bf_setups',{});$('ldSetup').innerHTML='<option value="">Load setup…</option>'+Object.keys(L).map(k=>`<option>${k}</option>`).join('');}
+function curState(){return {...S,bodies:[...S.bodies],anoms:[...S.anoms],ranges:[$('hlo').value,$('hhi').value,$('wlo').value,$('whi').value]};}
+$('svSetup').onclick=()=>{const n=prompt('Name this setup:',`${S.poss.join(' + ')} setup`);if(!n)return;const L=LS('bf_setups',{});L[n]=curState();localStorage.setItem('bf_setups',JSON.stringify(L));renderSetups();$('ldSetup').value=n;};
+$('ldSetup').onchange=e=>{const L=LS('bf_setups',{}),st=L[e.target.value];if(!st)return;localStorage.setItem('bf_state',JSON.stringify(st));const keep=LAST;restore();if(keep){LAST=keep;show(keep);}};
+$('delSetup').onclick=()=>{const n=$('ldSetup').value;if(!n)return;const L=LS('bf_setups',{});delete L[n];localStorage.setItem('bf_setups',JSON.stringify(L));renderSetups();};
+$('showSaved').onclick=()=>{const el=$('saved');el.style.display=el.style.display==='none'?'block':'none';renderSaved();};
+$('saved').onclick=e=>{const t=e.target.dataset.sv;if(!t)return;const L=LS('bf_saved',[]),i=+e.target.dataset.n,x=L[i];
+  if(t==='exp')download(fname(x.name)+'.txt',x.name+'\n'+buildText(x.build),'text/plain');
+  if(t==='show'){LAST={builds:[x.build]};show(LAST);}
+  if(t==='ren'){const n=prompt('New name:',x.name);if(n){x.name=n;}}
+  if(t==='del'){L.splice(i,1);}
+  localStorage.setItem('bf_saved',JSON.stringify(L));renderSaved();};
+$('out').addEventListener('click',e=>{const vw=e.target.dataset.view;
+  if(vw!==undefined){document.querySelectorAll('#out [data-view]').forEach(c=>c.classList.toggle('on',c===e.target));
+    document.querySelectorAll('#out .card').forEach(c=>c.style.display=!vw||c.dataset.pos===vw?'':'none');return;}
+  const sv=e.target.dataset.save,ex=e.target.dataset.exp;
+  if(sv!==undefined&&LAST){const b=LAST.builds[+sv];const n=prompt('Name this build:',b.label);if(!n)return;
+    const L=LS('bf_saved',[]);L.push({name:n,t:Date.now(),build:b,setup:curState()});localStorage.setItem('bf_saved',JSON.stringify(L));renderSaved();e.target.textContent='★ Saved';}
+  const ab=e.target.dataset.ab; if(ab!==undefined&&LAST){const b=LAST.builds[+ab];autoBuild(b.frame,D.attributes.map(a=>b.stats[a.key]));}
+  if(ex!==undefined&&LAST){const b=LAST.builds[+ex];download(fname(b.label)+'.txt',buildText(b),'text/plain');}});
+$('expAll').onclick=()=>download(`build_finder_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({version:1,setup:curState(),setups:LS('bf_setups',{}),saved:LS('bf_saved',[]),last:LAST},null,1),'application/json');
+$('impAll').onclick=()=>$('impFile').click();
+$('impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());
+  const st={...LS('bf_setups',{}),...(d.setups||{})};localStorage.setItem('bf_setups',JSON.stringify(st));
+  const sv=LS('bf_saved',[]);for(const x of d.saved||[])if(!sv.some(y=>y.t===x.t&&y.name===x.name))sv.push(x);localStorage.setItem('bf_saved',JSON.stringify(sv));
+  renderSetups();renderSaved();alert(`Imported ${Object.keys(d.setups||{}).length} setups and ${(d.saved||[]).length} builds. Your current selections were not changed.`);}catch(err){alert('Not a Build Finder export file.');}
+  e.target.value='';};
+
+// ---------- hover cards: what badges / takeovers do
+(function(){
+  const box=document.createElement('div');
+  box.className='tip';
+  document.body.appendChild(box);
+  const TCOL={Bronze:'var(--bronze)',Silver:'var(--silver)',Gold:'var(--gold)',Diamond:'var(--diamond)',Amethyst:'var(--amethyst)'};
+  const nm=k=>(D.attributes.find(a=>a.key===k)||{name:k}).name;
+  const alt=a=>a.map(r=>Object.entries(r).map(([k,v])=>`${nm(k)} ${v}`).join(' + ')).join('<br><i style="color:#aaa39b">or</i> ');
+  function badgeHtml(n,cur){const b=D.badges.find(x=>x.name===n); if(!b)return '';
+    let h=`<b style="font-size:14px">${b.name}</b> <span style="color:#aaa39b">· ${b.category}${b.family&&b.family!==b.category?' / '+b.family:''}</span>`;
+    h+=`<div style="margin:6px 0">${b.description||'<i style="color:#aaa39b">No description in the game data.</i>'}</div>`;
+    h+='<table style="border-collapse:collapse;font-size:12px">'+D.tiers.filter(t=>b.tiers[t]).map(t=>`<tr style="${cur===t?'background:#39342f':''}"><td style="color:${TCOL[t]};padding:2px 8px 2px 0;font-weight:700;vertical-align:top">${t}${cur===t?' ◀':''}</td><td style="padding:2px 0">${alt(b.tiers[t])}</td></tr>`).join('')+'</table>';
+    return h;}
+  function tkHtml(n){const t=(D.takeovers||[]).find(x=>x.name===n); if(!t)return '';
+    let h=`<b style="font-size:14px">${t.name}</b> <span style="color:#aaa39b">· takeover</span><div style="margin:6px 0">${t.description||'<i style="color:#aaa39b">No description in the game data.</i>'}</div>`;
+    if(t.always)h+='<div style="font-size:12px;color:#aaa39b">Always available.</div>';
+    else if(t.paths&&t.paths.length)h+=`<div style="font-size:12px"><span style="color:#aaa39b">Needs:</span> ${alt(t.paths)}</div>`;
+    if(t.positions&&t.positions.length)h+=`<div style="font-size:12px;color:#aaa39b">Positions: ${t.positions.join(', ')}</div>`;
+    return h;}
+  document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tipb],[data-tipt]');
+    if(!el||!D){box.style.display='none';return;}
+    const h=el.dataset.tipb?badgeHtml(el.dataset.tipb,el.dataset.tier):tkHtml(el.dataset.tipt);
+    if(!h){box.style.display='none';return;} box.innerHTML=h; box.style.display='block';});
+  document.addEventListener('mousemove',e=>{if(box.style.display==='none')return;
+    const w=box.offsetWidth,hh=box.offsetHeight;let x=e.clientX+14,y=e.clientY+14;
+    if(x+w>innerWidth-8)x=e.clientX-w-14; if(y+hh>innerHeight-8)y=Math.max(8,e.clientY-hh-14);
+    box.style.left=x+'px';box.style.top=y+'px';});
+})();
+
+// ---------- plain-English explanation of the current setup, checked against real cap data
+const LIM={};
+async function getLim(pos){if(!LIM[pos])LIM[pos]=fetch('/api/limits/'+pos).then(r=>r.json());return LIM[pos];}
+// several positions as one table; r.p = position, anomaly numbers re-mapped to one list
+async function getAll(poss){const Ls=await Promise.all(poss.map(getLim)), an=[...new Set(Ls.flatMap(l=>l.anomalies))];
+  return {bodies:Ls[0].bodies,anomalies:an,rows:Ls.flatMap(l=>l.rows.map(r=>{const c=r.slice();c[4]=an.indexOf(l.anomalies[r[4]]);c.p=l.pos;return c;}))};}
+let EXT=0;
+async function explain(){
+  const my=++EXT, poss=[...S.poss], L=await getAll(poss); if(my!==EXT)return;
+  const K=D.attributes.map(a=>a.key), ci=k=>6+K.indexOf(k), nm=nameOf, posN=posNames();
+  const hl=+$('hlo').value,hh=+$('hhi').value,wl=+$('wlo').value,wh=+$('whi').value;
+  let rows=L.rows.filter(r=>r[0]>=Math.min(hl,hh)&&r[0]<=Math.max(hl,hh)&&r[2]>=Math.min(wl,wh)&&r[2]<=Math.max(wl,wh)
+    &&(!S.bodies.size||S.bodies.has(L.bodies[r[3]]))&&(!S.anoms.size||S.anoms.has(L.anomalies[r[4]])));
+  CAPMAX=Object.fromEntries(K.map(k=>[k,rows.length?rows.reduce((m,r)=>Math.max(m,r[ci(k)]),0):25])); paintBars();
+  const total=rows.length, ft=h=>`${Math.floor(h/12)}'${h%12}"`;
+  const maxOf=(rs,k)=>rs.reduce((m,r)=>Math.max(m,r[ci(k)]),0);
+  const reqTxt=alts=>alts.map(a=>Object.entries(a).map(([k,v])=>`${nm(k)} ${v}`).join(' + ')).join(' <span class="dim">or</span> ');
+  const badgeOk=(r,alts)=>alts.some(a=>Object.entries(a).every(([k,v])=>r[ci(k)]>=v));
+  const where=(rs,k,v)=>{const an=[...new Set(rs.filter(r=>r[ci(k)]>=v).map(r=>L.anomalies[r[4]]))];return an.length?an.join(', '):'none';};
+  let h='', warn=[];
+  // 1. hard rules
+  const mins=Object.entries(S.min), bads=Object.entries(S.badges);
+  h+=`<h4>1 · Must-haves (every result will have these)</h4>`;
+  if(!mins.length&&!bads.length&&!S.tk)h+=`<div class="dim">None. Any ${posN} frame is allowed.</div>`;
+  else{h+='<ul>';
+    for(const [k,v] of mins){const m=maxOf(rows,k);
+      h+=`<li>${nm(k)} at least <b>${v}</b>. `+(m<v?`<span class="bad">Impossible: the highest ${nm(k)} cap on any allowed ${posN} frame is ${m}.</span>`
+        :`<span class="dim">Highest cap available: ${m}. Anomalies that can reach ${v}: ${where(rows,k,v)}.</span>`)+`</li>`;
+      if(m<v)warn.push(`${nm(k)} ${v} cannot be reached (max ${m}).`);}
+    for(const [b,t] of bads){const B=D.badges.find(x=>x.name===b), alts=B.tiers[t]||[], n=rows.filter(r=>badgeOk(r,alts)).length;
+      h+=`<li><span style="color:${TIERC[t]}">${t} ${b}</span>: needs ${reqTxt(alts)}. `+(n?`<span class="dim">${n} frames have caps for it.</span>`:`<span class="bad">No allowed frame has the caps for this.</span>`)+`</li>`;
+      if(!n)warn.push(`${t} ${b} is out of reach.`);}
+    if(S.tk){const T=(D.takeovers||[]).find(x=>x.name===S.tk);h+=`<li>Takeover <b>${S.tk}</b>`+(T&&T.paths&&T.paths.length&&!T.always?`: needs ${reqTxt(T.paths)}.`:'.')+`</li>`;}
+    h+='</ul>';}
+  // joint feasibility on caps
+  const fits=rows.filter(r=>mins.every(([k,v])=>r[ci(k)]>=v)&&bads.every(([b,t])=>badgeOk(r,(D.badges.find(x=>x.name===b).tiers[t]||[]))));
+  if(mins.length||bads.length){
+    if(poss.length>1)h+=`<div>By position: ${poss.map(p=>{const n=fits.filter(r=>r.p===p).length;return `<span class="${n?'ok':'bad'}">${p} ${n} of ${rows.filter(r=>r.p===p).length} frames</span>`}).join(', ')}</div>`;
+    h+=fits.length?`<div class="ok">${fits.length} of ${total} frames have high enough caps for all of these at once.</div><div class="dim">Caps are only the ceiling. Whether the upgrade bar has enough points to reach all of them in one build is what FIND BUILDS checks.</div>`
+      :`<div class="bad">No single frame has caps for all of these together, even though each one alone may be possible. Lower a minimum or a badge tier.</div>`;
+    if(!fits.length)warn.push('No frame can do all must-haves together.');
+    if(fits.length){const an={};fits.forEach(r=>{const a=L.anomalies[r[4]]+' / '+L.bodies[r[3]];an[a]=(an[a]||0)+1});
+      h+=`<div class="dim">Those frames: ${Object.entries(an).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([a,n])=>`${a} (${n})`).join(', ')}. Heights ${ft(Math.min(...fits.map(r=>r[0])))}–${ft(Math.max(...fits.map(r=>r[0])))}.</div>`;}
+      if(fits.length<100){
+        const show=[...new Set([...S.maxi,...mins.map(m=>m[0]),...bads.flatMap(([b,t])=>Object.keys(Object.assign({},...(D.badges.find(x=>x.name===b).tiers[t]||[])))),...S.prio])].slice(0,9);
+        const srt=[...fits].sort((a,b)=>{for(const k of S.maxi){const d=b[ci(k)]-a[ci(k)];if(d)return d;}return a[0]-b[0]||a[1]-b[1]||a[2]-b[2];});
+        h+=`<details ${fits.length<=30?'open':''} style="margin-top:6px"><summary style="cursor:pointer">Show all ${fits.length} frames (caps they allow)</summary>
+        <div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:12.5px;margin-top:6px;white-space:nowrap"><tr class="dim">
+        <th style="padding:2px 8px 2px 0">Pos</th><th style="text-align:left;padding:2px 8px 2px 0">Height</th><th style="text-align:left;padding:2px 8px">Wingspan</th><th style="padding:2px 8px">Weight</th><th style="text-align:left;padding:2px 8px">Body</th><th style="text-align:left;padding:2px 8px">Anomaly</th>`+
+        show.map(k=>`<th style="padding:2px 6px" title="${nm(k)} cap">${k}</th>`).join('')+`<th style="padding:2px 8px">Caps</th></tr>`+
+        srt.map(r=>`<tr style="border-top:1px solid #39342f"><td style="padding:2px 8px 2px 0">${r.p}</td><td style="padding:2px 8px 2px 0">${ft(r[0])}</td><td style="padding:2px 8px">${ft(r[1])}</td><td style="padding:2px 8px;text-align:center">${r[2]}</td><td style="padding:2px 8px">${L.bodies[r[3]]}</td><td style="padding:2px 8px">${L.anomalies[r[4]]}</td>`+
+          show.map(k=>{const v=r[ci(k)],best=maxOf(fits,k);return `<td style="padding:2px 6px;text-align:center;${v===best?'color:#19d265;font-weight:700':''}">${v}</td>`}).join('')+
+          `<td style="padding:2px 8px" class="dim">${r[5]?'from game':'predicted'}</td></tr>`).join('')+
+        `</table></div><div class="dim" style="font-size:12px">Numbers are each frame's caps (the most that stat can reach on that frame). Green = best of the list. Sorted by your ▲ stats.</div></details>`;
+      }
+  }
+  // 2. push order
+  const base=fits.length?fits:rows;
+  h+=`<h4>2 · Pushed as high as possible, in this order (▲)</h4>`;
+  if(!S.maxi.length)h+=`<div class="dim">Nothing. Click ▲ on a stat to make the Finder squeeze it to its maximum.</div>`;
+  else{h+='<ol>';S.maxi.forEach((k,i)=>{const m=maxOf(base,k), mn=S.min[k];
+    h+=`<li><b>${nm(k)}</b>: ${i===0?'made as high as any build can get it':`then made as high as possible <i>without lowering ${S.maxi.slice(0,i).map(nm).join(', ')}</i>`}${mn?`, at least ${mn}`:''}. <span class="dim">Ceiling from caps: ${m}${i>0?' (the real result is usually lower, because earlier ▲ stats come first)':''}.</span></li>`;});
+    h+='</ol>';
+    if(S.maxi.length>1)h+=`<div class="dim">▲1 beats everything. ▲${S.maxi.length} only gets what is left after the first ${S.maxi.length-1} are locked.</div>`;}
+  // 3. priorities
+  h+=`<h4>3 · Leftover points go to (★, strongest first)</h4>`;
+  const bw=[4,3,2.2,1.7,1.4];
+  if(!S.prio.length)h+=`<div class="dim">No ★. Leftover points follow the normal ${posN} meta weights.</div>`;
+  else{h+='<ol>';S.prio.forEach((k,i)=>{const both=S.maxi.indexOf(k);
+    h+=`<li><b>${nm(k)}</b> <span class="dim">×${bw[i]??1.25}</span>`+(both>=0?` <span class="note">already ▲${both+1}, which pushes it to its max, so this ★ adds almost nothing.</span>`:'')+(S.min[k]?` <span class="dim">(and never below ${S.min[k]})</span>`:'')+`</li>`;});
+    h+='</ol>';
+    const red=S.prio.filter(k=>S.maxi.includes(k));
+    if(red.length)h+=`<div class="note">Tip: ★ on a ▲ stat is wasted. Remove ★ from ${red.map(nm).join(', ')} so the other ★ stats rank higher.</div>`;}
+  // 4. low
+  h+=`<h4>4 · Only if needed (▼)</h4>`+(S.low.length?`<div>${S.low.map(nm).join(', ')} <span class="dim">: points only when a badge or takeover you asked for needs them.</span></div>`:`<div class="dim">None.</div>`);
+  const rest=K.filter(k=>!S.min[k]&&!S.maxi.includes(k)&&!S.prio.includes(k)&&!S.low.includes(k));
+  if(rest.length)h+=`<div class="dim">Unmarked (normal ${posN} weights): ${rest.map(nm).join(', ')}.</div>`;
+  // 5. time
+  const steps=poss.length*(S.maxi.length?S.maxi.length*6:1), per=+(localStorage.getItem('bf_step')||30), sec=steps*per;
+  h+=`<h4>5 · Search time</h4><div>About ${steps} search step${steps>1?'s':''}, roughly ${sec>=60?Math.round(sec/60)+' min':sec+' s'}.${S.maxi.length>2?' <span class="note">Each extra ▲ adds a few minutes.</span>':''}</div>`;
+  if(warn.length)h=`<div class="bad" style="margin-bottom:6px"><b>Will not work as is:</b> ${warn.join(' ')}</div>`+h;
+  $('explain').innerHTML=`<div style="font-weight:700;margin-bottom:6px">What your setup means</div>`+h;
+}
+
+// ---------- build it in the game (drives Roblox with the mouse; ESC or moving the mouse stops it)
+async function autoBuild(frame, stats){
+  const ok=confirm("Build this in the game?\n\nThe tool will take over your mouse for about 2-4 minutes and click through the build creator up to the TAKEOVER screen, then stop so you pick the takeover.\n\nBefore you press OK:\n- Roblox open on Practical Basketball, maximised, on the build creator (Player Appearance, Choose Your Build or Player Profile).\n- If the Player Upgrade screen still has an old build in it, press RESET there first.\n\nDon't touch the mouse while it runs. Press ESC or move the mouse to stop it.");
+  if(!ok)return;
+  let ov=document.getElementById('abov');
+  if(!ov){ov=document.createElement('div');ov.id='abov';ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9998;display:flex;align-items:center;justify-content:center';
+    ov.innerHTML='<div style="background:#211d1a;border:1px solid #46403a;border-radius:10px;padding:18px 22px;width:560px;color:#f3f1ec;font:500 14px Montserrat,sans-serif"><b style="font-size:16px">Building in the game</b><div style="height:10px;background:#39342f;border-radius:6px;overflow:hidden;margin:12px 0 8px"><div id="abbar" style="height:100%;width:0;background:#19d265;transition:width .5s"></div></div><div id="abst"></div><div id="ablog" style="margin-top:8px;max-height:220px;overflow:auto;font-size:12px;color:#aaa39b;white-space:pre-wrap"></div><button id="abclose" style="margin-top:12px;display:none" class="ghost">Close</button></div>';
+    document.body.appendChild(ov);}
+  ov.style.display='flex'; document.getElementById('abclose').style.display='none';
+  document.getElementById('abclose').onclick=()=>ov.style.display='none';
+  const r=await (await fetch('/api/autobuild',{method:'POST',body:JSON.stringify({frame,stats})})).json();
+  if(r.error){document.getElementById('abst').textContent=r.error;document.getElementById('abclose').style.display='';return;}
+  while(true){
+    await new Promise(z=>setTimeout(z,1000));
+    const j=await (await fetch('/api/job/'+r.job)).json();
+    document.getElementById('abbar').style.width=(j.status==='done'?100:Math.round((j.progress||0)*90+5))+'%';
+    document.getElementById('abst').textContent=j.status==='running'?(j.stage||''):(j.status==='done'?'Done. The game is on the TAKEOVER screen: pick your takeover there.':'Stopped: '+j.error);
+    document.getElementById('ablog').textContent=(j.log||[]).join('\n');
+    if(j.status!=='running'){document.getElementById('abclose').style.display='';document.getElementById('abbar').style.background=j.status==='done'?'#19d265':'#ff5b5b';break;}
+  }
+}
+init().then(restore).then(()=>{renderSetups();renderSaved();}).then(follow);
+['hlo','hhi','wlo','whi'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{save();explain();}));
+</script>
+</body>
+</html>
