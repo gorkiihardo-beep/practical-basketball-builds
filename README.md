@@ -1,6 +1,6 @@
 # Practical Basketball Build Finder
 
-Find the best build for the way you want to play in the Roblox game **[ALPHA] Practical Basketball**.
+Find the best build for the way you want to play in the Roblox game **Practical Basketball**.
 
 ### [Open the Build Finder](https://gorkiihardo-beep.github.io/practical-basketball-builds/)
 
