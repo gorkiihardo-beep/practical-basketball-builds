@@ -109,6 +109,12 @@ python tools/import_caps.py runs/scans/PG_full.jsonl
 
 A full position takes about 2 hours. The scan picks up where it stopped.
 
+## License
+
+All rights reserved. You may use the website and read the code here, but you may not copy, change or
+distribute the code without written permission. See [LICENSE](LICENSE). To ask for permission,
+[open an issue](https://github.com/gorkiihardo-beep/practical-basketball-builds/issues).
+
 ## Credits
 
 This is a fan project. It is not affiliated with Practical Basketball or Roblox. Badge icons and game

@@ -1,0 +1,39 @@
+Copyright (c) 2026 gorkiihardo-beep. All rights reserved.
+
+This code is public so people can see it and use the website. It is not open source.
+
+WHAT YOU MAY DO
+
+- Use the website at https://gorkiihardo-beep.github.io/practical-basketball-builds/ and share links to it.
+- Read the code on GitHub.
+
+WHAT YOU MAY NOT DO WITHOUT WRITTEN PERMISSION FROM THE COPYRIGHT HOLDER
+
+- Copy, host, publish, share, sell or sublicense the code, or any part of it.
+- Change the code, or make other work based on it.
+- Distribute original or changed versions, in any form, whether free or paid.
+
+Permission counts only if the copyright holder gives it in writing. To ask, open an issue at
+https://github.com/gorkiihardo-beep/practical-basketball-builds/issues
+
+GITHUB
+
+GitHub's Terms of Service let other GitHub users view this repository and fork it on GitHub. This license
+gives no rights beyond what those terms require.
+
+OTHER PEOPLE'S WORK
+
+This license covers only the copyright holder's own work. It claims nothing over material that belongs to
+others, including:
+
+- Practical Basketball's badge icons, images, names and game data, which belong to their owners.
+- Game tables and prices published by MaxedMeta.
+- The Montserrat font, Copyright The Montserrat Project Authors
+  (https://github.com/JulietaUla/Montserrat), under the SIL Open Font License 1.1
+  (https://openfontlicense.org).
+- Pyodide, NumPy, SciPy and other libraries, which have their own licenses.
+
+NO WARRANTY
+
+The code and website are provided "as is", without warranty of any kind. The copyright holder is not liable
+for any claim or damage that comes from using them.
