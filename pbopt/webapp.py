@@ -363,6 +363,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, f.read_bytes(), "text/html; charset=utf-8")
         if self.path.split("?")[0] in ("/upgrade", "/upgrade.html"):
             return self._send(200, (WEB / "upgrade.html").read_bytes(), "text/html; charset=utf-8")
+        if self.path.split("?")[0] in ("/best", "/best.html"):
+            return self._send(200, (WEB / "best.html").read_bytes(), "text/html; charset=utf-8")
         if self.path.startswith("/assets/"):
             root = (WEB / "assets").resolve()
             f = (root / self.path[8:].split("?")[0]).resolve()

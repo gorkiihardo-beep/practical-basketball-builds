@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Best Builds · Practical Basketball</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/ui.css">
+<script src="assets/ui.js"></script>
+<script src="engine.js"></script>
+<script src="assets/best.js"></script>
+<style>
+.wrap{max-width:1500px;margin:0 auto;padding:0 24px 40px}
+.intro{max-width:75ch;color:#d3cec8;margin:6px 0 14px}
+.card{background:var(--dark);border:2px solid rgba(255,255,255,.05);border-radius:10px;padding:18px 22px;margin:14px 0}
+.card.pick{border-color:var(--gold)}
+.hd1{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center}
+.hd1 h2{margin:0;font-size:24px;font-weight:900;line-height:1.15}
+.hd1 .btn{margin-left:auto;display:flex;gap:8px}
+.star{background:var(--gold);color:#1c1815;font-weight:900;font-size:13px;border-radius:7px;padding:3px 10px}
+.body{font-weight:700;font-size:16px;margin-top:4px}
+.why{max-width:85ch;margin:8px 0;color:#d3cec8}
+.meta{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;color:var(--mute);margin:8px 0 14px}
+.meta b{color:var(--ink)}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sc{border-radius:8px;padding:12px 14px;background:var(--f);border:2px solid var(--b)}
+.sc>b{display:block;font-size:15px;font-weight:900;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+.st{display:grid;grid-template-columns:1fr auto;gap:2px 6px;font-size:13px;margin-bottom:7px}
+.st .v{font-weight:700;font-variant-numeric:tabular-nums}.st .v i{color:var(--mute);font-style:normal;font-weight:500}
+.meter{grid-column:1/-1;height:7px;background:rgba(10,9,8,.5);border-radius:3px;position:relative;overflow:hidden}
+.meter s{position:absolute;left:0;top:0;bottom:0;background:#c9c5c0}
+.meter u{position:absolute;top:0;bottom:0;right:0;background:rgba(0,0,0,.55)}
+.fams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:1100px){.fams,.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.top,.fams,.grid5{grid-template-columns:minmax(0,1fr)}.top .r{justify-content:center;flex-wrap:wrap}.wrap{padding:0 12px 30px}.hd1 .btn{margin-left:0}}
+/* one build as a picture: best.html?photo=id */
+.photo .top,.photo .intro,.photo #pos,.photo .btn{display:none}
+.photo .wrap{max-width:none;width:1920px;height:1080px;padding:34px 44px;overflow:hidden}
+.photo .card{margin:0;height:100%;padding:30px 36px;display:flex;flex-direction:column;justify-content:space-between}
+.photo .hd1 h2{font-size:46px}.photo .star{font-size:20px}.photo .body{font-size:26px}
+.photo .why{font-size:19px;max-width:none}.photo .meta{font-size:19px;gap:6px 28px}
+.photo .sc{padding:16px 20px}.photo .sc>b{font-size:20px;margin-bottom:12px}.photo .st{font-size:17.5px;margin-bottom:10px}
+.photo #list{height:100%}.photo .icons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;padding:10px 2px 0}
+.bn{display:none}.photo .bn{display:inline;margin-left:7px;font-size:14.5px;white-space:nowrap}.photo .tk{font-size:17px}
+</style>
+</head>
+<body>
+<div class="top"><div></div>
+  <div class="title"><h1>BEST BUILDS</h1></div>
+  <div class="r"><a class="pill" href="index.html">Build Finder</a><a class="pill" href="explorer.html">Build Explorer</a><a class="pill" href="upgrade.html">Player Upgrade</a></div>
+</div>
+<div class="wrap">
+  <p class="intro" id="intro"></p>
+  <div class="chips" id="pos"></div>
+  <div id="list"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), Q=new URLSearchParams(location.search), PHOTO=Q.get('photo');
+const ft=h=>`${Math.floor(h/12)}'${h%12}"`;
+let D, SHOW=Q.get('pos')||'';
+const upUrl=b=>`upgrade.html?f=${b.frame.join(',')}&s=${b.stats.join(',')}`;
+const body=b=>{const [p,h,w,kg,t,a]=b.frame;return `${D.positionNames[p]}, ${ft(h)}, ${ft(w)} wingspan, ${kg} lbs, ${t} body, ${a==='None'?'no':a} anomaly`;};
+function text(b){
+  const cats=[...new Set(D.attributes.map(a=>a.category))], tier=t=>Object.keys(b.badges).filter(n=>b.badges[n]===t).sort();
+  return `${b.name}\n${body(b)}\n${b.why}\n`+cats.map(c=>`${c}: `+D.attributes.map((a,i)=>[a,i]).filter(x=>x[0].category===c).map(([a,i])=>`${a.name} ${b.stats[i]}`).join(', ')).join('\n')+
+    `\nBadges (${b.points} points)\n`+[...D.tiers].reverse().filter(t=>tier(t).length).map(t=>`  ${t}: ${tier(t).join(', ')}`).join('\n')+
+    `\nTakeovers: ${b.takeovers.join(', ')}\nCoins to 85: ${coinsTo85(b.stats,D.coins).toLocaleString('en-US')}\nLink: ${new URL(upUrl(b),location.href).href}\n`;
+}
+function card(b){
+  const cats=[...new Set(D.attributes.map(a=>a.category))], size=PHOTO?32:36;
+  const fams=[...new Set(D.badges.map(x=>x.category))].map(c=>{
+    const L=D.badges.filter(x=>x.category===c&&b.badges[x.name]).sort((x,y)=>D.tiers.indexOf(b.badges[y.name])-D.tiers.indexOf(b.badges[x.name])||x.name.localeCompare(y.name));
+    return `<div class="fam"><div class="hd">${c} badges<i>${L.length}</i></div><div class="icons">${L.map(x=>`<span title="${b.badges[x.name]} ${x.name}">${badgeIcon(x.name,b.badges[x.name],size,false)}<span class="bn">${x.name}</span></span>`).join('')||'<span class="hint">None</span>'}</div></div>`;}).join('');
+  return `<article class="card${b.pick?' pick':''}" id="${b.id}"><div class="hd1"><h2>${b.name}</h2>${b.pick?`<span class="star">${b.pick}</span>`:''}
+      <span class="btn"><button class="pill" data-copy="${b.id}">Copy build</button><a class="pill g" href="${upUrl(b)}">Open in Player Upgrade</a></span></div>
+    <div class="body">${body(b)}</div><p class="why">${b.why}</p>
+    <div class="meta"><span>Badge points <b>${b.points}</b></span><span>Badges <b>${Object.keys(b.badges).length}</b></span>${coinText(coinsTo85(b.stats,D.coins))}<span class="tag ${b.measured?'meas':'model'}">${b.measured?'caps read from game':'caps predicted'}</span></div>
+    <div class="grid5">${cats.map(c=>`<div class="sc p-${c}"><b>${c}</b>${D.attributes.map((a,i)=>a.category!==c?'':`<div class="st"><span>${a.name}</span><span class="v">${b.stats[i]}<i>/${b.caps[i]}</i></span><div class="meter"><s style="width:${b.stats[i]/99*100}%"></s><u style="width:${(99-b.caps[i])/99*100}%"></u></div></div>`).join('')}</div>`).join('')}</div>
+    <div class="fams">${fams}</div><div>${b.takeovers.map(t=>`<span class="tk" title="${(D.takeovers.find(x=>x.name===t)||{}).description||''}">${t}</span>`).join('')}</div></article>`;
+}
+function draw(){
+  const L=PHOTO?BEST.builds.filter(b=>b.id===PHOTO):BEST.builds.filter(b=>!SHOW||b.frame[0]===SHOW);
+  $('list').innerHTML=L.map(card).join('');
+  $('pos').innerHTML=['',...Object.keys(D.positions)].map(p=>`<button class="chip${p===SHOW?' on':''}" data-p="${p}">${p?D.positionNames[p]:'All positions'}</button>`).join('');
+}
+(async()=>{
+  D=await (await fetch('/api/data')).json();
+  document.body.classList.toggle('photo',!!PHOTO);
+  $('intro').textContent=BEST.intro;
+  draw(); document.body.dataset.ready=1;
+  $('pos').onclick=e=>{const b=e.target.closest('button'); if(b){SHOW=b.dataset.p; draw();}};
+  $('list').onclick=async e=>{const b=e.target.closest('[data-copy]'); if(!b)return;
+    try{await navigator.clipboard.writeText(text(BEST.builds.find(x=>x.id===b.dataset.copy))); b.textContent='Copied';}catch(x){b.textContent='Copy blocked by browser';}
+    setTimeout(()=>b.textContent='Copy build',1500);};
+})();
+</script>
+</body>
+</html>

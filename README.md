@@ -10,6 +10,7 @@ It runs in your browser. There is nothing to install.
 |---|---|
 | [Build Finder](https://gorkiihardo-beep.github.io/practical-basketball-builds/) | Pick the stats and badges you want and get the best builds that have them |
 | [Player Upgrade](https://gorkiihardo-beep.github.io/practical-basketball-builds/upgrade.html) | Try a build on a copy of the game's upgrade screen before you make it |
+| [Best Builds](https://gorkiihardo-beep.github.io/practical-basketball-builds/best.html) | Four strong builds for each position, ready to copy |
 | [Build Explorer](https://gorkiihardo-beep.github.io/practical-basketball-builds/explorer.html) | Sort, filter and chart 69,120 finished builds |
 
 ## Using the Build Finder
@@ -98,6 +99,10 @@ python tools/make_site.py
 
 The website has no server. `site_src/engine.js` runs the same Python code in the visitor's browser with
 [Pyodide](https://pyodide.org).
+
+**Change the Best Builds page.** Edit `tools/best_picks.json`, then run `python tools/make_best.py` before
+`make_site.py`. It works out the badges and caps, and stops if a build breaks a game rule. To test ideas from
+the command line, see `python tools/build_lab.py --help`.
 
 **Read more caps from the game.** Open the Player Profile screen with Roblox maximised on a 3440x1440
 monitor, then run:

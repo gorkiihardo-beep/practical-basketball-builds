@@ -28,7 +28,7 @@ def main():
     (OUT / ".nojekyll").touch()
     (OUT / "explorer.html").write_bytes(page)
     shutil.copytree(ROOT / "pbopt" / "web" / "assets", OUT / "assets")
-    for name in ("index.html", "upgrade.html"):
+    for name in ("index.html", "upgrade.html", "best.html"):
         s = (ROOT / "pbopt" / "web" / name).read_text(encoding="utf-8")
         tag = '<script src="assets/ui.js"></script>'
         assert s.count(tag) == 1, name
