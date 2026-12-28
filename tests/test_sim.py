@@ -67,3 +67,13 @@ def test_measured_caps_load():
     m = capsmod.measured()
     for k, c in m.items():
         assert len(c) == 22 and all(25 <= v <= 99 for v in c)
+
+
+def test_coins_to_85_match_published_totals():
+    """Totals MaxedMeta publishes from the in-game cart prices, for the presets as of the Dec 19 2026 update."""
+    three_level = [77, 91, 25, 25, 87, 86, 75, 80, 96, 86, 25, 56, 85, 99, 97, 25, 25, 97, 95, 61, 25, 92]
+    stretch_big = [35, 65, 25, 25, 95, 93, 65, 80, 81, 25, 78, 75, 76, 72, 25, 74, 90, 72, 68, 73, 68, 87]
+    table = sim.coin_table()
+    for stats, coins in ((three_level, 61067), (stretch_big, 36349)):
+        assert sim.coins_to_finish(stats) == coins
+        assert sum(table[i][v] for i, v in enumerate(stats)) == coins

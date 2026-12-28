@@ -59,7 +59,7 @@ def main():
     meta = {"positions": sim.POSITIONS, "posNames": sim.POSITION_NAMES, "bodies": sim.BODY_TYPES,
             "kinds": KINDS, "attrs": [{"key": k, "name": sim.NAMES[k], "cat": sim.CATEGORY[k]} for k in sim.ATTRS],
             "badges": [{"name": n, "cat": sim.badge_category(n)} for n in sim.BADGE_NAMES],
-            "tiers": sim.TIERS, "takeovers": tk_names, "tierBreak": sim.TIER_BREAK, "tier2w": sim.TIER2_W}
+            "tiers": sim.TIERS, "takeovers": tk_names, "tierBreak": sim.TIER_BREAK, "tier2w": sim.TIER2_W, "coins": sim.coin_table()}
     tpl = (ROOT / "tools" / "explorer_template.html").read_text(encoding="utf-8")
     html = tpl.replace("<!--UI-->", ui_inline()).replace("/*__META__*/null", json.dumps(meta)).replace("/*__ROWS__*/[]", json.dumps(rows, separators=(",", ":")))
     out = ROOT / "reports" / "Build_Explorer.html"

@@ -383,7 +383,17 @@ def coin_price(attr: str, level: int) -> float:
     return math.exp(acc)
 
 
+def coin_table() -> list[list[int]]:
+    """[attribute][planned value] = coins to take that attribute from a new character (60 overall) to 85."""
+    return [[round(sum(coin_price(a, lv) for lv in range(stats_at_overall([v], 70)[0] + 1, v + 1))) for v in range(100)]
+            for a in ATTRS]
+
+
 def coins_to_finish(final: Sequence[int]) -> int:
+    """Coins from a new character to 85 overall, where every attribute is at its planned value.
+
+    The leveling table calls the starting point "70"; the game shows it as 60 overall.
+    """
     start = stats_at_overall(final, 70)
     total = 0.0
     for i, a in enumerate(ATTRS):

@@ -47,6 +47,7 @@ def game_data() -> dict:
             "tierCost": g["tierCost"], "badges": badges, "takeovers": tk, "bodies": sim.BODY_TYPES,
             "rules": {"links": sim.LINKS, "ratio": {p: g["bar"]["K"][p]["ratio"] for p in sim.POSITIONS},
                       "tierBreak": sim.TIER_BREAK, "tier2": sim.TIER2_W},
+            "coins": sim.coin_table(),
             "positionNames": getattr(sim, "POSITION_NAMES", {})}
 
 

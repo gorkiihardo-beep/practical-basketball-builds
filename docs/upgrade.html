@@ -109,7 +109,7 @@ function render(){
     t.querySelector('.over').style.width=((99-c)/99*100)+'%';
     t.querySelector('.v').textContent=v; t.querySelector('.c').textContent=c;});
   PHYS.forEach(k=>{const i=D.attributes.findIndex(a=>a.key===k); $('pv'+i).textContent=S[i]; $('pc'+i).textContent=R.caps[i];});
-  $('ptn').textContent=`Points Needed to Max: ${R.badge_points}`;
+  $('ptn').innerHTML=`Points Needed to Max: ${R.badge_points}<br>${coinText(coinsTo85(S,D.coins))}`;
   $('fams').innerHTML=['Finishing','Shooting','Playmaking','Defense','Other'].map(c=>{
     const list=R.badges[c]||[]; const n=c==='Other'?'—':(R.by_category[c]??list.length);
     return `<div class="fam"><div class="hd">${c.toUpperCase()}<i>${n}</i></div>${list.length?`<div class="icons">`+
@@ -127,7 +127,7 @@ $('copy').onclick=async()=>{
   const by=c=>D.attributes.filter(a=>a.category===c).map(a=>{const i=D.attributes.indexOf(a);return `${a.name} ${S[i]}/${R.caps[i]}`}).join(', ');
   const bl=Object.values(R.badges).flat().sort((a,b)=>D.tiers.indexOf(b.tier)-D.tiers.indexOf(a.tier)).map(b=>`${b.tier} ${b.name}`).join(', ');
   const txt=`${R.label}\n`+['Finishing','Shooting','Playmaking','Defense','Physicals'].map(c=>`${c}: ${by(c)}`).join('\n')+
-    `\nBadges (${R.badge_points} pts): ${bl}\nTakeovers: ${R.takeovers.join(', ')}\nBar: ${R.bar.display}/99${R.bar.maxed?' (MAXED)':''} · caps ${R.caps_source}\nLink: ${location.href}`;
+    `\nBadges (${R.badge_points} pts): ${bl}\nTakeovers: ${R.takeovers.join(', ')}\nCoins to 85: ${coinsTo85(S,D.coins).toLocaleString('en-US')}\nBar: ${R.bar.display}/99${R.bar.maxed?' (MAXED)':''} · caps ${R.caps_source}\nLink: ${location.href}`;
   try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied. Paste it to Claude.';}
   catch(e){prompt('Copy this:',txt);}
 };
@@ -140,7 +140,7 @@ function buildTxt(){
   const by=c=>D.attributes.filter(a=>a.category===c).map(a=>{const i=D.attributes.indexOf(a);return `${a.name} ${S[i]}/${R.caps[i]}`}).join(', ');
   const bl=Object.values(R.badges).flat().sort((a,b)=>D.tiers.indexOf(b.tier)-D.tiers.indexOf(a.tier)).map(b=>`${b.tier} ${b.name}`).join(', ');
   return `${R.label}\n`+['Finishing','Shooting','Playmaking','Defense','Physicals'].map(c=>`${c}: ${by(c)}`).join('\n')+
-    `\nBadges (${R.badge_points} pts): ${bl}\nTakeovers: ${R.takeovers.join(', ')}\nBar: ${R.bar.display}/99${R.bar.maxed?' (MAXED)':''} · caps ${R.caps_source}\nLink: ${location.href}\n`;
+    `\nBadges (${R.badge_points} pts): ${bl}\nTakeovers: ${R.takeovers.join(', ')}\nCoins to 85: ${coinsTo85(S,D.coins).toLocaleString('en-US')}\nBar: ${R.bar.display}/99${R.bar.maxed?' (MAXED)':''} · caps ${R.caps_source}\nLink: ${location.href}\n`;
 }
 $('savebtn').onclick=()=>{const n=prompt('Name this build:',R.label);if(!n)return;
   let L=[];try{L=JSON.parse(localStorage.getItem('bf_saved')||'[]')}catch(e){}

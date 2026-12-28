@@ -139,9 +139,10 @@ const COLS=[
  {k:'body',n:'Body',l:1,v:r=>r.body},{k:'anom',n:'Anomaly',l:1,v:r=>r.anom},{k:'kind',n:'Build type',l:1,v:r=>r.kind,f:r=>`<span class="kind">${KN[r.kind]}</span>`},
  {k:'nb',n:'Badges',v:r=>r.nb},{k:'bp',n:'Badge pts',v:r=>r.bp},
  ...['Bronze','Silver','Gold','Diamond','Amethyst'].map((t,j)=>({k:'t'+j,n:t[0]+t.slice(1,3),title:t,v:r=>r.tiers[j]})),
- {k:'total',n:'Total stats',v:r=>r.total},{k:'min',n:'Lowest stat',v:r=>r.min},{k:'tkn',n:'Takeovers',v:r=>r.tk.length},
+ {k:'total',n:'Total stats',v:r=>r.total},{k:'min',n:'Lowest stat',v:r=>r.min},{k:'coins',n:'Coins to 85',v:r=>r.coins},{k:'tkn',n:'Takeovers',v:r=>r.tk.length},
  {k:'meas',n:'Caps',l:1,v:r=>r.meas,f:r=>r.meas?'from game':'<span class="muted">predicted</span>'}];
 const SCOLS=META.attrs.map((a,j)=>({k:'s'+j,n:a.key,title:a.name,v:r=>stat(r,j)}));
+for(const r of R)r.coins=coinsTo85(META.attrs.map((a,j)=>stat(r,j)),META.coins);
 function sortView(){const all=[...COLS,...SCOLS],c=all.find(x=>x.k===SORT.k);VIEW.sort((a,b)=>{const x=c.v(a),y=c.v(b);return (x<y?-1:x>y?1:0)*SORT.d||b.nb-a.nb||b.total-a.total;});}
 function table(){
   const cols=ALLSTATS?[...COLS,...SCOLS]:COLS;
@@ -245,7 +246,7 @@ function detail(r){
   SEL=r.i;const cats=[...new Set(META.attrs.map(a=>a.cat))];
   const stats=META.attrs.map((a,j)=>stat(r,j));
   const url=`${location.protocol==="file:"?"http://127.0.0.1:8765/":new URL(".",location.href).href}upgrade.html?f=${[r.pos,r.h,r.ws,r.w,r.body,r.anom].join(',')}&s=${stats.join(',')}`;
-  let h=`<h2>${label(r)}</h2><div class="muted">${KN[r.kind]} · ${r.nb} badges · ${r.bp} badge points · total stats ${r.total} · lowest stat ${r.min}${r.kind==='floor'?` (target X = ${r.floor})`:''} · caps ${r.meas?'read from game':'predicted'}</div>
+  let h=`<h2>${label(r)}</h2><div class="muted">${KN[r.kind]} · ${r.nb} badges · ${r.bp} badge points · total stats ${r.total} · ${coinText(r.coins)} · lowest stat ${r.min}${r.kind==='floor'?` (target X = ${r.floor})`:''} · caps ${r.meas?'read from game':'predicted'}</div>
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><a class="b" href="${url}" target="_blank">Open in Player Upgrade${location.protocol==="file:"?" (Build Finder must be running)":""}</a>
     <button class="b" id="dcopy">Copy build</button><button class="b" id="dclose">Close</button></div><div class="sgrid">`;
   for(const c of cats){h+=`<div class="sg p-${c}"><h4>${c}</h4>`;META.attrs.forEach((a,j)=>{if(a.cat!==c)return;const v=stat(r,j),cp=cap(r,j);
@@ -257,12 +258,12 @@ function detail(r){
   $('detail').innerHTML=h;$('detail').style.display='block';$('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
   $('dclose').onclick=()=>{$('detail').style.display='none';SEL=null;table();};
   $('dcopy').onclick=()=>{const txt=`${label(r)} (${KN[r.kind]})\n`+cats.map(c=>c+': '+META.attrs.map((a,j)=>a.cat===c?`${a.name} ${stat(r,j)}/${cap(r,j)}`:null).filter(Boolean).join(', ')).join('\n')+
-    `\nBadges (${r.nb}, ${r.bp} pts): ${bl.map(x=>META.tiers[x.t-1]+' '+x.n).join(', ')}\nTakeovers: ${r.tk.map(t=>META.takeovers[t]).join(', ')}\nLink: ${url}`;navigator.clipboard.writeText(txt).then(()=>$('dcopy').textContent='Copied');};
+    `\nBadges (${r.nb}, ${r.bp} pts): ${bl.map(x=>META.tiers[x.t-1]+' '+x.n).join(', ')}\nTakeovers: ${r.tk.map(t=>META.takeovers[t]).join(', ')}\nCoins to 85: ${r.coins.toLocaleString('en-US')}\nLink: ${url}`;navigator.clipboard.writeText(txt).then(()=>$('dcopy').textContent='Copied');};
   table();
 }
 function csv(){
-  const head=['position','height_in','wingspan_in','weight','body','anomaly','build_type','badges','badge_points','bronze','silver','gold','diamond','amethyst','total_stats','lowest_stat','takeovers','caps',...META.attrs.map(a=>a.key)];
-  const lines=[head.join(',')].concat(VIEW.map(r=>[r.pos,r.h,r.ws,r.w,r.body,r.anom,KN[r.kind],r.nb,r.bp,...r.tiers,r.total,r.min,'"'+r.tk.map(t=>META.takeovers[t]).join('; ')+'"',r.meas?'game':'predicted',...META.attrs.map((a,j)=>stat(r,j))].join(',')));
+  const head=['position','height_in','wingspan_in','weight','body','anomaly','build_type','badges','badge_points','bronze','silver','gold','diamond','amethyst','total_stats','lowest_stat','coins_to_85','takeovers','caps',...META.attrs.map(a=>a.key)];
+  const lines=[head.join(',')].concat(VIEW.map(r=>[r.pos,r.h,r.ws,r.w,r.body,r.anom,KN[r.kind],r.nb,r.bp,...r.tiers,r.total,r.min,r.coins,'"'+r.tk.map(t=>META.takeovers[t]).join('; ')+'"',r.meas?'game':'predicted',...META.attrs.map((a,j)=>stat(r,j))].join(',')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.download='builds.csv';a.click();
 }
 // ---- intro text

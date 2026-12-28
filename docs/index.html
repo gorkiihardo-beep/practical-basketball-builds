@@ -102,6 +102,7 @@ summary{cursor:pointer}
     <p><b>▼ Low priority.</b> That stat is worth very little in the score, so it only gets points when a badge or takeover you asked for needs them, or nothing else can use them.</p>
     <p><b>Unmarked stats</b> use the normal meta weights for the position (for a Center: rebounding, strength, interior defense, post play count for more). They still get points, just without your boost.</p>
     <p><b>Frame limits</b> (body, anomaly, height, weight) cut down which frames are tried. Leave them empty to let the Finder pick.</p>
+    <p><b>Coins to 85</b> is what the build costs in in-game coins, from a new character (60 overall) to 85 overall. At 85 every stat is at the number shown. Coins you already spent on the character are not taken off.</p>
     <p><b>"caps predicted"</b> on a result means that frame's caps were not read from the game; about 1 value in 125 is off by 1. "caps read from game" is exact.</p>
     </div></details></div></div>
 <div class="dock">
@@ -312,7 +313,7 @@ function show(r){
   r.builds.forEach((b,i)=>{
     const src=b.caps_source==='measured'?`<span class="tag meas">caps read from game</span>`:`<span class="tag model" title="Caps predicted by the cap model; about 1 value in 125 is off by 1. Read this frame in-game to confirm.">caps predicted</span>`;
     const fr=b.frame, url=`upgrade.html?f=${[fr.pos,fr.height,fr.wingspan,fr.weight,fr.body,fr.anomaly].join(',')}&s=${D.attributes.map(a=>b.stats[a.key]).join(',')}`;
-    h+=`<div class="card" data-pos="${fr.pos}"><h3>#${i+1} ${b.label}</h3><div class="meta"><span>Badge points <b>${b.badge_points}</b></span><span>Score <b>${(bp.length>1?b.shared_score:b.score).toFixed(1)}</b></span>${src}<button class="ghost" style="margin-left:auto" data-save="${i}">☆ Save build</button><button class="ghost" data-exp="${i}">Export</button><button class="ghost" data-ab="${i}">Build in game</button><a class="pill g" href="${url}" target="_blank">Open in Player Upgrade</a></div><div class="grid5">`;
+    h+=`<div class="card" data-pos="${fr.pos}"><h3>#${i+1} ${b.label}</h3><div class="meta"><span>Badge points <b>${b.badge_points}</b></span>${coinText(buildCoins(b))}<span>Score <b>${(bp.length>1?b.shared_score:b.score).toFixed(1)}</b></span>${src}<button class="ghost" style="margin-left:auto" data-save="${i}">☆ Save build</button><button class="ghost" data-exp="${i}">Export</button><button class="ghost" data-ab="${i}">Build in game</button><a class="pill g" href="${url}" target="_blank">Open in Player Upgrade</a></div><div class="grid5">`;
     for(const c of cats){
       h+=`<div class="sc p-${c}"><b>${c}</b>`;
       for(const a of D.attributes.filter(x=>x.category===c)){const v=b.stats[a.key],cap=b.caps[a.key];
@@ -354,17 +355,18 @@ function restoreState(){
 // ---------- save / export (all stored in this browser; nothing resets)
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
 const upUrl=b=>{const fr=b.frame;return `upgrade.html?f=${[fr.pos,fr.height,fr.wingspan,fr.weight,fr.body,fr.anomaly].join(',')}&s=${D.attributes.map(a=>b.stats[a.key]).join(',')}`};
+const buildCoins=b=>coinsTo85(D.attributes.map(a=>b.stats[a.key]),D.coins);
 function buildText(b){
   const cats=[...new Set(D.attributes.map(a=>a.category))];
   const bl=Object.entries(b.badges).sort((x,y)=>D.tiers.indexOf(y[1])-D.tiers.indexOf(x[1])||x[0].localeCompare(y[0]));
   return `${b.label}\n`+cats.map(c=>`${c}: `+D.attributes.filter(a=>a.category===c).map(a=>`${a.name} ${b.stats[a.key]}/${b.caps[a.key]}`).join(', ')).join('\n')+
-    `\nBadges (${b.badge_points} pts): ${bl.map(([n,t])=>t+' '+n).join(', ')}\nTakeovers: ${b.takeovers.join(', ')}\nCaps: ${b.caps_source}\nLink: ${new URL(upUrl(b),location.href).href}\n`;
+    `\nBadges (${b.badge_points} pts): ${bl.map(([n,t])=>t+' '+n).join(', ')}\nTakeovers: ${b.takeovers.join(', ')}\nCoins to 85: ${buildCoins(b).toLocaleString('en-US')}\nCaps: ${b.caps_source}\nLink: ${new URL(upUrl(b),location.href).href}\n`;
 }
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
 const fname=t=>t.replace(/[^\w'"\/ .-]/g,'').replace(/["'\/ ]+/g,'_');
 function renderSaved(){
   const L=LS('bf_saved',[]); $('nSaved').textContent=L.length;
-  $('saved').innerHTML=L.length?L.map((x,i)=>`<div class="card" style="padding:8px 12px;margin-bottom:6px"><b>${x.name}</b> <span style="color:#aaa39b;font-size:12px">${x.build.label} · ${x.build.badge_points} badge pts · saved ${new Date(x.t).toLocaleString()}</span>
+  $('saved').innerHTML=L.length?L.map((x,i)=>`<div class="card" style="padding:8px 12px;margin-bottom:6px"><b>${x.name}</b> <span style="color:#aaa39b;font-size:12px">${x.build.label} · ${x.build.badge_points} badge pts · ${buildCoins(x.build).toLocaleString('en-US')} coins to 85 · saved ${new Date(x.t).toLocaleString()}</span>
     <div style="margin-top:6px;display:flex;gap:6px"><a class="ghost" href="${upUrl(x.build)}" target="_blank" style="text-decoration:none">Open in Player Upgrade</a><button class="ghost" data-sv="show" data-n="${i}">Show</button><button class="ghost" data-sv="exp" data-n="${i}">Export</button><button class="ghost" data-sv="ren" data-n="${i}">Rename</button><button class="ghost" data-sv="del" data-n="${i}">Delete</button></div></div>`).join('')
     :'<div class="hint">No saved builds yet. Use ☆ Save build on a result.</div>';
 }

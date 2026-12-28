@@ -30,6 +30,9 @@ already give light up, and badges you are part of the way to say what is still m
 | ★ | This stat matters more |
 | ▼ | This stat matters less |
 
+Every build shows **Coins to 85**: the in-game coins to take a new character (60 overall) to 85 overall,
+where every stat is at its planned value.
+
 If nothing fits, the page tells you what is in the way. A search usually takes from a few seconds to a
 couple of minutes, depending on your computer and how much you narrow it down.
 
@@ -48,6 +51,7 @@ couple of minutes, depending on your computer and how much you narrow it down.
 |---|---|
 | Stat caps | 12,781 of the 45,000 frames were read from the game's Player Profile screen. The rest are predicted from those; about 1 value in 125 is off by 1. Every result says which kind it uses. |
 | Upgrade bar, linked stats, badge and takeover requirements | The game's tables as listed by the MaxedMeta builder, checked against the game for the December 6, 2026 update |
+| Coin prices | The game's cart prices from November 23 to 24, 2026, as published by [MaxedMeta](https://maxedmeta.com/practical-basketball/guides/coins-and-upgrades/), which says they still hold for the December 19 update |
 | Build score | Community badge guides and tier lists. It is an opinion about what is strong, not game data. |
 
 The game is in alpha, so an update can change these numbers. One known mismatch: some Agility Centers
